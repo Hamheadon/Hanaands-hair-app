@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="HauseOfH.Views.RefundsPage"
+             NavigatedTo="ContentPage_NavigatedTo">
+    
+    <RefreshView x:Name="refreshView" Refreshing="RefreshView_Refreshing">
+        <Grid RowDefinitions="Auto, *" RowSpacing="15" Padding="20">
+            <Label Text="The customers for the appointments below have requested a refund" FontSize="16" LineBreakMode="WordWrap"></Label>
+            <CollectionView ItemsSource="{Binding Refunds}" Grid.Row="1"
+                            VerticalOptions="FillAndExpand"
+                            HorizontalOptions="FillAndExpand"
+                            Margin="0, 20, 0, 0"
+                    x:Name="refundsCollectionView"
+                            SelectionMode="Single"
+                            SelectionChangedCommand="{Binding OpenRefundCommand}"
+                            SelectionChangedCommandParameter="{Binding Source={RelativeSource Self}, Path=SelectedItem}"
+                            ItemTemplate="{StaticResource AppointmentTemplate}">
+                <CollectionView.EmptyView>
+                    <Label Text="No refund requests available"
+                           HorizontalOptions="Fill"
+                           HorizontalTextAlignment="Center"
+                           VerticalOptions="Fill"
+                           FontSize="24"
+                           VerticalTextAlignment="Center"/>
+                </CollectionView.EmptyView>
+
+            </CollectionView>
+        </Grid>
+       
+    </RefreshView>
+   
+</ContentPage>

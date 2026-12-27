@@ -1,0 +1,147 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="HauseOfH.Views.HairDosPage"
+             xmlns:viewModel="clr-namespace:HauseOfH.ViewModel"
+             NavigatedTo="ContentPage_NavigatedTo"
+             Title="HairDos">
+    <ContentPage.Resources>
+        <ResourceDictionary>
+            <DataTemplate x:Key="HairDoTemplate"
+                          x:DataType="viewModel:HairDoViewModel">
+                <Grid BackgroundColor="{AppThemeBinding Light=White, Dark=#FF1A1A1A}"
+                      HeightRequest="100"
+                      ColumnDefinitions="100, *, 70"
+                      Margin="0, 0, 0, 20"
+                      Padding="10, 0">
+
+                    <ImageButton BackgroundColor="Transparent"
+                                 Source="{Binding HairDoImage}"
+                                 Aspect="AspectFill"
+                                 CornerRadius="12"
+                                 Margin="10, 0">
+                        <ImageButton.Style>
+                            <Style TargetType="ImageButton">
+                                <Style.Triggers>
+                                    <DataTrigger TargetType="ImageButton"
+                                                 Binding="{Binding ImageAvailable}"
+                                                 Value="False">
+                                        <Setter Property="Source"
+                                                Value="{AppThemeBinding Light=hair_stock.png, Dark=hair_stock_dark.png}"/>
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </ImageButton.Style>
+                    </ImageButton>
+
+                    <Grid Grid.Column="1"
+                          Padding="10"
+                          RowDefinitions="*, *">
+                        <Label Text="{Binding HairDoName}"
+                                 FontFamily="OpenSansSemibold"
+                                 TextColor="{AppThemeBinding Light=Black, Dark=Yellow}"
+                               FontSize="20"
+                               FontAttributes="Bold"/>
+                        <Label Text="{Binding HairDoPrice, StringFormat='£{0:F2}'}"
+                               FontSize="15"
+                               Grid.Row="1"/>
+                    </Grid>
+                </Grid>
+            </DataTemplate>
+        </ResourceDictionary>
+    </ContentPage.Resources>
+    <RefreshView Refreshing="RefreshView_Refreshing"  
+            x:Name="hairDosRefreshView">
+        <Grid RowDefinitions="Auto, *" Padding="0" RowSpacing="0">
+            
+            
+            
+            <CollectionView ItemsSource="{Binding hairDosViewModels}" SelectionMode="Single" SelectionChangedCommand="{Binding OpenHairDoCommand}"
+              SelectionChangedCommandParameter="{Binding Source={RelativeSource Self}, Path=SelectedItem}" x:Name="hairDosCollectionView"
+                            Grid.Row="3" ItemTemplate="{StaticResource HairDoTemplate}">
+
+                <CollectionView.EmptyView>
+                    <Label Text="No hairdos available"
+                           HorizontalOptions="Fill"
+                           HorizontalTextAlignment="Center"
+                           VerticalOptions="Fill"
+                           FontSize="24"
+                           VerticalTextAlignment="Center"/>
+                </CollectionView.EmptyView>
+            </CollectionView>
+            <Border>
+                <Border.Shadow>
+                    <Shadow Brush="Black"
+                            Offset="0,2"
+                            Opacity="0.4"
+                            Radius="4"/>
+                </Border.Shadow>
+                <Grid RowDefinitions="50, 50, Auto"
+                        Padding="10"
+                      RowSpacing="10">
+                    <Entry Placeholder="Search Hair Dos"
+                           x:Name="searchBar"
+                           TextChanged="SearchEntry_TextChanged"
+                           FontSize="18"
+                           HorizontalOptions="Fill"
+                           VerticalOptions="Center"/>
+                    <Grid ColumnDefinitions="Auto, *, *"
+                          Grid.Row="1"
+                          ColumnSpacing="10">
+                        <Label Text="Filters"
+                               FontSize="18"
+                               HorizontalOptions="Start"
+                               VerticalOptions="Center"/>
+                        <Button x:Name="CategoryFilterBtn"
+                                Clicked="CategoryFilterBtn_Clicked"
+                                Grid.Column="1"
+                                Text="Category"
+                                Style="{StaticResource grey_btn}"/>
+                        <Button x:Name="PriceFilterBtn"
+                                Clicked="PriceFilterBtn_Clicked"
+                                Grid.Column="2"
+                                Text="Price"
+                                Style="{StaticResource grey_btn}"/>
+                    </Grid>
+                    <Label FontSize="18"
+                           Grid.Row="2"
+                           Text="Select a hairDo for more details"
+                           HorizontalOptions="Fill"
+                           HorizontalTextAlignment="Center"/>
+                </Grid>
+            </Border>
+            <Button Text="+"
+                    CornerRadius="30"
+                    HeightRequest="60"
+                    WidthRequest="60"
+                    HorizontalOptions="End"
+                    VerticalOptions="End"
+                    x:Name="newHairDoButton"
+                    TextColor="{AppThemeBinding Light=ForestGreen, Dark=#ffd500}"
+                    Grid.Row="1"
+                    Margin="20, 40"
+                    FontSize="30"
+                    IsVisible="False"
+                    IsEnabled="False"
+                    BackgroundColor="{AppThemeBinding Light=LightGoldenrodYellow, Dark=#353b28}"
+                    Clicked="OpenNewHairDoPage">
+                <!-- <Button.Style>
+                    <Style TargetType="Button">
+                        <Style.Triggers>
+                            <DataTrigger TargetType="Button"
+                                         Binding="{Binding IsAdmin}"
+                                         Value="False">
+                                <Setter Property="IsEnabled"
+                                        Value="False"/>
+                                <Setter Property="IsVisible"
+                                        Value="True"/>
+                            </DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </Button.Style> -->
+            </Button>
+
+        </Grid>
+    </RefreshView>
+
+</ContentPage>

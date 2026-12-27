@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Shell
+    x:Class="HauseOfH.AppShell"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:local="clr-namespace:HauseOfH.Views"
+    Appearing="Shell_Appearing"
+        Shell.TabBarForegroundColor="#375740"
+    Shell.FlyoutBehavior="Disabled"
+    Title="HauseOfH">
+
+    <TabBar x:Name="MainTabBar">
+        <ShellContent
+            Title="Feed"
+            Route="Feed"
+            Icon="info.png"
+            ContentTemplate="{DataTemplate local:FeedPage}"/>
+        <ShellContent 
+            Title="HairDos" x:Name="HairDosTab"
+            Icon="hair.png"
+            ContentTemplate="{DataTemplate local:HairDosPage}"/>
+
+        <ShellContent
+            Title="Appointments"
+            Icon="clock.png"
+            ContentTemplate="{DataTemplate local:AppointmentsPage}"/>
+
+        <ShellContent
+            IsVisible="True"
+            x:Name="ChatsTab"
+            Title="Chat"
+            Icon="chat.png"
+            ContentTemplate="{DataTemplate local:ChatGateWayPage}"/>
+            
+        <ShellContent
+            x:Name="SettingsTab"
+            Title="Settings"
+            Icon="settings.png"
+            ContentTemplate="{DataTemplate local:NestedSettingsPage}"/>
+        
+        <!-- <ShellContent x:Name="RefundsTab"
+                      IsVisible="False"
+                      Title="Refunds"
+                      Icon="refund.png"
+                      ContentTemplate="{DataTemplate local:RefundsPage}"/> -->
+        <!-- <ShellContent
+            x:Name="AuthTab"
+            Title="Auth"
+            Icon="auth.png"
+            ContentTemplate="{DataTemplate local:MainPage}"/> -->
+
+        <!-- <ShellContent
+            x:Name="ChatTab"
+            Title="Chat"
+            Icon="chat.png"
+            ContentTemplate="{DataTemplate local:ChatPage}"/> -->
+
+
+        <!-- <ShellContent
+            Title="Calendar"
+            Icon="calendar.png"
+            ContentTemplate="{DataTemplate local:CalendarPage}"/>
+         -->
+       
+      
+    </TabBar>
+</Shell>
+    

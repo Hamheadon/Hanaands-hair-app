@@ -1,0 +1,125 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:models="clr-namespace:HauseOfH.ViewModel"
+             NavigatedTo="ContentPage_NavigatedTo"
+             x:Class="HauseOfH.Views.MainPage">
+
+        <ContentPage.Resources>
+                <Style TargetType="Entry">
+                        <Setter Property="MinimumHeightRequest" Value="44"/>
+                        <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource SalonGreenTextLight}, Dark={StaticResource White}}"/>
+                        <Setter Property="PlaceholderColor" Value="{AppThemeBinding Light={StaticResource SalonGreen}, Dark={StaticResource SalonGreenAccentDark}}"/>
+                        <Setter Property="Background" Value="{AppThemeBinding Light={StaticResource SalonGreenSurfaceLight}, Dark={StaticResource SalonGreenSurfaceDark}}"/>
+                </Style>
+        </ContentPage.Resources>
+        <Grid RowDefinitions="*,Auto,Auto">
+        <ScrollView>
+
+                <VerticalStackLayout x:Name="topLayout"
+                                     Spacing="10"
+                                     Padding="16,16,16,28"
+                                     HorizontalOptions="Center"
+                                     VerticalOptions="Fill">
+                        <Image Source="logo.png"
+                               HorizontalOptions="Center"
+                               VerticalOptions="Center"
+                                   Aspect="AspectFit"
+                               WidthRequest="200"
+                               HeightRequest="90"/>
+
+                        <Label Text="Sign In"
+                               x:Name="sign_in_label"
+                               SemanticProperties.HeadingLevel="Level1"
+                               HorizontalOptions="Center"
+                               HorizontalTextAlignment="Center"
+                               Style="{StaticResource Signing_content_btn}"/>
+                        <!-- <Button Text="Sign Up"
+                    x:Name="sign_up_btn"
+                    Style="{StaticResource Signing_content_btn}"
+                    Clicked="OnSignUpButtonClicked"></Button> -->
+
+
+                        <Entry x:Name="email_entry"
+                               Placeholder="Email"
+                               Keyboard="Email"
+                               ReturnType="Next"
+                               WidthRequest="260"
+                               Margin="0, 0, 0, 10"></Entry>
+                        <Entry WidthRequest="260"
+                               Placeholder="Password"
+                               x:Name="password"
+                               IsPassword="True"
+                               ReturnType="Go"
+                               Completed="Password_Completed"
+                               Margin="0, 0, 0, 10"></Entry>
+                        <Entry x:Name="confirm_password"
+                               Placeholder="Confirm Password"
+                               IsPassword="True"
+                               IsVisible="False"
+                               ReturnType="Go"
+                               Completed="SubmitAuthForm"
+                               WidthRequest="260"
+                               Margin="0, 0, 0, 10"/>
+                        <Button x:Name="send_form_btn"
+                                        Text="Sign In"
+                                        MinimumHeightRequest="44"
+                                        WidthRequest="260"
+                                        Style="{StaticResource grey_btn}"
+                                        Margin="0, 0, 0, 12"
+                                HorizontalOptions="Center"
+                                Clicked="SubmitAuthForm"></Button>
+
+
+                        <Button Margin="0, 0, 0, 0" 
+                                        Style="{StaticResource grey_btn}"
+                                Text="Forgot Password?"
+                                HorizontalOptions="Center"
+                                Clicked="ForgotPassword_Clicked"></Button>
+
+                        <Button Text="Don't have an account? Sign Up"
+                                Clicked="OnSignUpButtonClicked"
+                                Style="{StaticResource grey_btn}"
+                                x:Name="sign_up_btn"
+                                HorizontalOptions="Center"></Button>
+
+                        <Label Text="Or"
+                               Margin="0, 15, 0, 0"
+                               HorizontalOptions="Center"></Label>
+
+                        <ImageButton
+                                Margin="0, 10, 0, 0"
+                                x:Name="AppleSignIn_btn"
+                                HeightRequest="50"
+                                HorizontalOptions="Center"
+                                Aspect="AspectFit"
+                                Clicked="HandleAuthorizationAppleIDButtonPress"
+                                Source="{AppThemeBinding Light=apple_sign_in.png, Dark=apple_sign_in_dark.png}"/>
+
+                        <ImageButton Source="{AppThemeBinding Light=google_sign_in.png, Dark=google_sign_in_dark.png}"
+                                Margin="10, 10, 0, 0"
+                                x:Name="Oauth2_btn"
+                                HeightRequest="40"
+                                Aspect="AspectFit"
+                                HorizontalOptions="Center"
+                                Clicked="InitiateOauth2SignUp"/>
+
+                </VerticalStackLayout>
+
+
+        </ScrollView>
+        <HorizontalStackLayout Grid.Row="1" x:Name="SignInProgress" IsVisible="False"
+                               HorizontalOptions="Center" Padding="12" Spacing="10">
+                <ActivityIndicator IsRunning="{Binding IsVisible, Source={x:Reference SignInProgress}, x:DataType=HorizontalStackLayout}"/>
+                <Label x:Name="SignInProgressText" VerticalOptions="Center"/>
+        </HorizontalStackLayout>
+        <Button Grid.Row="2"
+                x:Name="cancel_google_sign_in"
+                Text="Cancel Google sign in"
+                IsVisible="False"
+                HorizontalOptions="Center"
+                Clicked="CancelGoogleSignIn"/>
+        </Grid>
+
+
+</ContentPage>

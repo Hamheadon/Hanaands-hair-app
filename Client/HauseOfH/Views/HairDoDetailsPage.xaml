@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="HauseOfH.Views.HairDoDetailsPage"
+                xmlns:viewmodel="clr-namespace:HauseOfH.ViewModel"
+                
+                x:DataType="viewmodel:HairDoViewModel"
+             Title="HairDo Details">
+    <ScrollView>
+
+    <VerticalStackLayout Spacing="10" VerticalOptions="Center"
+                         Padding="20">
+        <ImageButton
+            x:Name="HairDoImageButton"
+            HeightRequest="200"
+            WidthRequest="200"
+            HorizontalOptions="Center"
+            VerticalOptions="Center"
+            Source="{Binding HairDoImage}"
+            CornerRadius="8"
+            BackgroundColor="Transparent"/>
+        <Label
+            Text="{Binding HairDoName}"
+            FontFamily="OpenSansSemibold"
+            FontAttributes="Bold"
+            FontSize="34"
+            HorizontalOptions="Center"
+            VerticalOptions="Center"/>
+        <Label
+            Text="{Binding HairDoPrice, StringFormat='Price: £{0:F2}'}"
+            HorizontalOptions="Fill"
+            FontSize="20"
+            VerticalOptions="Center"/>
+            <Label
+                Text="{Binding Duration, StringFormat='Duration: {0}'}"
+                HorizontalOptions="Fill"
+                FontSize="20"
+                VerticalOptions="Center"/>
+
+            <Label
+                Text="{Binding Category, StringFormat='Category: {0}'}"
+                HorizontalOptions="Fill"
+                FontSize="20"
+                VerticalOptions="Center"/>
+
+            <Label
+            Text="{Binding HairDoDescription, StringFormat='Description: {0}'}"
+            HorizontalOptions="Fill"
+            FontSize="20"
+            VerticalOptions="Center"/>
+        
+        <Grid ColumnDefinitions="Auto" ColumnSpacing="10" HorizontalOptions="Center">
+            <Grid.Style>
+                <Style TargetType="Grid">
+                    <Style.Triggers>
+                        <DataTrigger TargetType="Grid" Binding="{Binding IsAdmin}" Value="True">
+                            <Setter Property="IsVisible" Value="True"/>
+                            <Setter Property="HeightRequest" Value="50"/> 
+                            <Setter Property="IsEnabled" Value="True"/>
+                            <Setter Property="MinimumHeightRequest" Value="50"/>
+                            <Setter Property="MaximumHeightRequest" Value="50"/>
+
+                        </DataTrigger>
+                        <DataTrigger TargetType="Grid" Binding="{Binding IsAdmin}" Value="False">
+                            <Setter Property="ColumnDefinitions" Value="*"/>
+                            <Setter Property="HeightRequest" Value="0"/>
+                            <Setter Property="MaximumHeightRequest" Value="0"/>
+                            <Setter Property="MinimumHeightRequest" Value="0"/>
+                            <Setter Property="IsVisible" Value="False"/>
+                            <Setter Property="IsEnabled" Value="False"/>
+                        </DataTrigger>
+                    </Style.Triggers>
+                </Style>
+            </Grid.Style>
+            <!-- <Button
+                Text="Edit"
+                Style="{StaticResource grey_btn}"
+                Command="{Binding EditHairDoCommand}"
+                HorizontalOptions="Fill"
+                VerticalOptions="Fill"/> -->
+            <Button
+                Text="Delete"
+                Style="{StaticResource grey_btn}"
+                Grid.Column="1"
+                HorizontalOptions="Center"
+                Command="{Binding DeleteHairDoCommand}"
+                VerticalOptions="Fill"/>
+        </Grid>
+    </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

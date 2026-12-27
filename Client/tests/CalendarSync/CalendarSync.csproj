@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net11.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../../HauseOfH/Platforms/iOS/CalendarService.cs" Link="IosCalendarService.cs" />
+    <Compile Include="../../HauseOfH/Platforms/MacCatalyst/CalendarService.cs" Link="MacCalendarService.cs" />
+    <Compile Include="../../HauseOfH/Service/ICalendarService.cs" Link="ICalendarService.cs" />
+    <Compile Include="../../HauseOfH/Model/BookMark.cs" Link="BookMark.cs" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,7 @@
+[2025-11-01 08:18:59 +0000] [30433] [INFO] Starting gunicorn 23.0.0
+[2025-11-01 08:18:59 +0000] [30433] [INFO] Listening at: http://0.0.0.0:5002 (30433)
+[2025-11-01 08:18:59 +0000] [30433] [INFO] Using worker: eventlet
+[2025-11-01 08:18:59 +0000] [30434] [INFO] Booting worker with pid: 30434
+[2025-11-01 08:19:33 +0000] [30433] [INFO] Handling signal: int
+[2025-11-01 08:19:33 +0000] [30434] [INFO] Worker exiting (pid: 30434)
+[2025-11-01 08:19:33 +0000] [30433] [INFO] Shutting down: Master

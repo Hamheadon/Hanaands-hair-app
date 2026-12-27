@@ -1,0 +1,16 @@
+*.venv
+*charge.json
+*.pem
+*payment_int_succ.json
+*.pyc
+*test.py
+*test2.py
+*__pycache__
+*.DS_Store
+.env
+.env.*
+!.env.example
+*secret_key.json
+*playground_secret_key.json
+HairAppBackend
+HauseOfH_Debug*

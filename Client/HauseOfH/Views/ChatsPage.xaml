@@ -1,0 +1,216 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="HauseOfH.Views.ChatsPage"
+             xmlns:customs="clr-namespace:HauseOfH.Controls"
+             xmlns:converters="clr-namespace:HauseOfH.Converters"
+             xmlns:vms="clr-namespace:HauseOfH.ViewModel"
+             NavigatedTo="ContentPage_NavigatedTo"
+             Title="Chats">
+
+
+
+    <!-- <Shell.SearchHandler>
+        <customs:ChatsSearchHandler Chats="{Binding chats}" 
+                SearchBoxVisibility="Collapsible" 
+                DisplayMemberName="ChatDisplayName"
+                Placeholder="Search yo chats"
+                ShowsResults="True">
+            <customs:ChatsSearchHandler.ItemTemplate>
+                <DataTemplate x:DataType="{x:Type vms:ChatViewModel}">
+                    <Grid BackgroundColor="White" HeightRequest="60" Padding="10">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="60"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <ImageButton Source="{Binding ProfilePic}" WidthRequest="50" HeightRequest="50" Aspect="AspectFill" CornerRadius="25"/>
+                        <StackLayout Grid.Column="1" Padding="10">
+                            <Label Text="{Binding ChatDisplayNam}" FontSize="20" FontAttributes="Bold"/>
+                            <Label Text="{Binding LastMessageText}" FontSize="15" TextColor="Gray"/>
+                        </StackLayout>
+                    </Grid>
+                    
+                </DataTemplate>
+            </customs:ChatsSearchHandler.ItemTemplate>
+        </customs:ChatsSearchHandler>
+    </Shell.SearchHandler> -->
+
+    <ContentPage.Resources>
+        <ResourceDictionary>
+            <Style x:Key="RoundRectangle"
+                   TargetType="BoxView">
+                <Setter Property="CornerRadius"
+                        Value="10"/>
+                <Setter Property="BackgroundColor"
+                        Value="White"/>
+            </Style>
+            <converters:LongToTimeConverter x:Key="TimeConverter"/>
+            <DataTemplate x:Key="ChatTemplate"
+                          x:DataType="vms:ChatViewModel">
+                <VerticalStackLayout>
+
+                    <Border x:Name="borderBackground"
+                            Padding="10, 10, 10, 0"
+                            HeightRequest="90">
+                        <Grid
+                            BackgroundColor="{AppThemeBinding Light=White, Dark=#FFA1A1A}"
+                            ColumnDefinitions="70, *, Auto"
+                            Margin="0, 0, 0, 0">
+
+
+                            <ImageButton BackgroundColor="Beige"
+                                         Source="{Binding ChatImage}"
+                                         WidthRequest="50"
+                                         HeightRequest="50"
+                                         Aspect="AspectFill"
+                                         CornerRadius="25"
+                                         Margin="10"/>
+                            <Grid Grid.Column="1"
+                                  Padding="10"
+                                  RowDefinitions="*, *">
+                                <Label Text="{Binding ChatDisplayName}"
+                                       FontSize="20"
+                                       FontFamily="OpenSansSemibold"
+                                       FontAttributes="Bold"/>
+                                <Label Grid.Row="1"
+                                       Text="{Binding LastMessage.MessageText}"
+                                       LineBreakMode="WordWrap"
+                                       FontSize="15">
+                                    <Label.Triggers>
+                                        <DataTrigger TargetType="Label"
+                                                     Binding="{Binding HasUnreadMessages}"
+                                                     Value="True">
+                                            <Setter Property="FontFamily"
+                                                    Value="OpenSansBold"/>
+                                        </DataTrigger>
+                                    </Label.Triggers>
+                                </Label>
+                            </Grid>
+                            <VerticalStackLayout Grid.Column="2" Spacing="4" VerticalOptions="Center">
+                                <Label Text="{Binding LastMessage.Timestamp, Converter={StaticResource TimeConverter}, ConverterParameter=ChatList}"
+                                       FontSize="13" HorizontalTextAlignment="End"/>
+                                <Border IsVisible="{Binding HasUnreadMessages}" HorizontalOptions="End"
+                                        StrokeThickness="0" StrokeShape="RoundRectangle 12" Padding="7,2"
+                                        BackgroundColor="{AppThemeBinding Light={StaticResource SalonGreen}, Dark={StaticResource SalonGreenAccentDark}}">
+                                    <Label Text="{Binding UnreadMessagesCount}" FontSize="12" FontAttributes="Bold"
+                                           SemanticProperties.Description="{Binding UnreadMessagesCount, StringFormat='{0} unread messages'}"
+                                           TextColor="{AppThemeBinding Light=White, Dark={StaticResource SalonGreenTextLight}}"/>
+                                </Border>
+                            </VerticalStackLayout>
+                            <!-- <BoxView Grid.ColumnSpan="3"
+                                     HeightRequest=".5"
+                                     Margin="0, 0, 0, 0"
+                                     VerticalOptions="End"
+                                     BackgroundColor="#000000"></BoxView> -->
+                        </Grid>
+                    </Border>
+                </VerticalStackLayout>
+
+            </DataTemplate>
+
+        </ResourceDictionary>
+    </ContentPage.Resources>
+    <Grid>
+        <Image BackgroundColor="Transparent"
+            HorizontalOptions="Fill"
+            VerticalOptions="Fill"
+            x:Name="Cover"/>
+        <Grid BackgroundColor="{AppThemeBinding Light=#f2f2f2, Dark=Black}"
+              IgnoreSafeArea="True"
+              x:Name="ChatsPageGrid"
+              RowDefinitions="70, *">
+            <Grid ColumnDefinitions="60, *, *"/>
+            <Grid ColumnDefinitions="60, *"
+                  Padding="10">
+                <Button Text="+"
+                        Command="{Binding ShowUsersCommand}"
+                        SemanticProperties.Description="Start a new chat"
+                        FontSize="50"></Button>
+                <Border Grid.Column="1">
+                    <Entry  BackgroundColor="Transparent"
+                            Placeholder="Search customers"
+                            TextChanged="SearchEntry_TextChanged"
+                            FontSize="16">
+
+                    </Entry>
+
+                    <Border.StrokeShape>
+                        <RoundRectangle CornerRadius="10"/>
+                    </Border.StrokeShape>
+                </Border>
+            </Grid>
+            <BoxView Grid.Row="0"
+                     HeightRequest="1"
+                     VerticalOptions="End"
+                     BackgroundColor="#FFCECECE"></BoxView>
+            <RefreshView  Grid.Row="1"
+                          Command="{Binding RefreshChatsCommand}"
+                          x:Name="refresh_view">
+
+                <CollectionView
+                    x:Name="chatsCollection"
+                    ItemsSource="{Binding chats}"
+                    ItemTemplate="{StaticResource ChatTemplate}"
+                    SelectionMode="Single"
+                    ZIndex="0"
+                    SelectionChangedCommand="{Binding SelectChatCommand}"
+                    SelectionChangedCommandParameter="{Binding Source={RelativeSource Self}, Path=SelectedItem}">
+                    <CollectionView.EmptyView>
+                        <Grid>
+
+
+                            <VerticalStackLayout VerticalOptions="Center"
+                                                 Padding="0, 0, 0, 0">
+
+                                <Image Source="weed.gif"
+                                       IsAnimationPlaying="True"></Image>
+                                <Label HorizontalTextAlignment="Center"
+                                       VerticalTextAlignment="Center"
+                                       VerticalOptions="Center"
+                                       FontSize="15">You have no chats from your customers.</Label>
+
+                            </VerticalStackLayout>
+                        </Grid>
+                    </CollectionView.EmptyView>
+                    <CollectionView.ItemsLayout>
+                        <LinearItemsLayout Orientation="Vertical"
+                                           ItemSpacing="1"/>
+                    </CollectionView.ItemsLayout>
+
+
+                </CollectionView>
+            </RefreshView>
+
+            <CollectionView ItemsSource="{Binding SearchChats}"
+                            SelectionMode="Single"
+                            IsVisible="False"
+                            x:Name="searchCollection"
+                            Grid.Row="1"
+                            ZIndex="1"
+                            ItemTemplate="{StaticResource ChatTemplate}"
+                            SelectionChangedCommand="{Binding SelectChatCommand}"
+                            SelectionChangedCommandParameter="{Binding Source={RelativeSource Self}, Path=SelectedItem}">
+                <CollectionView.EmptyView>
+                    <VerticalStackLayout VerticalOptions="Center"
+                                         Padding="0, 0, 0, 0">
+
+                        <Image Source="weed.gif"
+                               IsAnimationPlaying="True"></Image>
+                        <Label HorizontalTextAlignment="Center"
+                               FontSize="15">Your chats search returned no results.</Label>
+
+                    </VerticalStackLayout>
+                </CollectionView.EmptyView>
+                <CollectionView.ItemsLayout>
+                    <LinearItemsLayout Orientation="Vertical"
+                                       ItemSpacing="1"/>
+                </CollectionView.ItemsLayout>
+            </CollectionView>
+
+            <ActivityIndicator x:Name="loadingIndicator" Grid.Row="1" InputTransparent="True"
+                               IsVisible="{Binding IsRunning, Source={RelativeSource Self}, x:DataType=ActivityIndicator}"
+                               HorizontalOptions="Center" VerticalOptions="Center"
+                               SemanticProperties.Description="Loading conversations"/>
+        </Grid>
+    </Grid>
+</ContentPage>

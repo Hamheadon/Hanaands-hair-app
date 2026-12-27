@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="HauseOfH.Views.NestedSettingsPage" Title="Settings"
+             NavigatedTo="ContentPage_NavigatedTo">
+    <Grid RowDefinitions="*,Auto">
+    <ScrollView>
+        
+        <VerticalStackLayout Padding="10, 20" Spacing="10" x:Name="MainLayout">
+            <Border Margin="0,0,0,12" Padding="18" StrokeThickness="0" StrokeShape="RoundRectangle 16"
+                    Background="{AppThemeBinding Light={StaticResource SalonGreenSurfaceLight}, Dark={StaticResource SalonGreenSurfaceDark}}">
+                <Grid ColumnDefinitions="64,*" ColumnSpacing="14">
+                    <Border HeightRequest="64" WidthRequest="64" StrokeThickness="0" StrokeShape="RoundRectangle 32"
+                            VerticalOptions="Center">
+                        <Image x:Name="ProfilePhoto" Source="pfp.png" Aspect="AspectFill"/>
+                    </Border>
+                    <VerticalStackLayout Grid.Column="1" VerticalOptions="Center" Spacing="4">
+                        <Label x:Name="Greeting" Text="Welcome to HauseOfH" FontSize="20" FontAttributes="Bold"
+                               TextColor="{AppThemeBinding Light={StaticResource SalonGreenTextLight}, Dark={StaticResource White}}"
+                               SemanticProperties.HeadingLevel="Level1"/>
+                        <Label x:Name="GreetingDetail" Text="You're browsing as a guest."
+                               TextColor="{AppThemeBinding Light={StaticResource SalonGreen}, Dark={StaticResource SalonGreenAccentDark}}"/>
+                    </VerticalStackLayout>
+                </Grid>
+            </Border>
+            <Label
+                x:Name="BusinessLabel"
+                Text="Your Business"
+                IsVisible="False"
+                VerticalOptions="Center"
+                HorizontalTextAlignment="Start"
+                Margin="15, 0, 0, 0"
+                FontSize="18"
+                HorizontalOptions="Fill"/>
+
+            <Border x:Name="BusinessInfoBorder" IsVisible="False" Margin="0, 10, 0 , 0" Padding="5" BackgroundColor="{AppThemeBinding Light=#f5f5f5, Dark=#1c1c1c}">
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="10"/>
+                </Border.StrokeShape>
+                <VerticalStackLayout>
+                    <Label Text="Manage transactions and reports in your Stripe Dashboard, or start Stripe onboarding."
+                           Margin="15, 10, 15, 0"
+                           FontSize="14"
+                           TextColor="{AppThemeBinding Light=#333333, Dark=#cccccc}"/>
+                    <Button Text="Open Stripe Dashboard" Clicked="OpenStripeDashboard" HeightRequest="50"/>
+                    <Button Text="Manage calendar closures" Clicked="ManageCalendarClosures" HeightRequest="50"/>
+                    <Button
+                        Text="Start Onboarding Process"
+                        Clicked="Start_Onboarding"
+                        HeightRequest="50"/>
+                </VerticalStackLayout>
+            </Border>
+
+            <Label
+                Text="Account Settings"
+                VerticalOptions="Center"
+                HorizontalTextAlignment="Start"
+                Margin="15, 20, 0, 0"
+                FontSize="18"
+                HorizontalOptions="Fill"/>
+
+            <Border Margin="0, 10, 0 , 0" Padding="5"
+                    BackgroundColor="{AppThemeBinding Light=#f5f5f5, Dark=#1c1c1c}">
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="10"/>
+                </Border.StrokeShape>
+                <VerticalStackLayout>
+                    <Button Text="Edit profile" x:Name="EditProfileButton" IsVisible="False" Clicked="EditProfileClicked" HeightRequest="50"/>
+                    <Button Text="Change password" x:Name="ChangePasswordButton" IsVisible="False" Clicked="ChangePasswordClicked" HeightRequest="50"/>
+                    <Button
+                        Text="Log Out" Clicked="LogOutClicked" x:Name="LogOutButton"
+                        HeightRequest="50"/>
+                        <BoxView
+                            HeightRequest="1"
+                            BackgroundColor="{AppThemeBinding Light=#dcdcdc, Dark=#3c3c3c}"/>
+                    <Button
+                        Text="Delete Account" Clicked="DeleteAccountClicked" x:Name="DeleteAccountButton"
+                        HeightRequest="50"/>
+
+                    
+                </VerticalStackLayout>
+            </Border>
+        </VerticalStackLayout>
+    </ScrollView>
+    <HorizontalStackLayout Grid.Row="1" x:Name="AccountProgress" IsVisible="False"
+                           HorizontalOptions="Center" Padding="12" Spacing="10">
+        <ActivityIndicator IsRunning="{Binding IsVisible, Source={x:Reference AccountProgress}, x:DataType=HorizontalStackLayout}"/>
+        <Label x:Name="AccountProgressText" VerticalOptions="Center"/>
+    </HorizontalStackLayout>
+    </Grid>
+   
+</ContentPage>

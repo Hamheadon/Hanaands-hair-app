@@ -1,0 +1,374 @@
+{% extends "main_ui_base.html" %}
+
+{% block heading %}Appointment Details{% endblock %}
+
+{% block styles %}
+<style>
+    .appt-container {
+        max-width: 900px;
+        margin: 40px auto;
+        padding: 40px;
+        background: #fff;
+        border-radius: 12px;
+        box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+    }
+    .section-title {
+        font-family: "Maiden", sans-serif;
+        font-size: 24px;
+        color: #013220;
+        margin-bottom: 16px;
+    }
+    .grid-2 {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 24px;
+    }
+    .card {
+        background: #f8f9fa;
+        border-radius: 10px;
+        padding: 20px;
+        border: 1px solid #e6e6e6;
+    }
+    .hairdo-header {
+        display: flex;
+        gap: 16px;
+        align-items: center;
+    }
+    .hairdo-image {
+        width: 90px;
+        height: 90px;
+        border-radius: 8px;
+        object-fit: cover;
+        border: 2px solid #8cd18c;
+        flex-shrink: 0;
+    }
+    .hairdo-name {
+        font-family: "Maiden", sans-serif;
+        font-size: 20px;
+        color: #013220;
+        margin: 0;
+    }
+    .meta {
+        color: #666;
+        font-family: "Dosis", sans-serif;
+        margin: 4px 0;
+    }
+    .pill {
+        display: inline-block;
+        padding: 4px 10px;
+        background: #e7f5ee;
+        color: #0f5132;
+        border-radius: 999px;
+        font-size: 12px;
+        font-weight: 600;
+    }
+    .price-row {
+        display: flex;
+        justify-content: space-between;
+        margin: 8px 0;
+        font-family: "Dosis", sans-serif;
+    }
+    .price-row.total {
+        border-top: 1px solid #d6eadf;
+        padding-top: 8px;
+        font-weight: 700;
+    }
+    .receipt {
+        margin-top: 20px;
+    }
+    .btn-receipt {
+        display: inline-block;
+        padding: 12px 18px;
+        background: #8cd18c;
+        color: #fff;
+        border-radius: 6px;
+        text-decoration: none;
+        font-weight: 700;
+        transition: background 0.2s ease;
+    }
+    .btn-receipt:hover { background: #013220; color: #fff; }
+    .btn-refund {
+        display: inline-block;
+        padding: 12px 18px;
+        background: #dc3545;
+        color: #fff;
+        border: none;
+        border-radius: 6px;
+        font-weight: 700;
+        font-family: "Dosis", sans-serif;
+        cursor: pointer;
+        transition: background 0.2s ease;
+        margin-left: 10px;
+    }
+    .btn-refund:hover:not(:disabled) { background: #c82333; }
+    .btn-refund.requested {
+        background: #ffc107;
+        color: #000;
+    }
+    .btn-refund.requested:hover {
+        background: #e0a800;
+    }
+    .btn-refund:disabled {
+        background: #ccc;
+        cursor: not-allowed;
+        opacity: 0.6;
+    }
+    .button-group {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+        align-items: center;
+    }
+    .badge-muted { color: #777; }
+    
+    /* Popup styles */
+    .popup-overlay {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.5);
+        z-index: 999;
+        justify-content: center;
+        align-items: center;
+    }
+    
+    .popup-overlay.show {
+        display: flex;
+    }
+    
+    .popup-content {
+        background: #fff;
+        border-radius: 12px;
+        padding: 30px;
+        max-width: 400px;
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+        animation: slideIn 0.3s ease-out;
+    }
+    
+    @keyframes slideIn {
+        from {
+            transform: translateY(-20px);
+            opacity: 0;
+        }
+        to {
+            transform: translateY(0);
+            opacity: 1;
+        }
+    }
+    
+    .popup-icon {
+        font-size: 40px;
+        margin-bottom: 15px;
+    }
+    
+    .popup-title {
+        font-family: "Maiden", sans-serif;
+        font-size: 20px;
+        color: #013220;
+        margin-bottom: 10px;
+    }
+    
+    .popup-message {
+        font-family: "Dosis", sans-serif;
+        color: #666;
+        margin-bottom: 25px;
+        line-height: 1.5;
+    }
+    
+    .popup-message.success {
+        color: #155724;
+    }
+    
+    .popup-message.error {
+        color: #721c24;
+    }
+    
+    .popup-btn {
+        width: 100%;
+        padding: 12px;
+        background: #8cd18c;
+        color: #fff;
+        border: none;
+        border-radius: 6px;
+        font-weight: bold;
+        font-family: "Dosis", sans-serif;
+        cursor: pointer;
+        transition: background 0.2s ease;
+    }
+    
+    .popup-btn:hover {
+        background: #013220;
+    }
+    
+    @media (max-width: 768px) {
+        .grid-2 { grid-template-columns: 1fr; }
+        .button-group { flex-direction: column; }
+        .btn-refund { margin-left: 0; width: 100%; }
+        .popup-content { margin: 20px; max-width: 90vw; }
+    }
+</style>
+{% endblock %}
+
+{% block sub_content %}
+<div class="appt-container">
+    <div class="grid-2">
+        <div class="card">
+            <div class="section-title">Appointment</div>
+            <div class="price-row">
+                <span>Appointment ID</span><span>{{ appointment.id or "N/A" }}</span>
+            </div>
+            <div class="price-row">
+                <span>Date</span><span>{{ appointment.start_time | strftime('%Y-%m-%d') if appointment.start_time else 'N/A' }}</span>
+            </div>
+            <div class="price-row">
+                <span>Time</span><span>{{ appointment.start_time | strftime('%H:%M') if appointment.start_time else 'N/A' }} – {{ appointment.end_time | strftime('%H:%M') if appointment.end_time else 'N/A' }}</span>
+            </div>
+            <div class="price-row">
+                <span>Price Paid</span><span>£{{ appointment.price_paid or 0 }}</span>
+            </div>
+            <div class="price-row total">
+                <span>Status</span><span class="pill">Scheduled</span>
+            </div>
+            <div class="receipt">
+                <div class="button-group">
+                    {% if receipt_url %}
+                        <a class="btn-receipt" href="{{ receipt_url }}" target="_blank" rel="noopener">View Receipt</a>
+                    {% else %}
+                        <span class="badge-muted">Receipt unavailable.</span>
+                    {% endif %}
+                    {% if not appointment.is_expired %}
+                        <button class="btn-refund{% if appointment.refund_requested %} requested{% endif %}" onclick="toggleRefund('{{ appointment.id }}', {{ appointment.refund_requested|lower }})" title="{% if appointment.refund_requested %}Click to retract your refund request{% else %}Click to request a refund{% endif %}">
+                            {% if appointment.refund_requested %}Retract Refund Request{% else %}Request Refund{% endif %}
+                        </button>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="section-title">Hair Service</div>
+            {% if hairdo %}
+            <div class="hairdo-header">
+                <img src="{{ hairdo.imageURL }}" alt="{{ hairdo.name }}" class="hairdo-image">
+                <div>
+                    <p class="hairdo-name">{{ hairdo.name }}</p>
+                    <p class="meta">{{ hairdo.category }}</p>
+                    <span class="pill">Duration: {{ hairdo.duration }} mins</span>
+                </div>
+            </div>
+            <div style="margin-top: 12px;">
+                <div class="price-row">
+                    <span>Service Price</span><span>£{{ hairdo.price }}</span>
+                </div>
+            </div>
+            {% else %}
+            <p class="meta">Hair service details unavailable.</p>
+            {% endif %}
+        </div>
+</div>
+
+<!-- Popup Overlay -->
+<div id="popupOverlay" class="popup-overlay">
+    <div class="popup-content">
+        <div class="popup-icon" id="popupIcon">⏳</div>
+        <div class="popup-title" id="popupTitle">Processing...</div>
+        <div class="popup-message" id="popupMessage">Your refund request is being processed.</div>
+        <button class="popup-btn" onclick="closePopup()">Dismiss</button>
+    </div>
+</div>
+
+<script>
+function toggleRefund(appointmentId, isRequested) {
+    if (isRequested) {
+        // Retract refund request
+        showPopup('⏳', 'Processing...', 'Retracting your refund request...', false);
+        
+        fetch('/appointment/' + appointmentId + '/retract-refund', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'X-CSRF-Token': document.querySelector('meta[name="csrf-token"]').content
+            }
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data.success) {
+                showPopup('✅', 'Success!', 'Your refund request has been retracted.', true);
+                // Update the button state
+                const button = document.querySelector('.btn-refund');
+                button.classList.remove('requested');
+                button.textContent = 'Request Refund';
+                button.title = 'Click to request a refund';
+                button.onclick = function() { toggleRefund(appointmentId, false); };
+            } else {
+                showPopup('❌', 'Request Failed', data.message || 'Failed to retract refund request. Please try again.', true);
+            }
+        })
+        .catch(error => {
+            console.error('Error:', error);
+            showPopup('❌', 'Error', 'An error occurred while retracting refund request. Please try again.', true);
+        });
+    } else {
+        // Request refund
+        showPopup('⏳', 'Processing...', 'Submitting your refund request...', false);
+        
+        fetch('/appointment/' + appointmentId + '/request-refund', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'X-CSRF-Token': document.querySelector('meta[name="csrf-token"]').content
+            }
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data.success) {
+                showPopup('✅', 'Success!', 'Refund request submitted successfully. We will process it within 5-7 business days.', true);
+                // Update the button state
+                const button = document.querySelector('.btn-refund');
+                button.classList.add('requested');
+                button.textContent = 'Retract Refund Request';
+                button.title = 'Click to retract your refund request';
+                button.onclick = function() { toggleRefund(appointmentId, true); };
+            } else {
+                showPopup('❌', 'Request Failed', data.message || 'Failed to request refund. Please try again.', true);
+            }
+        })
+        .catch(error => {
+            console.error('Error:', error);
+            showPopup('❌', 'Error', 'An error occurred while requesting refund. Please try again.', true);
+        });
+    }
+}
+
+function showPopup(icon, title, message, isError = false) {
+    const overlay = document.getElementById('popupOverlay');
+    const iconEl = document.getElementById('popupIcon');
+    const titleEl = document.getElementById('popupTitle');
+    const messageEl = document.getElementById('popupMessage');
+    
+    iconEl.textContent = icon;
+    titleEl.textContent = title;
+    messageEl.textContent = message;
+    
+    // Update message color based on success/error
+    messageEl.className = 'popup-message ' + (isError ? (title.includes('Success') ? 'success' : 'error') : '');
+    
+    overlay.classList.add('show');
+}
+
+function closePopup() {
+    const overlay = document.getElementById('popupOverlay');
+    overlay.classList.remove('show');
+}
+
+// Close popup when clicking outside
+document.getElementById('popupOverlay').addEventListener('click', function(e) {
+    if (e.target === this) {
+        closePopup();
+    }
+});
+</script>
+{% endblock %}

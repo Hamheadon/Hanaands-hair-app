@@ -1,0 +1,10 @@
+.git
+.gitignore
+.venv
+*.venv
+__pycache__
+.env
+.env.*
+secret_key.json
+key.pem
+*.log

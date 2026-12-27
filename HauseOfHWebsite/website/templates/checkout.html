@@ -1,0 +1,392 @@
+{% extends "main_ui_base.html" %}
+
+{% block heading %}Book Appointment{% endblock %}
+
+{% block styles %}
+<style>
+    .checkout-container {
+        max-width: 800px;
+        margin: 40px auto;
+        padding: 40px;
+        background-color: #ffffff;
+        border-radius: 12px;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+    }
+
+    .checkout-content {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 40px;
+        margin-bottom: 30px;
+    }
+
+    .hairdo-summary {
+        text-align: center;
+    }
+
+    .hairdo-image {
+        width: 100%;
+        max-width: 250px;
+        border-radius: 8px;
+        margin-bottom: 20px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    }
+
+    .hairdo-details h3 {
+        font-family: "Maiden", sans-serif;
+        font-size: 24px;
+        color: #013220;
+        margin-bottom: 10px;
+    }
+
+    .hairdo-category {
+        color: #666;
+        font-family: "Dosis", sans-serif;
+        font-size: 14px;
+        margin-bottom: 15px;
+    }
+
+    .booking-form {
+        background-color: #f8f9fa;
+        padding: 30px;
+        border-radius: 8px;
+    }
+
+    .form-section {
+        margin-bottom: 25px;
+    }
+
+    .form-section label {
+        display: block;
+        font-weight: 600;
+        color: #333;
+        font-family: "Dosis", sans-serif;
+        margin-bottom: 8px;
+    }
+
+    .form-section input,
+    .form-section select {
+        width: 100%;
+        padding: 12px;
+        border: 2px solid #ddd;
+        border-radius: 6px;
+        font-family: "Dosis", sans-serif;
+        font-size: 16px;
+        box-sizing: border-box;
+        transition: border-color 0.3s ease;
+    }
+
+    .form-section input:focus,
+    .form-section select:focus {
+        outline: none;
+        border-color: #013220;
+        box-shadow: 0 0 0 3px rgba(1, 50, 32, 0.1);
+    }
+
+    .price-summary {
+        background-color: #f0f8f0;
+        padding: 25px;
+        border-radius: 8px;
+        margin-bottom: 30px;
+        border-left: 4px solid #8cd18c;
+    }
+
+    .price-row {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 12px;
+        font-family: "Dosis", sans-serif;
+        font-size: 16px;
+    }
+
+    .price-row.total {
+        border-top: 2px solid #8cd18c;
+        padding-top: 12px;
+        font-weight: bold;
+        color: #013220;
+        font-size: 18px;
+    }
+
+    .fee-highlight {
+        background-color: #fff3cd;
+        padding: 15px;
+        border-radius: 6px;
+        margin-top: 15px;
+        font-size: 14px;
+        color: #856404;
+        font-family: "Dosis", sans-serif;
+        border: 1px solid #ffeeba;
+    }
+
+    .error-message {
+        background-color: #f8d7da;
+        color: #721c24;
+        padding: 15px;
+        border-radius: 6px;
+        margin-bottom: 20px;
+        display: none;
+        font-family: "Dosis", sans-serif;
+        border: 1px solid #f5c6cb;
+    }
+
+    .btn-checkout {
+        width: 100%;
+        padding: 14px;
+        background-color: #8cd18c;
+        color: #fff;
+        border: none;
+        border-radius: 6px;
+        font-size: 18px;
+        font-weight: bold;
+        font-family: "Dosis", sans-serif;
+        cursor: pointer;
+        transition: background-color 0.3s ease;
+    }
+
+    .btn-checkout:hover {
+        background-color: #013220;
+    }
+
+    .btn-checkout:disabled {
+        background-color: #ccc;
+        cursor: not-allowed;
+    }
+
+    /* Loading Overlay */
+    .loading-overlay {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.6);
+        z-index: 9999;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .loading-overlay.show {
+        display: flex;
+    }
+
+    .loading-content {
+        background: #fff;
+        border-radius: 12px;
+        padding: 40px;
+        text-align: center;
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+        max-width: 300px;
+        animation: slideIn 0.3s ease-out;
+    }
+
+    @keyframes slideIn {
+        from {
+            transform: translateY(-20px);
+            opacity: 0;
+        }
+        to {
+            transform: translateY(0);
+            opacity: 1;
+        }
+    }
+
+    .spinner {
+        width: 50px;
+        height: 50px;
+        border: 4px solid #f0f8f0;
+        border-top: 4px solid #8cd18c;
+        border-radius: 50%;
+        animation: spin 1s linear infinite;
+        margin: 0 auto 20px;
+    }
+
+    @keyframes spin {
+        0% {
+            transform: rotate(0deg);
+        }
+        100% {
+            transform: rotate(360deg);
+        }
+    }
+
+    .loading-text {
+        font-family: "Maiden", sans-serif;
+        font-size: 20px;
+        color: #013220;
+        margin-bottom: 10px;
+        font-weight: bold;
+    }
+
+    .loading-subtext {
+        font-family: "Dosis", sans-serif;
+        font-size: 14px;
+        color: #666;
+    }
+
+    @media (max-width: 768px) {
+        .checkout-content {
+            grid-template-columns: 1fr;
+            gap: 20px;
+        }
+
+        .checkout-container {
+            margin: 20px;
+            padding: 20px;
+        }
+
+        .loading-content {
+            margin: 20px;
+            max-width: 90vw;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block sub_content %}
+<!-- Loading Overlay -->
+<div id="loadingOverlay" class="loading-overlay">
+    <div class="loading-content">
+        <div class="spinner"></div>
+        <div class="loading-text">Processing Payment</div>
+        <div class="loading-subtext">Please wait while we redirect you to checkout...</div>
+    </div>
+</div>
+
+<div class="checkout-container">
+    <div class="checkout-content">
+        <div class="hairdo-summary">
+            <img src="{{ hairdo.imageURL }}" alt="{{ hairdo.name }}" class="hairdo-image">
+            <div class="hairdo-details">
+                <h3>{{ hairdo.name }}</h3>
+                <p class="hairdo-category">{{ hairdo.category }}</p>
+                <p style="margin-top: 15px; font-size: 18px; color: #013220; font-weight: bold;">
+                    £{{ hairdo.price }}
+                </p>
+                <p style="color: #666; font-size: 14px; margin-top: 10px;">Duration: {{ hairdo.duration }} mins</p>
+            </div>
+        </div>
+
+        <form id="checkoutForm" method="POST">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <div class="price-summary">
+                <div class="price-row">
+                    <span>Hair Service:</span>
+                    <span>£{{ hairdo.price }}</span>
+                </div>
+                <div class="price-row">
+                    <span>Booking Fee:</span>
+                    <span>£{{ booking_fee }}</span>
+                </div>
+                <div class="price-row total">
+                    <span>Total Charged Today: £{{ booking_fee }}</span>
+          
+                </div>
+                <div class="fee-highlight">
+                    ⓘ Only the booking fee (£{{ booking_fee }}) is charged today. The remaining balance (£{{ hairdo.price }}) will be due on the day of your appointment.
+                </div>
+            </div>
+
+            <div class="error-message" id="errorMessage"></div>
+
+            {% if not current_user.is_authenticated %}
+            <div class="form-section">
+                <label for="email">Email Address</label>
+                <input type="email" id="email" name="email" required placeholder="your@email.com">
+            </div>
+            {% endif %}
+
+            <div class="form-section">
+                <label for="appointmentDate">Appointment Date</label>
+                <input type="date" id="appointmentDate" name="appointmentDate" required 
+                    min="{{ min_date }}">
+            </div>
+
+            <div class="form-section">
+                <label for="appointmentTime">Appointment Time</label>
+                <input type="time" id="appointmentTime" name="appointmentTime" required>
+            </div>
+
+            <button type="submit" class="btn-checkout" id="submitBtn">Confirm Booking (Pay £{{ booking_fee }})</button>
+        </form>
+    </div>
+</div>
+
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.1/jquery.min.js"></script>
+<script>
+    $(document).ready(function () {
+        // Set minimum date to today
+        const today = new Date().toISOString().split('T')[0];
+        $('#appointmentDate').attr('min', today);
+
+        $('#checkoutForm').submit(function (e) {
+            e.preventDefault();
+            $('#errorMessage').hide();
+
+            const appointmentDate = $('#appointmentDate').val();
+            const appointmentTime = $('#appointmentTime').val();
+            const email = $('#email').val() || '{{ current_user.name if current_user.is_authenticated else "" }}';
+
+            if (!appointmentDate || !appointmentTime) {
+                $('#errorMessage').html('Please select both date and time').show();
+                return;
+            }
+
+            const formData = {
+                hairdo_id: '{{ hairdo.id }}',
+                appointment_date: appointmentDate,
+                appointment_time: appointmentTime,
+                email: email
+            };
+
+            $.ajax({
+                type: 'POST',
+                url: '/checkout/confirm',
+                headers: { 'X-CSRF-Token': document.querySelector('meta[name="csrf-token"]').content },
+                contentType: 'application/json',
+                dataType: 'json',
+                data: JSON.stringify(formData),
+                statusCode: {
+                    200: function (response) {
+                        if (response && response.url) {
+                            window.location.href = response.url; // Redirect to Stripe hosted checkout
+                        } else {
+                            $('#errorMessage').html(response?.message || 'Missing checkout URL in response').show();
+                        }
+                    }
+                },
+                error: function (xhr, status, error) {
+                    // Handle 409 Conflict (slot overlap)
+                    if (xhr.status === 409) {
+                        let occupiedSlots = [];
+                        
+                        try {
+                            const responseData = JSON.parse(xhr.responseText);
+                            occupiedSlots = responseData.occupied_slots || [];
+                        } catch (e) {
+                            console.error("Failed to parse 409 response:", e);
+                        }
+                        
+                        // Ensure it's an array
+                        if (!Array.isArray(occupiedSlots)) {
+                            occupiedSlots = Object.values(occupiedSlots || {});
+                        }
+                        
+                        const slotsDisplay = occupiedSlots.join(', ');
+                        console.log("Occupied slots array: ", occupiedSlots);
+                        console.log("Occupied slots display: ", slotsDisplay);
+                        $('#errorMessage').html("The slot you've selected is not available. Occupied slots: " + slotsDisplay).show();
+                    } else {
+                        // Handle other errors
+                        let errorMsg = 'An error occurred. Please try again.';
+                        if (xhr.responseJSON && xhr.responseJSON.message) {
+                            errorMsg = xhr.responseJSON.message;
+                        }
+                        $('#errorMessage').html(errorMsg).show();
+                    }
+                }
+            });
+        });
+    });
+</script>
+{% endblock %}

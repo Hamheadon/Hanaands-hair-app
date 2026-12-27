@@ -1,0 +1,140 @@
+2026-12-21 10:49:15.380Z  Acquired usage assertion.
+
+	Launched application with com.hamheadon.hairapp bundle identifier.
+
+	Waiting for the application to terminate…
+
+	2026-12-21 10:49:31.470 HauseOfH[94042:8218740] You've implemented -[<UIApplicationDelegate> application:performFetchWithCompletionHandler:], but you still need to add "fetch" to the list of your supported UIBackgroundModes in your Info.plist.
+
+	2026-12-21 10:49:36.655 HauseOfH[94042:8218740] [Microsoft.Maui.DevFlow] Agent started on port 9223
+
+	2026-12-21 10:49:37.347 HauseOfH[94042:8218740] [Microsoft.Maui.DevFlow.Agent] HTTP server started on port 9223
+
+HauseOfH.dll: Loaded '/Volumes/Extreme_SSD/CS_forever/Hybrids/HairApp/Client/HauseOfH/bin/Debug/net11.0-ios/ios-arm64/HauseOfH.app/System.Private.CoreLib.dll'. Module was built without symbols.
+HauseOfH.dll: Loaded '/Volumes/Extreme_SSD/CS_forever/Hybrids/HairApp/Client/HauseOfH/bin/Debug/net11.0-ios/ios-arm64/HauseOfH.app/Microsoft.iOS.dll'. Symbols loaded.
+HauseOfH.dll: Loaded '/Volumes/Extreme_SSD/CS_forever/Hybrids/HairApp/Client/HauseOfH/bin/Debug/net11.0-ios/ios-arm64/HauseOfH.app/_Microsoft.iOS.TypeMaps.dll'. Module was built without symbols.
+HauseOfH.dll: Loaded '/Volumes/Extreme_SSD/CS_forever/Hybrids/HairApp/Client/HauseOfH/bin/Debug/net11.0-ios/ios-arm64/HauseOfH.app/_CommunityToolkit.Maui.TypeMap.dll'. Module was built without symbols.
+HauseOfH.dll: Loaded '/Volumes/Extreme_SSD/CS_forever/Hybrids/HairApp/Client/HauseOfH/bin/Debug/net11.0-ios/ios-arm64/HauseOfH.app/_CommunityToolkit.Maui.Core.TypeMap.dll'. Module was built without symbols.
+HauseOfH.dll: Loaded '/Volumes/Extreme_SSD/CS_forever/Hybrids/HairApp/Client/HauseOfH/bin/Debug/net11.0-ios/ios-arm64/HauseOfH.app/_Firebase.CloudMessaging.TypeMap.dll'. Module was built without symbols.
+HauseOfH.dll: Loaded '/Volumes/Extreme_SSD/CS_forever/Hybrids/HairApp/Client/HauseOfH/bin/Debug/net11.0-ios/ios-arm64/HauseOfH.app/_Firebase.Core.TypeMap.dll'. Module was built without symbols.
+HauseOfH.dll: Loaded '/Volumes/Extreme_SSD/CS_forever/Hybrids/HairApp/Client/HauseOfH/bin/Debug/net11.0-ios/ios-arm64/HauseOfH.app/_Firebase.Installations.TypeMap.dll'. Module was built without symbols.
+HauseOfH.dll: Loaded '/Volumes/Extreme_SSD/CS_forever/Hybrids/HairApp/Client/HauseOfH/bin/Debug/net11.0-ios/ios-arm64/HauseOfH.app/_HauseOfH.TypeMap.dll'. Module was built without symbols.
+HauseOfH.dll: Loaded '/Volumes/Extreme_SSD/CS_forever/Hybrids/HairApp/Client/HauseOfH/bin/Debug/net11.0-ios/ios-arm64/HauseOfH.app/_Microsoft.iOS.TypeMap.dll'. Module was built without symbols.
+HauseOfH.dll: Loaded '/Volumes/Extreme_SSD/CS_forever/Hybrids/HairApp/Client/HauseOfH/bin/Debug/net11.0-ios/ios-arm64/HauseOfH.app/_Microsoft.Maui.TypeMap.dll'. Module was built without symbols.
+HauseOfH.dll: Loaded '/Volumes/Extreme_SSD/CS_forever/Hybrids/HairApp/Client/HauseOfH/bin/Debug/net11.0-ios/ios-arm64/HauseOfH.app/_Microsoft.Maui.Controls.TypeMap.dll'. Module was built without symbols.
+HauseOfH.dll: Loaded '/Volumes/Extreme_SSD/CS_forever/Hybrids/HairApp/Client/HauseOfH/bin/Debug/net11.0-ios/ios-arm64/HauseOfH.app/_Microsoft.Maui.DevFlow.Agent.TypeMap.dll'. Module was built without symbols.
+HauseOfH.dll: Loaded '/Volumes/Extreme_SSD/CS_forever/Hybrids/HairApp/Client/HauseOfH/bin/Debug/net11.0-ios/ios-arm64/HauseOfH.app/_Microsoft.Maui.Essentials.TypeMap.dll'. Module was built without symbols.
+HauseOfH.dll: Loaded '/Volumes/Extreme_SSD/CS_forever/Hybrids/HairApp/Client/HauseOfH/bin/Debug/net11.0-ios/ios-arm64/HauseOfH.app/_Microsoft.Maui.Graphics.TypeMap.dll'. Module was built without symbols.
+HauseOfH.dll: Loaded '/Volumes/Extreme_SSD/CS_forever/Hybrids/HairApp/Client/HauseOfH/bin/Debug/net11.0-ios/ios-arm64/HauseOfH.app/_Mopups.TypeMap.dll'. Module was built without symbols.
+HauseOfH.dll: Loaded '/Volumes/Extreme_SSD/CS_forever/Hybrids/HairApp/Client/HauseOfH/bin/Debug/net11.0-ios/ios-arm64/HauseOfH.app/_Plugin.Firebase.CloudMessaging.TypeMap.dll'. Module was built without symbols.
+HauseOfH.dll: Loaded '/Volumes/Extreme_SSD/CS_forever/Hybrids/HairApp/Client/HauseOfH/bin/Debug/net11.0-ios/ios-arm64/HauseOfH.app/_Plugin.LocalNotification.TypeMap.dll'. Module was built without symbols.
+HauseOfH.dll: Loaded '/Volumes/Extreme_SSD/CS_forever/Hybrids/HairApp/Client/HauseOfH/bin/Debug/net11.0-ios/ios-arm64/HauseOfH.app/HauseOfH.dll'. Symbols loaded.
+HauseOfH.dll: Loaded '/Volumes/Extreme_SSD/CS_forever/Hybrids/HairApp/Client/HauseOfH/bin/Debug/net11.0-ios/ios-arm64/HauseOfH.app/System.Runtime.dll'. Module was built without symbols.
+HauseOfH.dll: Loaded '/Volumes/Extreme_SSD/CS_forever/Hybrids/HairApp/Client/HauseOfH/bin/Debug/net11.0-ios/ios-arm64/HauseOfH.app/System.Private.Uri.dll'. Module was built without symbols.
+HauseOfH.dll: Loaded '/Volumes/Extreme_SSD/CS_forever/Hybrids/HairApp/Client/HauseOfH/bin/Debug/net11.0-ios/ios-arm64/HauseOfH.app/Microsoft.Maui.Controls.dll'. Symbols loaded.
+HauseOfH.dll: Loaded '/Volumes/Extreme_SSD/CS_forever/Hybrids/HairApp/Client/HauseOfH/bin/Debug/net11.0-ios/ios-arm64/HauseOfH.app/Microsoft.Maui.dll'. Symbols loaded.
+HauseOfH.dll: Loaded '/Volumes/Extreme_SSD/CS_forever/Hybrids/HairApp/Client/HauseOfH/bin/Debug/net11.0-ios/ios-arm64/HauseOfH.app/System.Text.RegularExpressions.dll'. Module was built without symbols.
+HauseOfH.dll: Loaded '/Volumes/Extreme_SSD/CS_forever/Hybrids/HairApp/Client/HauseOfH/bin/Debug/net11.0-ios/ios-arm64/HauseOfH.app/System.Collections.dll'. Module was built without symbols.
+HauseOfH.dll: Loaded '/Volumes/Extreme_SSD/CS_forever/Hybrids/HairApp/Client/HauseOfH/bin/Debug/net11.0-ios/ios-arm64/HauseOfH.app/System.ObjectModel.dll'. Module was built without symbols.
+HauseOfH.dll: Loaded '/Volumes/Extreme_SSD/CS_forever/Hybrids/HairApp/Client/HauseOfH/bin/Debug/net11.0-ios/ios-arm64/HauseOfH.app/Microsoft.Maui.Graphics.dll'. Symbols loaded.
+HauseOfH.dll: Loaded '/Volumes/Extreme_SSD/CS_forever/Hybrids/HairApp/Client/HauseOfH/bin/Debug/net11.0-ios/ios-arm64/HauseOfH.app/System.ComponentModel.Primitives.dll'. Module was built without symbols.
+HauseOfH.dll: Loaded '/Volumes/Extreme_SSD/CS_forever/Hybrids/HairApp/Client/HauseOfH/bin/Debug/net11.0-ios/ios-arm64/HauseOfH.app/System.ComponentModel.dll'. Module was built without symbols.
+HauseOfH.dll: Loaded '/Volumes/Extreme_SSD/CS_forever/Hybrids/HairApp/Client/HauseOfH/bin/Debug/net11.0-ios/ios-arm64/HauseOfH.app/System.Collections.NonGeneric.dll'. Module was built without symbols.
+HauseOfH.dll: Loaded '/Volumes/Extreme_SSD/CS_forever/Hybrids/HairApp/Client/HauseOfH/bin/Debug/net11.0-ios/ios-arm64/HauseOfH.app/System.ComponentModel.TypeConverter.dll'. Module was built without symbols.
+HauseOfH.dll: Loaded '/Volumes/Extreme_SSD/CS_forever/Hybrids/HairApp/Client/HauseOfH/bin/Debug/net11.0-ios/ios-arm64/HauseOfH.app/System.Drawing.Primitives.dll'. Module was built without symbols.
+HauseOfH.dll: Loaded '/Volumes/Extreme_SSD/CS_forever/Hybrids/HairApp/Client/HauseOfH/bin/Debug/net11.0-ios/ios-arm64/HauseOfH.app/System.Linq.dll'. Module was built without symbols.
+HauseOfH.dll: Loaded '/Volumes/Extreme_SSD/CS_forever/Hybrids/HairApp/Client/HauseOfH/bin/Debug/net11.0-ios/ios-arm64/HauseOfH.app/System.Collections.Specialized.dll'. Module was built without symbols.
+HauseOfH.dll: Loaded '/Volumes/Extreme_SSD/CS_forever/Hybrids/HairApp/Client/HauseOfH/bin/Debug/net11.0-ios/ios-arm64/HauseOfH.app/System.Private.Xml.Linq.dll'. Module was built without symbols.
+HauseOfH.dll: Loaded '/Volumes/Extreme_SSD/CS_forever/Hybrids/HairApp/Client/HauseOfH/bin/Debug/net11.0-ios/ios-arm64/HauseOfH.app/System.Private.Xml.dll'. Module was built without symbols.
+HauseOfH.dll: Loaded '/Volumes/Extreme_SSD/CS_forever/Hybrids/HairApp/Client/HauseOfH/bin/Debug/net11.0-ios/ios-arm64/HauseOfH.app/System.Diagnostics.TraceSource.dll'. Module was built without symbols.
+HauseOfH.dll: Loaded '/Volumes/Extreme_SSD/CS_forever/Hybrids/HairApp/Client/HauseOfH/bin/Debug/net11.0-ios/ios-arm64/HauseOfH.app/System.Net.Primitives.dll'. Module was built without symbols.
+HauseOfH.dll: Loaded '/Volumes/Extreme_SSD/CS_forever/Hybrids/HairApp/Client/HauseOfH/bin/Debug/net11.0-ios/ios-arm64/HauseOfH.app/System.Net.Http.dll'. Module was built without symbols.
+HauseOfH.dll: Loaded '/Volumes/Extreme_SSD/CS_forever/Hybrids/HairApp/Client/HauseOfH/bin/Debug/net11.0-ios/ios-arm64/HauseOfH.app/System.Net.Security.dll'. Module was built without symbols.
+HauseOfH.dll: Loaded '/Volumes/Extreme_SSD/CS_forever/Hybrids/HairApp/Client/HauseOfH/bin/Debug/net11.0-ios/ios-arm64/HauseOfH.app/System.Security.Cryptography.dll'. Module was built without symbols.
+HauseOfH.dll: Loaded '/Volumes/Extreme_SSD/CS_forever/Hybrids/HairApp/Client/HauseOfH/bin/Debug/net11.0-ios/ios-arm64/HauseOfH.app/System.Formats.Asn1.dll'. Module was built without symbols.
+HauseOfH.dll: Loaded '/Volumes/Extreme_SSD/CS_forever/Hybrids/HairApp/Client/HauseOfH/bin/Debug/net11.0-ios/ios-arm64/HauseOfH.app/System.Runtime.Numerics.dll'. Module was built without symbols.
+HauseOfH.dll: Loaded '/Volumes/Extreme_SSD/CS_forever/Hybrids/HairApp/Client/HauseOfH/bin/Debug/net11.0-ios/ios-arm64/HauseOfH.app/System.Memory.dll'. Module was built without symbols.
+HauseOfH.dll: Loaded '/Volumes/Extreme_SSD/CS_forever/Hybrids/HairApp/Client/HauseOfH/bin/Debug/net11.0-ios/ios-arm64/HauseOfH.app/System.Net.Sockets.dll'. Module was built without symbols.
+HauseOfH.dll: Loaded '/Volumes/Extreme_SSD/CS_forever/Hybrids/HairApp/Client/HauseOfH/bin/Debug/net11.0-ios/ios-arm64/HauseOfH.app/System.Diagnostics.DiagnosticSource.dll'. Module was built without symbols.
+HauseOfH.dll: Loaded '/Volumes/Extreme_SSD/CS_forever/Hybrids/HairApp/Client/HauseOfH/bin/Debug/net11.0-ios/ios-arm64/HauseOfH.app/System.Net.NameResolution.dll'. Module was built without symbols.
+HauseOfH.dll: Loaded '/Volumes/Extreme_SSD/CS_forever/Hybrids/HairApp/Client/HauseOfH/bin/Debug/net11.0-ios/ios-arm64/HauseOfH.app/System.Collections.Concurrent.dll'. Module was built without symbols.
+HauseOfH.dll: Loaded '/Volumes/Extreme_SSD/CS_forever/Hybrids/HairApp/Client/HauseOfH/bin/Debug/net11.0-ios/ios-arm64/HauseOfH.app/System.Threading.Channels.dll'. Module was built without symbols.
+HauseOfH.dll: Loaded '/Volumes/Extreme_SSD/CS_forever/Hybrids/HairApp/Client/HauseOfH/bin/Debug/net11.0-ios/ios-arm64/HauseOfH.app/System.Net.NetworkInformation.dll'. Module was built without symbols.
+HauseOfH.dll: Loaded '/Volumes/Extreme_SSD/CS_forever/Hybrids/HairApp/Client/HauseOfH/bin/Debug/net11.0-ios/ios-arm64/HauseOfH.app/System.Linq.Expressions.dll'. Module was built without symbols.
+HauseOfH.dll: Loaded '/Volumes/Extreme_SSD/CS_forever/Hybrids/HairApp/Client/HauseOfH/bin/Debug/net11.0-ios/ios-arm64/HauseOfH.app/Microsoft.Maui.Essentials.dll'. Symbols loaded.
+HauseOfH.dll: Loaded '/Volumes/Extreme_SSD/CS_forever/Hybrids/HairApp/Client/HauseOfH/bin/Debug/net11.0-ios/ios-arm64/HauseOfH.app/Microsoft.Extensions.Logging.Abstractions.dll'. Module was built without symbols.
+HauseOfH.dll: Loaded '/Volumes/Extreme_SSD/CS_forever/Hybrids/HairApp/Client/HauseOfH/bin/Debug/net11.0-ios/ios-arm64/HauseOfH.app/Microsoft.Extensions.DependencyInjection.Abstractions.dll'. Module was built without symbols.
+HauseOfH.dll: Loaded '/Volumes/Extreme_SSD/CS_forever/Hybrids/HairApp/Client/HauseOfH/bin/Debug/net11.0-ios/ios-arm64/HauseOfH.app/System.Text.Json.dll'. Module was built without symbols.
+HauseOfH.dll: Loaded '/Volumes/Extreme_SSD/CS_forever/Hybrids/HairApp/Client/HauseOfH/bin/Debug/net11.0-ios/ios-arm64/HauseOfH.app/System.IO.Pipelines.dll'. Module was built without symbols.
+HauseOfH.dll: Loaded '/Volumes/Extreme_SSD/CS_forever/Hybrids/HairApp/Client/HauseOfH/bin/Debug/net11.0-ios/ios-arm64/HauseOfH.app/System.Text.Encodings.Web.dll'. Module was built without symbols.
+HauseOfH.dll: Loaded '/Volumes/Extreme_SSD/CS_forever/Hybrids/HairApp/Client/HauseOfH/bin/Debug/net11.0-ios/ios-arm64/HauseOfH.app/Microsoft.Extensions.Configuration.dll'. Module was built without symbols.
+HauseOfH.dll: Loaded '/Volumes/Extreme_SSD/CS_forever/Hybrids/HairApp/Client/HauseOfH/bin/Debug/net11.0-ios/ios-arm64/HauseOfH.app/Microsoft.Extensions.Configuration.Abstractions.dll'. Module was built without symbols.
+HauseOfH.dll: Loaded '/Volumes/Extreme_SSD/CS_forever/Hybrids/HairApp/Client/HauseOfH/bin/Debug/net11.0-ios/ios-arm64/HauseOfH.app/Microsoft.Extensions.Primitives.dll'. Module was built without symbols.
+HauseOfH.dll: Loaded '/Volumes/Extreme_SSD/CS_forever/Hybrids/HairApp/Client/HauseOfH/bin/Debug/net11.0-ios/ios-arm64/HauseOfH.app/Microsoft.Extensions.Hosting.Abstractions.dll'. Module was built without symbols.
+HauseOfH.dll: Loaded '/Volumes/Extreme_SSD/CS_forever/Hybrids/HairApp/Client/HauseOfH/bin/Debug/net11.0-ios/ios-arm64/HauseOfH.app/Microsoft.Extensions.Diagnostics.Abstractions.dll'. Module was built without symbols.
+HauseOfH.dll: Loaded '/Volumes/Extreme_SSD/CS_forever/Hybrids/HairApp/Client/HauseOfH/bin/Debug/net11.0-ios/ios-arm64/HauseOfH.app/Microsoft.Extensions.DependencyInjection.dll'. Module was built without symbols.
+HauseOfH.dll: Loaded '/Volumes/Extreme_SSD/CS_forever/Hybrids/HairApp/Client/HauseOfH/bin/Debug/net11.0-ios/ios-arm64/HauseOfH.app/Microsoft.Extensions.Logging.dll'. Module was built without symbols.
+HauseOfH.dll: Loaded '/Volumes/Extreme_SSD/CS_forever/Hybrids/HairApp/Client/HauseOfH/bin/Debug/net11.0-ios/ios-arm64/HauseOfH.app/Microsoft.Extensions.Options.dll'. Module was built without symbols.
+HauseOfH.dll: Loaded '/Volumes/Extreme_SSD/CS_forever/Hybrids/HairApp/Client/HauseOfH/bin/Debug/net11.0-ios/ios-arm64/HauseOfH.app/System.Runtime.InteropServices.dll'. Module was built without symbols.
+HauseOfH.dll: Loaded '/Volumes/Extreme_SSD/CS_forever/Hybrids/HairApp/Client/HauseOfH/bin/Debug/net11.0-ios/ios-arm64/HauseOfH.app/Microsoft.Maui.Controls.Xaml.dll'. Symbols loaded.
+HauseOfH.dll: Loaded '/Volumes/Extreme_SSD/CS_forever/Hybrids/HairApp/Client/HauseOfH/bin/Debug/net11.0-ios/ios-arm64/HauseOfH.app/System.Runtime.Loader.dll'. Module was built without symbols.
+HauseOfH.dll: Loaded '/Volumes/Extreme_SSD/CS_forever/Hybrids/HairApp/Client/HauseOfH/bin/Debug/net11.0-ios/ios-arm64/HauseOfH.app/System.Xml.ReaderWriter.dll'. Module was built without symbols.
+HauseOfH.dll: Loaded '/Volumes/Extreme_SSD/CS_forever/Hybrids/HairApp/Client/HauseOfH/bin/Debug/net11.0-ios/ios-arm64/HauseOfH.app/System.Threading.dll'. Module was built without symbols.
+HauseOfH.dll: Loaded '/Volumes/Extreme_SSD/CS_forever/Hybrids/HairApp/Client/HauseOfH/bin/Debug/net11.0-ios/ios-arm64/HauseOfH.app/Microsoft.Maui.DevFlow.Agent.Core.dll'. 
+HauseOfH.dll: Loaded '/Volumes/Extreme_SSD/CS_forever/Hybrids/HairApp/Client/HauseOfH/bin/Debug/net11.0-ios/ios-arm64/HauseOfH.app/Microsoft.Maui.DevFlow.Agent.Abstractions.dll'. 
+HauseOfH.dll: Loaded '/Volumes/Extreme_SSD/CS_forever/Hybrids/HairApp/Client/HauseOfH/bin/Debug/net11.0-ios/ios-arm64/HauseOfH.app/Microsoft.Maui.DevFlow.Logging.dll'. 
+HauseOfH.dll: Loaded '/Volumes/Extreme_SSD/CS_forever/Hybrids/HairApp/Client/HauseOfH/bin/Debug/net11.0-ios/ios-arm64/HauseOfH.app/System.Console.dll'. Module was built without symbols.
+HauseOfH.dll: Loaded '/Volumes/Extreme_SSD/CS_forever/Hybrids/HairApp/Client/HauseOfH/bin/Debug/net11.0-ios/ios-arm64/HauseOfH.app/SkiaSharp.dll'. Symbols loaded.
+HauseOfH.dll: Loaded '/Volumes/Extreme_SSD/CS_forever/Hybrids/HairApp/Client/HauseOfH/bin/Debug/net11.0-ios/ios-arm64/HauseOfH.app/System.Net.WebSockets.Client.dll'. Module was built without symbols.
+HauseOfH.dll: Loaded '/Volumes/Extreme_SSD/CS_forever/Hybrids/HairApp/Client/HauseOfH/bin/Debug/net11.0-ios/ios-arm64/HauseOfH.app/System.Net.WebSockets.dll'. Module was built without symbols.
+HauseOfH.dll: Loaded '/Volumes/Extreme_SSD/CS_forever/Hybrids/HairApp/Client/HauseOfH/bin/Debug/net11.0-ios/ios-arm64/HauseOfH.app/System.IO.Compression.dll'. Module was built without symbols.
+HauseOfH.dll: Loaded '/Volumes/Extreme_SSD/CS_forever/Hybrids/HairApp/Client/HauseOfH/bin/Debug/net11.0-ios/ios-arm64/HauseOfH.app/System.Net.WebHeaderCollection.dll'. Module was built without symbols.
+HauseOfH.dll: Loaded '/Volumes/Extreme_SSD/CS_forever/Hybrids/HairApp/Client/HauseOfH/bin/Debug/net11.0-ios/ios-arm64/HauseOfH.app/System.Diagnostics.Process.dll'. Module was built without symbols.
+* Searching for 'Fizzler.pdb' on the configured symbol servers.
+HauseOfH.dll: Loaded '/Volumes/Extreme_SSD/CS_forever/Hybrids/HairApp/Client/HauseOfH/bin/Debug/net11.0-ios/ios-arm64/HauseOfH.app/Fizzler.dll'. Cannot find or open the PDB file.
+HauseOfH.dll: Loaded '/Volumes/Extreme_SSD/CS_forever/Hybrids/HairApp/Client/HauseOfH/bin/Debug/net11.0-ios/ios-arm64/HauseOfH.app/netstandard.dll'. Module was built without symbols.
+HauseOfH.dll: Loaded '/Volumes/Extreme_SSD/CS_forever/Hybrids/HairApp/Client/HauseOfH/bin/Debug/net11.0-ios/ios-arm64/HauseOfH.app/System.IO.Pipes.dll'. Module was built without symbols.
+HauseOfH.dll: Loaded '/Volumes/Extreme_SSD/CS_forever/Hybrids/HairApp/Client/HauseOfH/bin/Debug/net11.0-ios/ios-arm64/HauseOfH.app/System.Runtime.Serialization.Primitives.dll'. Module was built without symbols.
+HauseOfH.dll: Loaded '/Volumes/Extreme_SSD/CS_forever/Hybrids/HairApp/Client/HauseOfH/bin/Debug/net11.0-ios/ios-arm64/HauseOfH.app/System.Private.DataContractSerialization.dll'. Module was built without symbols.
+HauseOfH.dll: Loaded '/Volumes/Extreme_SSD/CS_forever/Hybrids/HairApp/Client/HauseOfH/bin/Debug/net11.0-ios/ios-arm64/HauseOfH.app/System.Runtime.Serialization.Formatters.dll'. Module was built without symbols.
+HauseOfH.dll: Loaded '/Volumes/Extreme_SSD/CS_forever/Hybrids/HairApp/Client/HauseOfH/bin/Debug/net11.0-ios/ios-arm64/HauseOfH.app/System.Numerics.Vectors.dll'. Module was built without symbols.
+HauseOfH.dll: Loaded '/Volumes/Extreme_SSD/CS_forever/Hybrids/HairApp/Client/HauseOfH/bin/Debug/net11.0-ios/ios-arm64/HauseOfH.app/System.Xml.XDocument.dll'. Module was built without symbols.
+* Searching for 'Plugin.Firebase.CloudMessaging.pdb' on the configured symbol servers.
+HauseOfH.dll: Loaded '/Volumes/Extreme_SSD/CS_forever/Hybrids/HairApp/Client/HauseOfH/bin/Debug/net11.0-ios/ios-arm64/HauseOfH.app/Plugin.Firebase.CloudMessaging.dll'. Cannot find or open the PDB file.
+* Searching for 'Plugin.Firebase.Core.pdb' on the configured symbol servers.
+HauseOfH.dll: Loaded '/Volumes/Extreme_SSD/CS_forever/Hybrids/HairApp/Client/HauseOfH/bin/Debug/net11.0-ios/ios-arm64/HauseOfH.app/Plugin.Firebase.Core.dll'. Cannot find or open the PDB file.
+* Searching for 'Firebase.Core.pdb' on the configured symbol servers.
+HauseOfH.dll: Loaded '/Volumes/Extreme_SSD/CS_forever/Hybrids/HairApp/Client/HauseOfH/bin/Debug/net11.0-ios/ios-arm64/HauseOfH.app/Firebase.Core.dll'. Cannot find or open the PDB file.
+* Searching for 'Firebase.CloudMessaging.pdb' on the configured symbol servers.
+HauseOfH.dll: Loaded '/Volumes/Extreme_SSD/CS_forever/Hybrids/HairApp/Client/HauseOfH/bin/Debug/net11.0-ios/ios-arm64/HauseOfH.app/Firebase.CloudMessaging.dll'. Cannot find or open the PDB file.
+* Searching for 'Firebase.Installations.pdb' on the configured symbol servers.
+HauseOfH.dll: Loaded '/Volumes/Extreme_SSD/CS_forever/Hybrids/HairApp/Client/HauseOfH/bin/Debug/net11.0-ios/ios-arm64/HauseOfH.app/Firebase.Installations.dll'. Cannot find or open the PDB file.
+* Searching for 'Plugin.Maui.Calendar.pdb' on the configured symbol servers.
+HauseOfH.dll: Loaded '/Volumes/Extreme_SSD/CS_forever/Hybrids/HairApp/Client/HauseOfH/bin/Debug/net11.0-ios/ios-arm64/HauseOfH.app/Plugin.Maui.Calendar.dll'. Cannot find or open the PDB file.
+HauseOfH.dll: Loaded '/Volumes/Extreme_SSD/CS_forever/Hybrids/HairApp/Client/HauseOfH/bin/Debug/net11.0-ios/ios-arm64/HauseOfH.app/CommunityToolkit.Mvvm.dll'. Symbols loaded.
+HauseOfH.dll: Loaded '/Volumes/Extreme_SSD/CS_forever/Hybrids/HairApp/Client/HauseOfH/bin/Debug/net11.0-ios/ios-arm64/HauseOfH.app/Firebase.dll'. Symbols loaded.
+* Searching for 'Newtonsoft.Json.pdb' on the configured symbol servers.
+HauseOfH.dll: Loaded '/Volumes/Extreme_SSD/CS_forever/Hybrids/HairApp/Client/HauseOfH/bin/Debug/net11.0-ios/ios-arm64/HauseOfH.app/Newtonsoft.Json.dll'. Cannot find or open the PDB file.
+HauseOfH.dll: Loaded '/Volumes/Extreme_SSD/CS_forever/Hybrids/HairApp/Client/HauseOfH/bin/Debug/net11.0-ios/ios-arm64/HauseOfH.app/System.Reflection.Emit.Lightweight.dll'. Module was built without symbols.
+HauseOfH.dll: Loaded '/Volumes/Extreme_SSD/CS_forever/Hybrids/HairApp/Client/HauseOfH/bin/Debug/net11.0-ios/ios-arm64/HauseOfH.app/System.Reflection.Emit.ILGeneration.dll'. Module was built without symbols.
+HauseOfH.dll: Loaded '/Volumes/Extreme_SSD/CS_forever/Hybrids/HairApp/Client/HauseOfH/bin/Debug/net11.0-ios/ios-arm64/HauseOfH.app/System.Reflection.Primitives.dll'. Module was built without symbols.
+HauseOfH.dll: Loaded '/Volumes/Extreme_SSD/CS_forever/Hybrids/HairApp/Client/HauseOfH/bin/Debug/net11.0-ios/ios-arm64/HauseOfH.app/System.Data.Common.dll'. Module was built without symbols.
+HauseOfH.dll: Loaded '/Volumes/Extreme_SSD/CS_forever/Hybrids/HairApp/Client/HauseOfH/bin/Debug/net11.0-ios/ios-arm64/HauseOfH.app/System.Text.Encoding.Extensions.dll'. Module was built without symbols.
+* Searching for 'LiteDB.pdb' on the configured symbol servers.
+HauseOfH.dll: Loaded '/Volumes/Extreme_SSD/CS_forever/Hybrids/HairApp/Client/HauseOfH/bin/Debug/net11.0-ios/ios-arm64/HauseOfH.app/LiteDB.dll'. Cannot find or open the PDB file.
+HauseOfH.dll: Loaded '/Volumes/Extreme_SSD/CS_forever/Hybrids/HairApp/Client/HauseOfH/bin/Debug/net11.0-ios/ios-arm64/HauseOfH.app/System.Reactive.dll'. Module was built without symbols.
+* Searching for 'Firebase.Storage.pdb' on the configured symbol servers.
+HauseOfH.dll: Loaded '/Volumes/Extreme_SSD/CS_forever/Hybrids/HairApp/Client/HauseOfH/bin/Debug/net11.0-ios/ios-arm64/HauseOfH.app/Firebase.Storage.dll'. Cannot find or open the PDB file.
+HauseOfH.dll: Loaded '/Volumes/Extreme_SSD/CS_forever/Hybrids/HairApp/Client/HauseOfH/bin/Debug/net11.0-ios/ios-arm64/HauseOfH.app/System.Threading.Tasks.dll'. Module was built without symbols.
+HauseOfH.dll: Loaded '/Volumes/Extreme_SSD/CS_forever/Hybrids/HairApp/Client/HauseOfH/bin/Debug/net11.0-ios/ios-arm64/HauseOfH.app/System.IO.dll'. Module was built without symbols.
+HauseOfH.dll: Loaded '/Volumes/Extreme_SSD/CS_forever/Hybrids/HairApp/Client/HauseOfH/bin/Debug/net11.0-ios/ios-arm64/HauseOfH.app/System.Diagnostics.Debug.dll'. Module was built without symbols.
+HauseOfH.dll: Loaded '/Volumes/Extreme_SSD/CS_forever/Hybrids/HairApp/Client/HauseOfH/bin/Debug/net11.0-ios/ios-arm64/HauseOfH.app/System.Runtime.Extensions.dll'. Module was built without symbols.
+HauseOfH.dll: Loaded '/Volumes/Extreme_SSD/CS_forever/Hybrids/HairApp/Client/HauseOfH/bin/Debug/net11.0-ios/ios-arm64/HauseOfH.app/Plugin.LocalNotification.dll'. Module was built without symbols.
+HauseOfH.dll: Loaded '/Volumes/Extreme_SSD/CS_forever/Hybrids/HairApp/Client/HauseOfH/bin/Debug/net11.0-ios/ios-arm64/HauseOfH.app/Firebase.Auth.dll'. Symbols loaded.
+* Searching for 'SocketIOClient.pdb' on the configured symbol servers.
+HauseOfH.dll: Loaded '/Volumes/Extreme_SSD/CS_forever/Hybrids/HairApp/Client/HauseOfH/bin/Debug/net11.0-ios/ios-arm64/HauseOfH.app/SocketIOClient.dll'. Cannot find or open the PDB file.
+* Searching for 'Mopups.pdb' on the configured symbol servers.
+HauseOfH.dll: Loaded '/Volumes/Extreme_SSD/CS_forever/Hybrids/HairApp/Client/HauseOfH/bin/Debug/net11.0-ios/ios-arm64/HauseOfH.app/Mopups.dll'. Cannot find or open the PDB file.
+* Searching for 'AsyncAwaitBestPractices.pdb' on the configured symbol servers.
+HauseOfH.dll: Loaded '/Volumes/Extreme_SSD/CS_forever/Hybrids/HairApp/Client/HauseOfH/bin/Debug/net11.0-ios/ios-arm64/HauseOfH.app/AsyncAwaitBestPractices.dll'. Cannot find or open the PDB file.
+HauseOfH.dll: Loaded '/Volumes/Extreme_SSD/CS_forever/Hybrids/HairApp/Client/HauseOfH/bin/Debug/net11.0-ios/ios-arm64/HauseOfH.app/System.Threading.Thread.dll'. Module was built without symbols.

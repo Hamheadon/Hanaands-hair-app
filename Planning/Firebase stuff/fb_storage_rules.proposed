@@ -1,0 +1,27 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    function admin() {
+      return request.auth != null && 'admin' in request.auth.token && request.auth.token.admin == true;
+    }
+
+    match /meta/{name} {
+      allow read: if true;
+      allow write: if admin();
+    }
+
+    match /HairDos/{name} {
+      allow read: if true;
+      allow write: if admin();
+    }
+
+    match /hairdos/{name} {
+      allow read: if true;
+      allow write: if admin();
+    }
+
+    match /users/{uid}/pfp.png {
+      allow read, write: if false;
+    }
+  }
+}

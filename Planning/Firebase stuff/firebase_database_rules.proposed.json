@@ -1,0 +1,130 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "admin_user": {
+      ".read": "auth != null",
+      ".write": false
+    },
+    "backend_user": {
+      ".read": false,
+      ".write": false
+    },
+    "server_data": {
+      "backend_url": { ".read": true },
+      "stripe_backend_url": { ".read": true },
+      "socket_active": { ".read": true },
+      "socket_server": { ".read": true },
+      "booking_fee": { ".read": true }
+    },
+    "HairDos": {
+      ".read": true,
+      ".write": "auth != null && ((auth.uid == root.child('admin_user').val() && auth.token.admin == true) || auth.uid == root.child('backend_user').val())"
+    },
+    "policies": {
+      ".read": true,
+      ".write": "auth != null && auth.uid == root.child('admin_user').val() && auth.token.admin == true",
+      ".validate": "newData.hasChildren()",
+      "$index": {
+        ".validate": "$index.matches(/^(0|[1-9][0-9]*)$/) && newData.isString() && newData.val().length > 0 && newData.val().length <= 1000"
+      }
+    },
+    "feedHeading": {
+      ".read": true,
+      ".write": "auth != null && auth.uid == root.child('admin_user').val() && auth.token.admin == true",
+      ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 120"
+    },
+    "BlackListedDates": {
+      ".read": true,
+      ".write": "auth != null && ((auth.uid == root.child('admin_user').val() && auth.token.admin == true) || auth.uid == root.child('backend_user').val())"
+    },
+    "users": {
+      ".read": "auth != null",
+      ".indexOn": ["Username"],
+      "$uid": {
+        ".write": "auth != null && !root.child('account_deletions').child($uid).exists() && (auth.uid == $uid || auth.uid == root.child('backend_user').val())",
+        ".validate": "!newData.exists() || (newData.hasChildren(['Uid', 'Username']) && newData.child('Uid').val() == $uid && newData.child('Username').isString())"
+      }
+    },
+    "Appointments": {
+      ".indexOn": ["CustomerID", "StartTime", "EndTime", "HairDoID"],
+      ".read": "auth != null && ((auth.uid == root.child('admin_user').val() && auth.token.admin == true) || auth.uid == root.child('backend_user').val() || (query.orderByChild == 'CustomerID' && query.equalTo == auth.uid))",
+      ".write": "auth != null && auth.uid == root.child('backend_user').val()",
+      "$appointment": {
+        ".read": "auth != null && (data.child('CustomerID').val() == auth.uid || (auth.uid == root.child('admin_user').val() && auth.token.admin == true) || auth.uid == root.child('backend_user').val())",
+        ".validate": "newData.child('CustomerID').isString() && !root.child('account_deletions').child(newData.child('CustomerID').val()).exists()"
+      }
+    },
+    "appointment_receipts": {
+      "$appointment": {
+        ".read": "auth != null && (root.child('Appointments').child($appointment).child('CustomerID').val() == auth.uid || (auth.uid == root.child('admin_user').val() && auth.token.admin == true) || auth.uid == root.child('backend_user').val())",
+        ".write": "auth != null && auth.uid == root.child('backend_user').val()",
+        ".validate": "root.child('Appointments').child($appointment).child('CustomerID').isString() && !root.child('account_deletions').child(root.child('Appointments').child($appointment).child('CustomerID').val()).exists()"
+      }
+    },
+    "payment_intents": {
+      ".read": "auth != null && auth.uid == root.child('backend_user').val()",
+      ".write": "auth != null && auth.uid == root.child('backend_user').val()",
+      "$uid": {
+        ".validate": "!root.child('account_deletions').child($uid).exists()"
+      }
+    },
+    "refund_requests": {
+      ".read": "auth != null && ((auth.uid == root.child('admin_user').val() && auth.token.admin == true) || auth.uid == root.child('backend_user').val())",
+      ".write": "auth != null && auth.uid == root.child('backend_user').val()"
+    },
+    "fcm_data": {
+      "$uid": {
+        ".read": "auth != null && (auth.uid == $uid || auth.uid == root.child('backend_user').val())",
+        ".write": "auth != null && !root.child('account_deletions').child($uid).exists() && (auth.uid == $uid || auth.uid == root.child('backend_user').val())"
+      }
+    },
+    "online_users": {
+      ".read": "auth != null && auth.uid == root.child('backend_user').val()",
+      ".write": "auth != null && auth.uid == root.child('backend_user').val()"
+    },
+    "Bookmarks": {
+      "$uid": {
+        ".indexOn": ["NavigationData/AppointmentID"],
+        ".read": "auth != null && (auth.uid == $uid || auth.uid == root.child('backend_user').val())",
+        ".write": "auth != null && !root.child('account_deletions').child($uid).exists() && (auth.uid == $uid || auth.uid == root.child('backend_user').val())"
+      }
+    },
+    "chat_redirects": {
+      "$chat": {
+        ".read": "auth != null && (!data.exists() || data.child('CustomerID').val() == auth.uid || (auth.uid == root.child('admin_user').val() && auth.token.admin == true))"
+      }
+    },
+    "chats": {
+      ".indexOn": ["CustomerID"],
+      ".read": "auth != null && ((auth.uid == root.child('admin_user').val() && auth.token.admin == true) || auth.uid == root.child('backend_user').val() || (query.orderByChild == 'CustomerID' && query.equalTo == auth.uid))",
+      "$chat": {
+        ".read": "auth != null && (data.child('CustomerID').val() == auth.uid || (auth.uid == root.child('admin_user').val() && auth.token.admin == true) || auth.uid == root.child('backend_user').val())",
+        ".write": "auth != null && !newData.exists() && (data.child('CustomerID').val() == auth.uid || (auth.uid == root.child('admin_user').val() && auth.token.admin == true) || auth.uid == root.child('backend_user').val())",
+        "CustomerID": {
+          ".write": "auth != null && newData.isString() && !root.child('chat_redirects').child($chat).exists() && !root.child('account_deletions').child(newData.val()).exists() && (!data.exists() || data.val() == newData.val()) && (auth.uid == newData.val() || (auth.uid == root.child('admin_user').val() && auth.token.admin == true) || auth.uid == root.child('backend_user').val())"
+        },
+        "chatID": {
+          ".write": "auth != null && !root.child('chat_redirects').child($chat).exists() && newData.val() == $chat && (!data.exists() || data.val() == newData.val()) && (auth.uid == data.parent().child('CustomerID').val() || (auth.uid == root.child('admin_user').val() && auth.token.admin == true) || auth.uid == root.child('backend_user').val())"
+        },
+        "messages": {
+          "$message": {
+            ".write": "auth != null && !root.child('chat_redirects').child($chat).exists() && newData.child('senderID').val() == auth.uid && (auth.uid == data.parent().parent().child('CustomerID').val() || (auth.uid == root.child('admin_user').val() && auth.token.admin == true)) && (!data.exists() || (data.child('text').val() == newData.child('text').val() && data.child('senderID').val() == newData.child('senderID').val() && data.child('messageID').val() == newData.child('messageID').val() && data.child('chatID').val() == newData.child('chatID').val() && data.child('creationStamp').val() == newData.child('creationStamp').val()))",
+            ".validate": "newData.hasChildren(['text', 'senderID', 'messageID', 'chatID', 'creationStamp']) && newData.child('text').isString() && newData.child('text').val().length > 0 && newData.child('messageID').val() == $message && newData.child('chatID').val() == $chat && newData.child('creationStamp').isNumber()",
+            "text": {},
+            "senderID": {},
+            "messageID": {},
+            "chatID": {},
+            "creationStamp": {},
+            "$other": { ".validate": false }
+          }
+        },
+        "membersLastOpened": {
+          "$member": {
+            ".write": "auth != null && !root.child('chat_redirects').child($chat).exists() && newData.isNumber() && ((auth.uid == $member && auth.uid == data.parent().parent().child('CustomerID').val()) || ($member == 'admin' && auth.uid == root.child('admin_user').val() && auth.token.admin == true))"
+          }
+        }
+      }
+    }
+  }
+}

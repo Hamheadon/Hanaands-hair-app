@@ -1,0 +1,216 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="HauseOfH.Views.AppointmentDetails"
+             xmlns:viewmodel="clr-namespace:HauseOfH.ViewModel"
+             x:DataType="viewmodel:AppointmentViewModel"
+             Title="Appointment Details">
+
+    <ScrollView VerticalOptions="Fill">
+        <!-- <Grid.Style>
+                <Style TargetType="Grid">
+                <Style.Triggers>
+                    <DataTrigger TargetType="Grid" Binding="{Binding IsAdmin}" Value="True">
+                        <Setter Property="RowDefinitions" Value=".2*, .1*, .35*, .25*, .1*"></Setter>
+                    </DataTrigger>
+                </Style.Triggers>
+            </Style>    
+        </Grid.Style> -->
+        <VerticalStackLayout VerticalOptions="Center"
+                Spacing="10"
+                Padding="20"
+                x:Name="MainLayout">
+            <Image x:Name="UserProfileImageButton"
+                    HeightRequest="0"
+                    MinimumHeightRequest="0"
+                    Aspect="AspectFill">
+                <Image.Style>
+                    <Style TargetType="Image">
+                        <Style.Triggers>
+                            <DataTrigger TargetType="Image"
+                                    Binding="{Binding IsAdmin}"
+                                    Value="True">
+                                <Setter Property="WidthRequest"
+                                        Value="180"/>
+                                <Setter Property="HeightRequest"
+                                        Value="180"/>
+                                <Setter Property="HorizontalOptions"
+                                        Value="Center"/>
+                            </DataTrigger>
+                            <DataTrigger TargetType="Image"
+                                    Binding="{Binding UserProfileImageLoaded}"
+                                    Value="True">
+                                <Setter Property="Source"
+                                        Value="{Binding UserProfileImage}"/>
+                                <Setter Property="IsVisible"
+                                        Value="True"/>
+                            </DataTrigger>
+                            <DataTrigger TargetType="Image"
+                                    Binding="{Binding UserProfileImageLoaded}"
+                                    Value="False">
+                                <Setter Property="Source"
+                                        Value="Images/pfp.png"/>
+                                <Setter Property="IsVisible"
+                                        Value="True"/>
+                            </DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </Image.Style>
+            </Image>
+            <Label x:Name="CustomerNameLabel"
+                    IsVisible="False"
+                    FontAttributes="Bold"
+                    IsEnabled="False"
+                    HeightRequest="0"
+                    MinimumHeightRequest="0">
+                <Label.Style>
+                    <Style TargetType="Label">
+                        <Style.Triggers>
+                            <DataTrigger TargetType="Label"
+                                    Binding="{Binding IsAdmin}"
+                                    Value="True">
+                                <Setter Property="Text"
+                                        Value="{Binding CustomerName}"/>
+                                <Setter Property="HorizontalOptions"
+                                        Value="Fill"/>
+                                <Setter Property="HorizontalTextAlignment"
+                                        Value="Center"/>
+                                <Setter Property="IsVisible"
+                                        Value="True"/>
+                                <Setter Property="HeightRequest"
+                                        Value="45"/>
+                                <Setter Property="FontSize"
+                                        Value="24"/>
+                                <Setter Property="IsEnabled"
+                                        Value="True"/>
+                            </DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </Label.Style>
+            </Label>
+            <BoxView x:Name="SeparatorLine"
+                    HeightRequest="1"
+                    BackgroundColor="Gray"
+                    HorizontalOptions="Fill"
+                    IsVisible="{Binding IsAdmin}"/>
+            <ImageButton CornerRadius="12"
+                    BackgroundColor="Beige"
+                    Source="{Binding HairDoImage}"
+                    Aspect="AspectFill"
+                    HeightRequest="180"
+                    WidthRequest="180">
+                <ImageButton.Style>
+                    <Style TargetType="ImageButton">
+                        <Style.Triggers>
+                            <DataTrigger TargetType="ImageButton"
+                                    Binding="{Binding ImageAvailable}"
+                                    Value="False">
+                                <Setter Property="Source"
+                                        Value="{AppThemeBinding Light=hair_stock.png, Dark=hair_stock_dark.png}"/>
+                            </DataTrigger>
+                        </Style.Triggers>
+                        </Style>
+                        </ImageButton.Style>
+                </ImageButton>
+            <Label Text="{Binding TargetHairDo.Name, StringFormat='Hair Do: {0}'}"
+                    FontSize="22"
+                    FontAttributes="Bold"
+                    HorizontalOptions="Fill"
+                    HorizontalTextAlignment="Start"/>
+            <Label Text="{Binding PricePaid, StringFormat='Price Paid: £{0}'}"
+                   FontSize="22"
+                   FontAttributes="Bold"
+                   HorizontalOptions="Fill"
+                   HorizontalTextAlignment="Start"/>
+            <Label Text="{Binding FocusDate, StringFormat='Appointment Date: {0:dd/MM/yy} at {0:HH:mm} (London time)'}"
+                    FontSize="18"/>
+            <Button
+                    CornerRadius="10" LineBreakMode="WordWrap"
+                    FontSize="15">
+                <Button.Style>
+                    <Style TargetType="Button">
+                        <Style.Triggers>
+                            <MultiTrigger TargetType="Button">
+                                <MultiTrigger.Conditions>
+                                    <BindingCondition Binding="{Binding IsAdmin}"
+                                            Value="True"/>
+                                    <BindingCondition Binding="{Binding HasReceipt}"
+                                            Value="False"/>
+                                </MultiTrigger.Conditions>
+                                <Setter Property="Text"
+                                        Value="The receipt was emailed to the customer, and wasn't saved"/>
+                                <Setter Property="IsEnabled"
+                                        Value="False"/>
+                                <Setter Property="TextColor"
+                                        Value="Black"/>
+                                <Setter Property="BackgroundColor"
+                                        Value="{AppThemeBinding Light=LightGray, Dark=#696969}"/>
+                            </MultiTrigger>
+                            <MultiTrigger TargetType="Button">
+                                <MultiTrigger.Conditions>
+                                    <BindingCondition Binding="{Binding IsAdmin}"
+                                            Value="False"/>
+                                    <BindingCondition Binding="{Binding HasReceipt}"
+                                            Value="False"/>
+                                </MultiTrigger.Conditions>
+                                <Setter Property="Text"
+                                        Value="The receipt was emailed to you, but wasn't saved"/>
+                                <Setter Property="IsEnabled"
+                                        Value="False"/>
+                                <Setter Property="TextColor"
+                                        Value="Black"/>
+                                <Setter Property="BackgroundColor"
+                                        Value="{AppThemeBinding Light=LightGray, Dark=#696969}"/>
+                            </MultiTrigger>
+                            <MultiTrigger TargetType="Button">
+                                <MultiTrigger.Conditions>
+                                    <BindingCondition Binding="{Binding HasReceipt}"
+                                            Value="True"/>
+                                </MultiTrigger.Conditions>
+                                <Setter Property="Text"
+                                        Value="View Receipt"/>
+                                <Setter Property="Command"
+                                        Value="{Binding ViewReceiptCommand}"/>
+                                <Setter Property="BackgroundColor"
+                                        Value="{AppThemeBinding Light=LightGray, Dark=#223628}"/>
+
+                            </MultiTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </Button.Style>
+            </Button>
+            <Button Margin="20, 20, 20, 0"
+                    FontSize="15"
+                    Command="{Binding RequestRefundCommand}"
+                    CornerRadius="12"
+                    HeightRequest="50">
+                <Button.Style>
+                    <Style TargetType="Button">
+                        <Setter Property="BackgroundColor"
+                                Value="{AppThemeBinding Light=LightGray, Dark=#223628}"/>
+                        <Style.Triggers>
+                            <DataTrigger TargetType="Button"
+                                    Binding="{Binding IsAdmin}"
+                                    Value="True">
+                                <Setter Property="Text"
+                                        Value="Delete and Issue Refund"/>
+                                <Setter Property="IsVisible"
+                                        Value="True"/>
+                            </DataTrigger>
+                            <DataTrigger TargetType="Button"
+                                    Binding="{Binding IsAdmin}"
+                                    Value="False">
+                                <Setter Property="Text"
+                                        Value="Request Refund and Cancellation"/>
+                                <Setter Property="IsVisible"
+                                        Value="True"/>
+                            </DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </Button.Style>
+            </Button>
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

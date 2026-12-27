@@ -1,0 +1,50 @@
+{
+    // Use IntelliSense to learn about possible attributes.
+    // Hover to view descriptions of existing attributes.
+    // For more information, visit: https://go.microsoft.com/fwlink/?linkid=830387
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": ".NET Core Launch (web)",
+            "type": "coreclr",
+            "request": "launch",
+            "preLaunchTask": "build",
+            "program": "${workspaceFolder}/bin/Debug/net8.0/HairAppointmentApp.dll",
+            "args": [],
+            "cwd": "${workspaceFolder}",
+            "stopAtEntry": false,
+            "serverReadyAction": {
+                "action": "openExternally",
+                "pattern": "\\bNow listening on:\\s+(https?://\\S+)"
+            },
+            "env": {
+                "ASPNETCORE_ENVIRONMENT": "Development"
+            },
+            "sourceFileMap": {
+                "/Views": "${workspaceFolder}/Views"
+            }
+        },
+         {
+            // isMono is required for physical iOS devices: the extension otherwise routes
+            // mlaunch --installdev through its CoreCLR options object, which it has already
+            // deleted, and the session dies with "Cannot read properties of undefined".
+            "name": ".NET MAUI (iPhone)",
+            "type": "maui",
+            "request": "launch",
+            "preLaunchTask": "maui: Build",
+            "project": "${workspaceFolder}/Client/HauseOfH/HauseOfH.csproj",
+            "targetFramework": "net11.0-ios",
+            "device": "00008110-001444313C81801E",
+            "isMono": true
+        },
+        {
+            "name": "$(tools) Android (Build only)",
+            "type": "dotnet",
+            "request": "launch",
+            "projectPath": "/Volumes/Extreme SSD/CS_forever/Hybrids/BAI_restart/Client/HauseOfH/HauseOfH.csproj",
+            "launchConfigurationId": "onlybuildandroid",
+            "csdevkit.launchProviderId": "maui"
+        }
+
+    ]
+}

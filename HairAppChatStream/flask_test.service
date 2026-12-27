@@ -1,0 +1,20 @@
+[Unit]
+Description=Flask Web Application
+After=network.target
+
+[Service]
+Type=simple
+User=www-data
+Group=www-data
+WorkingDirectory=.
+Environment=./.venv
+ExecStart=./.venv/bin/gunicorn --bind 0.0.0.0:5000 --access-logfile ./var/log/flask-app/access.log --error-logfile ./var/log/flask-app/error.log --capture-output --enable-stdio-inheritance wsgi:app
+Restart=always
+RestartSec=3
+
+# Logging configuration
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

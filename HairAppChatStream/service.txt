@@ -1,0 +1,14 @@
+[Unit]
+Description=Flask-SocketIO Service
+After=network.target
+
+[Service]
+User=ec2-user
+WorkingDirectory=/home/ec2-user/Hair_app_stream
+Environment="PATH=/home/ec2-user/Hair_app_stream/venv/bin"
+ExecStart=/home/ec2-user/Hair_app_stream/venv/bin/gunicorn --worker-class eventlet -w 1 -b 0.0.0.0:5002 socket_wsgi:app
+
+Restart=always
+
+[Install]
+WantedBy=multi-user.target

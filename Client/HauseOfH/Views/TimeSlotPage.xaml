@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="HauseOfH.Views.TimeSlotPage"
+             xmlns:viewmodel="clr-namespace:HauseOfH.ViewModel"
+             x:DataType="viewmodel:AppointmentTimeViewModel"
+             Title="Occupied time slots (London time)">
+    <Grid RowDefinitions=".6*, .2*, .1*, .1*" Padding="15" RowSpacing="10">
+        <CollectionView
+            Grid.Row="0"
+            ItemsSource="{Binding AppointmentsOnSelectedDate}"
+            Margin="10, 0, 10, 0">
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="viewmodel:AvailabilitySlot">
+                    <Label Text="{Binding Timespan}" FontSize="24" HorizontalOptions="Fill" VerticalOptions="Fill"
+                            HorizontalTextAlignment="Center"
+                            VerticalTextAlignment="Center"/>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+            <CollectionView.EmptyView>
+                <Label Text="No appointments for this date" HorizontalOptions="Fill" VerticalOptions="Fill" HorizontalTextAlignment="Center" VerticalTextAlignment="Center"/>
+            </CollectionView.EmptyView>
+        </CollectionView>
+        <Label 
+            Grid.Row="1"
+            Text="{Binding TimeSlotNote, StringFormat='Note: {0} Please click below to select a time.'}"
+            FontSize="18"
+            HorizontalOptions="Fill"
+            VerticalOptions="Fill"
+            HorizontalTextAlignment="Center"
+            VerticalTextAlignment="Center"
+            Margin="10, 0, 10, 0"/>
+            
+        <TimePicker
+            Grid.Row="2"
+            Time="{Binding SelectedTime}"
+            Format="t"
+            HorizontalOptions="Fill" 
+            VerticalOptions="Fill"
+            Margin="10, 0, 10, 0"/>
+        <Button
+            Grid.Row="3"
+            Text="Confirm Time" Margin="10, 5" Style="{StaticResource grey_btn}"
+            HorizontalOptions="Center"
+            Command="{Binding ConfirmTimeCommand}"/>
+
+    </Grid>
+</ContentPage>

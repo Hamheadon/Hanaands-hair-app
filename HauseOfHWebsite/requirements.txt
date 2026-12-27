@@ -1,0 +1,11 @@
+Flask
+Flask-Cors      
+Requests
+Pyrebase4
+gunicorn
+flask-login
+flask_restful
+python-dotenv
+flask-limiter
+firebase-admin
+Stripe

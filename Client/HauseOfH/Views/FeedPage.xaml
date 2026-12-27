@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:local="clr-namespace:HauseOfH.Views"
+             x:Class="HauseOfH.Views.FeedPage"
+             x:DataType="local:FeedPage"
+             Title="Feed">
+    <Grid RowDefinitions="150, Auto, Auto, Auto, *"
+            Padding="20"
+            RowSpacing="20">
+
+        <Image Aspect="AspectFit"
+               x:Name="InfoImage"
+               Grid.Row="0"
+               HeightRequest="150"
+               WidthRequest="250"
+               HorizontalOptions="Center"
+               VerticalOptions="Center"
+               IsAnimationPlaying="True"
+               Source="weed.gif"/>
+
+        <Label Text="Loading..."
+                Grid.Row="1"
+               FontSize="24"
+               x:Name="FeedHeading"
+               FontFamily="OpenSansBold"
+               FontAttributes="Bold"
+               HorizontalOptions="Center"
+               VerticalOptions="CenterAndExpand"/>
+
+
+       
+
+        <Label Text="Announcements and policies"
+               FontSize="20"
+               Grid.Row="2"
+               x:Name="PoliciesHeading"
+               FontFamily="OpenSansSemibold"
+               FontAttributes="Bold"
+               HorizontalOptions="Center"
+               VerticalOptions="Center"/>
+               
+        <HorizontalStackLayout Grid.Row="3" x:Name="FeedEditor" IsVisible="False" Spacing="10">
+            <Button Text="Edit heading" Clicked="EditHeading"/>
+            <Button Text="Add announcement" Clicked="AddAnnouncement"/>
+        </HorizontalStackLayout>
+        <RefreshView Grid.Row="4"
+                     x:Name="PoliciesRefreshView"
+                     Refreshing="PoliciesRefreshView_Refreshing">
+        <CollectionView  x:Name="PoliciesCollectionView"
+                        ItemsSource="{Binding Announcements}"
+                        SelectionChanged="AnnouncementSelected"
+                        EmptyView="No announcements or policies to display.">
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="local:FeedAnnouncement">
+                    <Frame Margin="5"
+                        Padding="10"
+                        CornerRadius="8"
+                        HasShadow="True"
+                        BackgroundColor="{AppThemeBinding Light=#ebebeb, Dark=#1f1f1f}">
+                        <Label Text="{Binding Text}"
+                            FontSize="18"
+                            TextColor="{AppThemeBinding Light=Black, Dark=White}"/>
+                    </Frame>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+        
+        </RefreshView>
+        <BoxView Grid.Row="4"
+                 InputTransparent="True"
+                 HeightRequest="2"
+                 HorizontalOptions="Fill"
+                 Color="DarkOliveGreen"
+                 VerticalOptions="Start"/>
+    </Grid>
+
+</ContentPage>

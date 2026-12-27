@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net11.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>disable</Nullable>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../../HauseOfH/Model/Chat.cs" Link="Chat.cs" />
+    <Compile Include="../../HauseOfH/Model/ChatMessage.cs" Link="ChatMessage.cs" />
+    <Compile Include="../../HauseOfH/Model/ChatTimestamp.cs" Link="ChatTimestamp.cs" />
+    <Compile Include="../../HauseOfH/Model/ChatSocketDelivery.cs" Link="ChatSocketDelivery.cs" />
+  </ItemGroup>
+</Project>

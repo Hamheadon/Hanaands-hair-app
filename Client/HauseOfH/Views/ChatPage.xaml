@@ -1,0 +1,314 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
+             xmlns:viewmodels="clr-namespace:HauseOfH.ViewModel"
+             xmlns:behaviors="clr-namespace:Microsoft.Maui.Controls;assembly=Microsoft.Maui.Controls"
+             xmlns:converters="clr-namespace:HauseOfH.Converters"
+             x:Class="HauseOfH.Views.ChatPage"
+             x:DataType="viewmodels:ChatViewModel">
+
+    <!--RowDefinitions="80, *, 60"-->
+    <ContentPage.Resources>
+        <ResourceDictionary>
+            <converters:LongToTimeConverter x:Key="TimeConverter"/>
+        </ResourceDictionary>
+    </ContentPage.Resources>
+    <Grid RowDefinitions="78, *, 70"
+            Padding="0"
+          x:Name="rootCont">
+
+        <!-- <Grid x:Name="info"
+              HeightRequest="80"
+              ZIndex="1"
+              BackgroundColor="{AppThemeBinding Light=#f2f2f2, Dark=#2b0140}"
+              ColumnDefinitions="100, *">
+            <Grid.Shadow>
+                <Shadow Brush="Gray"
+                        Offset="1, 4"
+                        Radius="2"
+                        Opacity=".5"></Shadow>
+
+
+            </Grid.Shadow>
+            <ImageButton Source="{Binding ProfilePic}"
+                         WidthRequest="62"
+                         HeightRequest="62"
+                         MinimumHeightRequest="0"
+                         MinimumWidthRequest="0"
+                         Aspect="AspectFill"
+                         CornerRadius="31"/>
+            <Label Grid.Column="1"
+                   FontSize="35"
+                   FontFamily="ant-sm"
+                   Margin="15, 8, 0, 0"
+                   Text="{Binding ChatDisplayName}"></Label>
+        </Grid> -->
+
+        <Grid
+            ColumnDefinitions="70, *, *">
+            <ImageButton
+                BackgroundColor="Olive"
+                Grid.Row="0"
+                CornerRadius="21"
+                    Aspect="AspectFill"
+                Margin="14, 18"
+                Grid.Column="0">
+                <ImageButton.Style>
+                    <Style TargetType="ImageButton">
+                        <Style.Triggers>
+                            <DataTrigger TargetType="ImageButton"
+                                         Binding="{Binding ChatImageLoaded}"
+                                         Value="False">
+                                <Setter Property="Source"
+                                        Value="pfp.png"/>
+                            </DataTrigger>
+                            <DataTrigger TargetType="ImageButton"
+                                         Binding="{Binding ChatImageLoaded}"
+                                         Value="True">
+                                <Setter Property="Source"
+                                        Value="{Binding ChatImage}"/>
+                            </DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </ImageButton.Style>
+            </ImageButton>
+            <Grid Grid.Row="0"
+                  Grid.Column="1"
+                  RowDefinitions=".61*, .39*">
+                <Label
+                    Text="{Binding ChatDisplayName}"
+                    VerticalOptions="End"
+                    FontSize="18"
+                    FontFamily="OpenSansSemibold"
+                    HorizontalOptions="Start"/>
+                <Label
+                    Text=""
+                    VerticalOptions="Start"
+                    FontSize="10"
+                    Grid.Row="1"
+                    FontFamily="ant"
+                    HorizontalOptions="Start"/>
+            </Grid>
+
+        </Grid>
+
+
+
+        <BoxView BackgroundColor="#FFE0E0E0"
+                 Grid.Row="0"
+                 Margin="20, 0, 20, 0"
+                 VerticalOptions="End"
+                 HeightRequest="1"
+                 HorizontalOptions="Fill"/>
+        <Grid Grid.Row="1"
+              x:Name="chatContainer"
+              Padding="10, 0">
+
+            <CollectionView x:Name="collection"
+                    ItemsUpdatingScrollMode="KeepLastItemInView"
+                            BackgroundColor="{AppThemeBinding Dark=Black, Light=White}"
+                            VerticalScrollBarVisibility="Never"
+                            ItemsSource="{Binding Messages}">
+                <CollectionView.ItemsLayout>
+                    <LinearItemsLayout Orientation="Vertical"
+                                       ItemSpacing="-10"/>
+                </CollectionView.ItemsLayout>
+                <CollectionView.EmptyView>
+                    <VerticalStackLayout VerticalOptions="Center"
+                                         HorizontalOptions="Center"
+                                         Spacing="10">
+                        <Image Source="chat2.png"
+                                HeightRequest="150"/>
+                        <!-- Text="If you have any questions, feel free to ask here!" -->
+                        <Label
+                            FontSize="15"
+                            HorizontalTextAlignment="Center">
+                            <Label.Style>
+                                <Style TargetType="Label">
+                                    <Style.Triggers>
+                                        <DataTrigger TargetType="Label"
+                                            Binding="{Binding IsAdmin}"
+                                            Value="False">
+                                            <Setter Property="Text" Value="If you have any questions, feel free to ask here!"/>
+                                        </DataTrigger>
+                                        <DataTrigger TargetType="Label"
+                                            Binding="{Binding IsAdmin}"
+                                            Value="True">
+                                            <Setter Property="Text" Value="{Binding ChatDisplayName, StringFormat='Send your first message to {0}', 
+                                                FallbackValue='Send your first message to the chat!'}"/>
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </Label.Style>
+                        </Label>
+                    </VerticalStackLayout>
+                </CollectionView.EmptyView>
+                <CollectionView.ItemTemplate>
+                    <DataTemplate  x:DataType="viewmodels:MessageViewModel">
+                        <VerticalStackLayout Margin="0, 0, 0, 15"
+                                             Spacing="0"
+                                             HorizontalOptions="FillAndExpand">
+                            <Grid ColumnSpacing="10">
+                                <Grid.Style>
+                                    <Style TargetType="Grid">
+                                        <Style.Triggers>
+
+                                            <DataTrigger TargetType="Grid"
+                                                         Binding="{Binding IsSender}"
+                                                         Value="True">
+                                                <Setter Property="Margin"
+                                                        Value="40, 15, 0, -15"/>
+                                                <Setter Property="HorizontalOptions"
+                                                        Value="End"/>
+                                                <Setter Property="ColumnDefinitions"
+                                                        Value="40, Auto"/>
+
+                                            </DataTrigger>
+                                            <DataTrigger TargetType="Grid"
+                                                         Binding="{Binding IsSender}"
+                                                         Value="False">
+                                                <Setter Property="Margin"
+                                                        Value="0, 15, 40, -15"/>
+                                                <Setter Property="HorizontalOptions"
+                                                        Value="Start"/>
+                                                <Setter Property="ColumnDefinitions"
+                                                        Value="Auto, 40"/>
+                                            </DataTrigger>
+
+
+
+                                        </Style.Triggers>
+                                    </Style>
+                                </Grid.Style>
+
+                                <Border
+                                    Padding="12">
+                                    <Border.StrokeShape>
+                                        <RoundRectangle CornerRadius="40"/>
+                                    </Border.StrokeShape>
+                                    <Border.Style>
+                                        <Style TargetType="Border">
+                                            <Style.Triggers>
+                                                <DataTrigger TargetType="Border"
+                                                             x:DataType="viewmodels:MessageViewModel"
+                                                             Binding="{Binding IsSender}"
+                                                             Value="True">
+                                                    <Setter Property="BackgroundColor"
+                                                            Value="{AppThemeBinding Light=#6fbe7b, Dark=#2a6550}"/>
+                                                    <Setter Property="Grid.Column"
+                                                            Value="1"/>
+                                                </DataTrigger>
+                                                <DataTrigger TargetType="Border"
+                                                             x:DataType="viewmodels:MessageViewModel"
+                                                             Binding="{Binding IsSender}"
+                                                             Value="False">
+                                                    <Setter Property="BackgroundColor"
+                                                            Value="{AppThemeBinding Light=#f2f2f2, Dark=#1c1c1c}"/>
+                                                    <Setter Property="Grid.Column"
+                                                            Value="0"/>
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </Border.Style>
+
+                                    <Label Text="{Binding MessageText}"
+                                           LineBreakMode="WordWrap"
+                                           Grid.Row="1"
+                                           FontSize="15">
+                                        <Label.Style>
+                                            <Style TargetType="Label">
+                                                <Style.Triggers>
+                                                    <DataTrigger TargetType="Label"
+                                                                 Binding="{Binding IsSender}"
+                                                                 Value="True">
+                                                        <Setter Property="TextColor"
+                                                                Value="White"/>
+                                                    </DataTrigger>
+
+                                                </Style.Triggers>
+                                            </Style>
+                                        </Label.Style>
+                                    </Label>
+
+                                </Border>
+                                <Label
+                                    Text="{Binding Timestamp, Converter={StaticResource TimeConverter}}"
+                                    VerticalOptions="Fill"
+                                    HorizontalOptions="End"
+                                    FontSize="12"
+                                    VerticalTextAlignment="Center"
+                                    Margin="0, 0, 10, 0">
+                                    <Label.Style>
+                                        <Style TargetType="Label">
+
+                                            <Style.Triggers>
+                                                <DataTrigger TargetType="Label"
+                                                             Binding="{Binding IsSender}"
+                                                             Value="False">
+                                                    <Setter Property="Grid.Column"
+                                                            Value="1"/>
+                                                </DataTrigger>
+                                                <DataTrigger TargetType="Label"
+                                                             Binding="{Binding IsSender}"
+                                                             Value="True">
+                                                    <Setter Property="Grid.Column"
+                                                            Value="0"/>
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </Label.Style>
+                                </Label>
+
+                            </Grid>
+                        </VerticalStackLayout>
+
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+
+            </CollectionView>
+        </Grid>
+
+
+        <Grid
+            AbsoluteLayout.LayoutFlags="PositionProportional"
+            BackgroundColor="{AppThemeBinding Light=#f2f2f2, Dark=#1c1c1c}"
+            HorizontalOptions="Fill"
+            x:Name="chatOptions"
+            VerticalOptions="End"
+            Margin="0, 0, 0, 0"
+            Grid.Row="2"
+            ColumnDefinitions="*, 70">
+
+            <Border Margin="10, 10"
+                    BackgroundColor="{AppThemeBinding Light=White, Dark=#2b2b2b}"
+                    Stroke="Transparent">
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="10"/>
+
+                </Border.StrokeShape>
+                <Entry IsTextPredictionEnabled="True"
+                       BackgroundColor="{AppThemeBinding Light=White, Dark=#2b2b2b}"
+                       TextColor="{AppThemeBinding Light=#1c1c1c, Dark=White}"
+                       PlaceholderColor="{AppThemeBinding Light=#595959, Dark=#b3b3b3}"
+                       ReturnType="Send"
+                       ReturnCommand="{Binding SendMessageCommand}"
+                       Placeholder="Type a message"
+                       Text="{Binding MessageText, Mode=TwoWay}"
+                       FlexLayout.AlignSelf="Auto"
+                       x:Name="chatBox"></Entry>
+
+            </Border>
+            <ImageButton Source="{AppThemeBinding Light=send.png, Dark=send2.png}"
+                         Command="{Binding SendMessageCommand}"
+                         SemanticProperties.Description="Send message"
+                         WidthRequest="30"
+                         Grid.Column="1"/>
+
+        </Grid>
+    </Grid>
+
+
+
+
+</ContentPage>

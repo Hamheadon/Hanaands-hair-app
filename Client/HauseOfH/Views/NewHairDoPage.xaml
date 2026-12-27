@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="HauseOfH.Views.NewHairDoPage"
+             xmlns:viewmodel="clr-namespace:HauseOfH.ViewModel"
+             x:DataType="viewmodel:HairDoViewModel"
+             Title="New Hair Do">
+     
+       <ScrollView>
+              <VerticalStackLayout>
+                     <Label Text="Create a New Hair Do"
+                            FontSize="32"
+                            HorizontalOptions="Center"
+                            Margin="20,10,20,0"/>
+
+                     <Entry Text="{Binding HairDoName, Mode=OneWayToSource}"
+                            Placeholder="Hair Do Name"
+                            FontSize="18"
+                            Margin="20"/>
+
+                     <Entry Text="{Binding HairDoPrice, Mode=OneWayToSource}"
+                            Placeholder="Hair Do Price"
+                            Keyboard="Numeric"
+                            FontSize="18"
+                            Margin="20"/>
+
+                     <Entry Text="{Binding Category, Mode=OneWayToSource}"
+                            Placeholder="Hair Do Category"
+                            FontSize="18"
+                            Margin="20"/>
+
+                     <Editor Text="{Binding HairDoDescription, Mode=OneWayToSource}"
+                             Placeholder="Hair Do Description"
+                             HeightRequest="100"
+                             Margin="20"/>
+                            
+                     <Grid ColumnDefinitions="*, *" ColumnSpacing="10"
+                           Margin="20">
+                            <Entry Text="{Binding DurationHours, Mode=OneWayToSource}"
+                                   Keyboard="Numeric" Placeholder="Duration (Hours):"/>
+
+                            <Entry Text="{Binding DurationMinutes, Mode=OneWayToSource}" Grid.Column="1"
+                                   Keyboard="Numeric" Placeholder="Duration (Minutes):"/>
+
+                     </Grid>
+
+
+                     <Image 
+                            HeightRequest="200"
+                            Aspect="AspectFit"
+                            Margin="20">
+                            <Image.Style>
+                                   <Style TargetType="Image" x:DataType="viewmodel:HairDoViewModel">
+                                          <Setter Property="Source" Value="{Binding HairDoImage}"/>
+                                          <Style.Triggers>
+                                                 <DataTrigger TargetType="Image" Binding="{Binding HairImageSelected}" Value="true">
+                                                        <Setter Property="Source" Value="{Binding HairDoImage}"/>
+                                                 </DataTrigger>
+                                                 <DataTrigger TargetType="Image" Binding="{Binding HairImageSelected}" Value="false">
+                                                        <Setter Property="Source" Value="image_add.png"/>
+                                                 </DataTrigger>
+                                          </Style.Triggers>
+                                   </Style>
+                            </Image.Style>
+                            </Image>
+
+                     <Button Text="Select Image"
+                             Command="{Binding SelectHairDoImageCommand}"
+                             CommandParameter="{Binding falseValue}"
+                             Margin="20"/>
+
+
+                     <Button 
+                             Command="{Binding CreateHairDoCommand}"
+                             Margin="20">
+                             <Button.Style>
+                                   <Style TargetType="Button">
+                                          <Style.Triggers>
+                                                 <DataTrigger TargetType="Button" Binding="{Binding HairDoExists}" Value="true">
+                                                        <Setter Property="Text" Value="Update Hair Do"/>
+                                                 </DataTrigger>
+                                                 <DataTrigger TargetType="Button" Binding="{Binding HairDoExists}" Value="false">
+                                                        <Setter Property="Text" Value="Create Hair Do"/>
+                                                 </DataTrigger>
+                                          </Style.Triggers>
+                                   </Style>
+                             </Button.Style>
+                                   
+                             </Button>
+              </VerticalStackLayout>
+       </ScrollView>
+
+</ContentPage>

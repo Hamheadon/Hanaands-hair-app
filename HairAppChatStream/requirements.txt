@@ -1,0 +1,14 @@
+Flask==3.0.3
+Flask-RESTful
+Flask-SocketIO>=5,<6
+python-socketio>=5,<6
+python-engineio>=4,<5
+Flask-Cors
+gunicorn==23.0.0
+eventlet
+pyrebase4
+stripe==17.1.0
+firebase-admin
+google-cloud-storage
+requests
+python-dotenv

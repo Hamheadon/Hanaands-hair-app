@@ -1,0 +1,50 @@
+{
+   
+    "rules": {
+        "Appointments": {
+            ".read": true,
+            ".write": "auth.uid == 'dIuUaacBTbg5uSlN7b0lykqSWJr1'",
+            ".indexOn": [
+                "CustomerID",
+                "StartTime",
+                "EndTime",
+                "HairDoID"
+            ]
+        },
+        "chats": {
+            ".read": true,
+            ".write": "auth.uid != null",
+            ".indexOn": [
+                "CustomerID"
+            ]
+        },
+        "Bookmarks": {
+            ".read": true,
+            ".indexOn": [
+                "UserId",
+                "NavigationData/AppointmentID"
+            ],
+            "$id": {
+                ".write": "auth.uid == $id || auth.uid == 'dIuUaacBTbg5uSlN7b0lykqSWJr1'",
+                ".indexOn": [
+                    "NavigationData/AppointmentID"
+                ]
+            }
+        },
+        "users": {
+            ".read": true,
+            ".indexOn": [
+                "Username"
+            ],
+            ".write": "auth.uid != null"
+        },
+        "server_data": {
+            ".read": true,
+            ".write": false
+        },
+        "$allelse": {
+            ".read": true,
+            ".write": true
+        }
+    }
+}

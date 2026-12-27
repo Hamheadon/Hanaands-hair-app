@@ -1,0 +1,67 @@
+Admin Requirements:
+
+[APPOINTMENTS]
+
+> View all hair appointments
+> Cancel and refund appointments
+> Set blockages in booking calendar visible to customers
+> Create/edit messages explaining reasons for blockages visible to customers
+> Have in-app calendar to show current bookings
+> Add new bookings to phone calendar
+> Receive notifications for new bookings
+> Receive notifications for cancellation/refund requests
+
+[HAIR DOS]
+
+> View all hair dos
+> Add new hair dos
+> Edit existing hair dos
+> Remove hair dos
+
+[TRANSACTIONS]
+
+> Access Stripe dashboard
+> View all transactions
+> Process refunds
+> Generate transaction reports
+
+[OTHER COMMUNICATIONS]
+
+> Send and receive Messages to customers via chats
+> Send notifications for messages and announcements to customers
+> Create, edit and remove numerous announcements in the app for customers to see
+
+
+Customer Requirements:
+
+[APPOINTMENTS]
+
+> View all hair appointments
+> Book new appointments
+> Cancel appointments
+> Add appointments to phone calendar
+> Receive notifications for upcoming appointments
+> Receive notifications for cancellation/refund status
+
+[HAIR DOS]
+
+> View all hair dos
+> Select hair dos for booking
+
+[TRANSACTIONS]
+
+> View all transactions
+> Request refunds
+
+[OTHER COMMUNICATIONS]
+
+> Send and receive messages with the salon
+> View announcements in the app
+
+[ACCOUNT]
+
+> View and edit account details
+> Change password
+> Delete account
+> Upload profile picture
+

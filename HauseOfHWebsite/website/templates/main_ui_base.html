@@ -1,0 +1,94 @@
+{% extends "base.html" %}
+
+<!-- {% block heading %} {% endblock %} -->
+
+{% block styles %}
+<style>
+    .custom-nav-profile {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        margin-left: auto;
+    }
+
+    .profile-badge {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 8px 15px;
+        border-radius: 6px;
+        transition: background-color 0.3s ease;
+    }
+
+    .profile-badge:hover {
+        background-color: rgba(255, 255, 255, 0.1);
+    }
+
+    .profile-badge-image {
+        width: 35px !important;
+        height: 35px !important;
+        min-width: 35px;
+        min-height: 35px;
+        max-width: 35px !important;
+        max-height: 35px !important;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 2px solid #8cd18c;
+        flex-shrink: 0;
+    }
+
+    .profile-badge-name {
+        color: white;
+        text-decoration: none;
+        font-family: "Dosis", sans-serif;
+        font-weight: 600;
+        white-space: nowrap;
+    }
+
+    .profile-badge-name:hover {
+        color: #8cd18c;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+
+
+<nav class="navbar navbar-expand-lg navbar-light custom_nav_root"
+    style="margin-left: 20px; margin-right: 20px; padding: 0; color: white;">
+    <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav"
+        aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav w-100">
+            <li class="nav-item nav-list">
+                <a class="nav-item nav-link custom-nav" href="/">Home</a>
+            </li>
+            <!-- <li class="nav-item nav-list">
+                <a class="nav-item nav-link custom-nav" href="/hamheadongames">Hamheadon Games</a>
+            </li>
+            <li class="nav-item nav-list">
+                <a class="nav-item nav-link custom-nav" href="/contact">Contact Us</a>
+            </li> -->
+            {% if current_user.is_authenticated %}
+                <li class="nav-item nav-list">
+                    <a class="nav-item nav-link custom-nav" href="/appointments">Appointments</a>
+                </li>
+                <li class="nav-item custom-nav-profile">
+                    <a href="/profile" class="profile-badge">
+                        <a class="nav-item nav-link custom-nav" href="/profile">Hello, {{ current_user.name }}</a>
+                    </a>
+                </li>
+            {% else %}
+            <li class="nav-item">
+                <a class="nav-link" href="/login">Login</a>
+            </li>
+            {% endif %}
+        </ul>
+    </div>
+</nav>
+{% block sub_content %} {% endblock %}
+
+
+{% endblock %}

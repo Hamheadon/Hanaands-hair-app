@@ -1,0 +1,18 @@
+{% extends "main_ui_base.html" %}
+
+{% block sub_content %}
+<div class="container">
+    <h2 style="margin-top: 20px; margin-bottom: 20px;">{{ hairdo.name }}</h2>
+    <div class="row">
+        <div class="col-md-6">
+            <img src="{{ hairdo.imageURL }}" alt="{{ hairdo.name }}" class="img-fluid">
+        </div>
+        <div class="col-md-6">
+            <h4>Category: {{ hairdo.category }}</h4>
+            <h4>Price: £{{ hairdo.price }}</h4>
+            <p>{{ hairdo.description }}</p>
+            <button class="btn btn-success" onclick="window.location.href='/checkout/{{ hairdo.id }}'">Book it!</button>
+        </div>
+    </div>
+</div>
+{% endblock %}

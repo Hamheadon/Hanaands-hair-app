@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="HauseOfH.Views.AppointmentsPage"
+             xmlns:views="clr-namespace:HauseOfH.Views"
+             xmlns:vm="clr-namespace:HauseOfH.ViewModel"
+             x:DataType="views:AppointmentsPage"
+             NavigatedTo="ContentPage_NavigatedTo"
+             Title="Appointments">
+    <Grid RowDefinitions="Auto,*" RowSpacing="8">
+        <VerticalStackLayout Padding="16,8" Spacing="8">
+        <Grid ColumnDefinitions="*,*,*" ColumnSpacing="8">
+            <Button Style="{StaticResource grey_btn}"
+                    Text="Upcoming"
+                    Clicked="AllAppointmentsButton_Clicked"/>
+            <Button Style="{StaticResource grey_btn}"
+                    Text="Past" Grid.Column="1"
+                    Clicked="PastAppointmentsButton_Clicked"/>
+            <Button Style="{StaticResource grey_btn}"
+                    x:Name="RefundRequestsButton" IsVisible="False"
+                    Text="Refunds" SemanticProperties.Description="Pending refund requests" Grid.Column="2"
+                    Clicked="RefundRequestsButton_Clicked"/>
+        </Grid>
+        <Label x:Name="ListHeading" Text="Upcoming appointments" FontSize="20" FontAttributes="Bold"
+               SemanticProperties.HeadingLevel="Level1"/>
+        <Button x:Name="ImportCalendarButton" IsVisible="False" HorizontalOptions="Start"
+                Style="{StaticResource grey_btn}" Text="Add bookings to device calendar"
+                Clicked="ImportCalendarButton_Clicked"/>
+        </VerticalStackLayout>
+        <RefreshView Refreshing="RefreshView_Refreshing" Grid.Row="1"
+                x:Name="refresh_view">
+
+
+            <CollectionView ItemsSource="{Binding Appointments}"
+                    x:Name="appointmentsCollectionView"
+                            SelectionMode="Single"
+                            SelectionChanged="OpenAppointment">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="vm:AppointmentViewModel">
+                        <Border Margin="16,4" Padding="16" StrokeThickness="0" StrokeShape="RoundRectangle 12"
+                                Background="{AppThemeBinding Light={StaticResource SalonGreenSurfaceLight}, Dark={StaticResource SalonGreenSurfaceDark}}">
+                            <VerticalStackLayout Spacing="4">
+                                <Label Text="{Binding TargetHairDo.Name}" FontSize="17" FontAttributes="Bold"
+                                       TextColor="{AppThemeBinding Light={StaticResource SalonGreenTextLight}, Dark={StaticResource White}}"/>
+                                <Label Text="{Binding FocusDate, StringFormat='{0:ddd, d MMM yyyy · HH:mm}'}"
+                                       TextColor="{AppThemeBinding Light={StaticResource SalonGreen}, Dark={StaticResource SalonGreenAccentDark}}"/>
+                            </VerticalStackLayout>
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+                <CollectionView.EmptyView>
+                    <Grid>
+                        <VerticalStackLayout VerticalOptions="Center" Padding="20">
+                            <Label Text="{Binding EmptyMessage}"
+                                   HorizontalOptions="Fill"
+                                   HorizontalTextAlignment="Center"
+                                   VerticalOptions="Fill"
+                                   FontSize="20"
+                                   VerticalTextAlignment="Center"/>
+                        </VerticalStackLayout>
+
+                    </Grid>
+
+                </CollectionView.EmptyView>
+            </CollectionView>
+
+
+        </RefreshView>
+        <HorizontalStackLayout Grid.Row="1" IsVisible="{Binding IsBusy}" InputTransparent="True"
+                               HorizontalOptions="Center" VerticalOptions="Start" Padding="12" Spacing="8"
+                               Background="{AppThemeBinding Light={StaticResource White}, Dark={StaticResource OffBlack}}">
+            <ActivityIndicator IsRunning="{Binding IsBusy}"/>
+            <Label Text="Loading appointments..." VerticalOptions="Center"/>
+        </HorizontalStackLayout>
+        <Button Text="New appointment"
+                SemanticProperties.Description="New appointment"
+                CornerRadius="30"
+                HeightRequest="60"
+                HorizontalOptions="End"
+                VerticalOptions="End"
+                x:Name="newAppointmentButton"
+                TextColor="{AppThemeBinding Light=ForestGreen, Dark=#ffd500}"
+                Grid.Row="1"
+                Margin="20, 40"
+                FontSize="16"
+                BackgroundColor="{AppThemeBinding Light=LightGoldenrodYellow, Dark=#353b28}"
+                Clicked='newAppointmentButton_Clicked'>
+
+        </Button>
+    </Grid>
+
+</ContentPage>

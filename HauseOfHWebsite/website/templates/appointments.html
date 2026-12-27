@@ -1,0 +1,352 @@
+{% extends "main_ui_base.html" %}
+
+{% block heading %}Your Appointments{% endblock %}
+
+{% block styles %}
+<style>
+    .appointments-container {
+        max-width: 1000px;
+        margin: 40px auto;
+        padding: 0 20px;
+    }
+
+    .appointments-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 30px;
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    .appointments-header h1 {
+        font-family: "Maiden", sans-serif;
+        font-size: 32px;
+        color: #013220;
+        margin: 0;
+    }
+
+    .btn-book-new {
+        background-color: #8cd18c;
+        color: #fff;
+        padding: 12px 24px;
+        border-radius: 6px;
+        text-decoration: none;
+        font-weight: bold;
+        font-family: "Dosis", sans-serif;
+        transition: background-color 0.3s ease;
+        border: none;
+        cursor: pointer;
+        font-size: 16px;
+    }
+
+    .btn-book-new:hover {
+        background-color: #013220;
+    }
+
+    .appointments-list {
+        display: grid;
+        gap: 20px;
+    }
+
+    .appointment-card {
+        background: #fff;
+        border-radius: 12px;
+        padding: 24px;
+        border: 2px solid #f0f0f0;
+        transition: all 0.3s ease;
+        cursor: pointer;
+        display: grid;
+        grid-template-columns: auto 1fr auto;
+        align-items: center;
+        gap: 24px;
+    }
+
+    .appointment-card:hover {
+        border-color: #8cd18c;
+        box-shadow: 0 6px 24px rgba(140, 209, 140, 0.15);
+        transform: translateY(-2px);
+    }
+
+    .appointment-image {
+        width: 100px;
+        height: 100px;
+        border-radius: 10px;
+        object-fit: cover;
+        border: 2px solid #e6e6e6;
+    }
+
+    .appointment-info {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .service-name {
+        font-family: "Maiden", sans-serif;
+        font-size: 22px;
+        color: #013220;
+        margin: 0;
+        font-weight: bold;
+    }
+
+    .appointment-date-time {
+        display: flex;
+        gap: 12px;
+        align-items: center;
+        flex-wrap: wrap;
+    }
+
+    .date-badge,
+    .time-badge,
+    .status-badge {
+        font-family: "Dosis", sans-serif;
+        font-size: 14px;
+        padding: 6px 12px;
+        border-radius: 20px;
+        background-color: #f0f8f0;
+        color: #013220;
+        font-weight: 600;
+    }
+
+    .time-badge {
+        background-color: #e8f4f8;
+        color: #0066cc;
+    }
+
+    .status-badge {
+        padding: 8px 14px;
+    }
+
+    .status-badge.confirmed {
+        background-color: #d4edda;
+        color: #155724;
+    }
+
+    .status-badge.completed {
+        background-color: #cce5ff;
+        color: #004085;
+    }
+
+    .status-badge.cancelled {
+        background-color: #f8d7da;
+        color: #721c24;
+    }
+
+    .appointment-meta {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-end;
+        gap: 8px;
+        text-align: right;
+    }
+
+    .price-text {
+        font-family: "Dosis", sans-serif;
+        font-size: 18px;
+        color: #013220;
+        font-weight: bold;
+    }
+
+    .arrow-icon {
+        color: #8cd18c;
+        font-size: 24px;
+    }
+
+    .empty-state {
+        text-align: center;
+        padding: 60px 20px;
+        background: #f8f9fa;
+        border-radius: 12px;
+    }
+
+    .empty-state-icon {
+        font-size: 64px;
+        margin-bottom: 20px;
+    }
+
+    .empty-state-text {
+        font-family: "Maiden", sans-serif;
+        font-size: 24px;
+        color: #013220;
+        margin-bottom: 15px;
+    }
+
+    .empty-state-desc {
+        font-family: "Dosis", sans-serif;
+        font-size: 16px;
+        color: #666;
+        margin-bottom: 30px;
+    }
+
+    .btn-empty {
+        background-color: #8cd18c;
+        color: #fff;
+        padding: 12px 32px;
+        border-radius: 6px;
+        text-decoration: none;
+        font-weight: bold;
+        font-family: "Dosis", sans-serif;
+        display: inline-block;
+        transition: background-color 0.3s ease;
+    }
+
+    .btn-empty:hover {
+        background-color: #013220;
+    }
+
+    .upcoming-separator {
+        margin: 40px 0 20px 0;
+        padding-top: 30px;
+        border-top: 2px solid #e6e6e6;
+    }
+
+    .section-title {
+        font-family: "Dosis", sans-serif;
+        font-size: 14px;
+        text-transform: uppercase;
+        color: #999;
+        letter-spacing: 1px;
+        margin-bottom: 15px;
+    }
+
+    @media (max-width: 768px) {
+        .appointment-card {
+            grid-template-columns: auto 1fr;
+            gap: 16px;
+        }
+
+        .appointment-meta {
+            grid-column: 2;
+            align-items: flex-start;
+            text-align: left;
+        }
+
+        .service-name {
+            font-size: 18px;
+        }
+
+        .appointments-header {
+            flex-direction: column;
+            align-items: flex-start;
+        }
+
+        .btn-book-new {
+            width: 100%;
+            text-align: center;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block sub_content %}
+<div class="appointments-container">
+    <div class="appointments-header">
+        <h1>Your Appointments</h1>
+        <a href="{{ url_for('views.home') }}" class="btn-book-new">Book New Appointment</a>
+    </div>
+
+    {% if appointments and appointments|length > 0 %}
+        {% set upcoming = [] %}
+        {% set past = [] %}
+        
+        {% for appointment in appointments %}
+            {% if appointment.is_expired %}
+                {% set _ = past.append(appointment) %}
+            {% else %}
+                {% set _ = upcoming.append(appointment) %}
+            {% endif %}
+        {% endfor %}
+
+        <div class="appointments-list">
+            {% if upcoming|length > 0 %}
+                <div class="section-title">Upcoming</div>
+                {% for appointment in upcoming %}
+                    <a href="{{ url_for('views.appointment_detail', appointment_id=appointment.id) }}" style="text-decoration: none; color: inherit;">
+                        <div class="appointment-card">
+                            <!-- Image placeholder if hairdo available, else generic icon -->
+                            {% if appointment.hairdo_id %}
+                                <img src="https://via.placeholder.com/100/8cd18c/ffffff?text=Hair" alt="Hair Service" class="appointment-image">
+                            {% else %}
+                                <div class="appointment-image" style="background: #f0f8f0; display: flex; align-items: center; justify-content: center; font-size: 40px;">✂️</div>
+                            {% endif %}
+
+                            <div class="appointment-info">
+                                <p class="service-name">Hair Appointment</p>
+                                <div class="appointment-date-time">
+                                    <span class="date-badge">
+                                        📅 {{ appointment.start_time|strftime('%b %d, %Y') }}
+                                    </span>
+                                    <span class="time-badge">
+                                        🕐 {{ appointment.start_time|strftime('%I:%M %p') }}
+                                    </span>
+                                </div>
+                            </div>
+
+                            <div class="appointment-meta">
+                                <div class="price-text">£{{ "%.2f"|format(appointment.price_paid) }}</div>
+                                <span class="status-badge confirmed">Confirmed</span>
+                                <span class="arrow-icon">→</span>
+                            </div>
+                        </div>
+                    </a>
+                {% endfor %}
+            {% endif %}
+
+            {% if past|length > 0 %}
+                <div class="upcoming-separator">
+                    <div class="section-title">Past Appointments</div>
+                </div>
+                {% for appointment in past %}
+                    <a href="{{ url_for('views.appointment_detail', appointment_id=appointment.id) }}" style="text-decoration: none; color: inherit; opacity: 0.7;">
+                        <div class="appointment-card">
+                            {% if appointment.hairdo_id %}
+                                <img src="https://via.placeholder.com/100/ccc/ffffff?text=Hair" alt="Hair Service" class="appointment-image">
+                            {% else %}
+                                <div class="appointment-image" style="background: #f0f0f0; display: flex; align-items: center; justify-content: center; font-size: 40px; color: #999;">✂️</div>
+                            {% endif %}
+
+                            <div class="appointment-info">
+                                <p class="service-name">Hair Appointment</p>
+                                <div class="appointment-date-time">
+                                    <span class="date-badge">
+                                        📅 {{ appointment.start_time|strftime('%b %d, %Y') }}
+                                    </span>
+                                    <span class="time-badge">
+                                        🕐 {{ appointment.start_time|strftime('%I:%M %p') }}
+                                    </span>
+                                </div>
+                            </div>
+
+                            <div class="appointment-meta">
+                                <div class="price-text">£{{ "%.2f"|format(appointment.price_paid) }}</div>
+                                <span class="status-badge completed">Completed</span>
+                                <span class="arrow-icon">→</span>
+                            </div>
+                        </div>
+                    </a>
+                {% endfor %}
+            {% endif %}
+        </div>
+    {% else %}
+        <div class="empty-state">
+            <div class="empty-state-icon">📅</div>
+            <p class="empty-state-text">No Appointments Yet</p>
+            <p class="empty-state-desc">You haven't booked any appointments. Let's get you scheduled!</p>
+            <a href="{{ url_for('views.home') }}" class="btn-empty">Browse Hair Services</a>
+        </div>
+    {% endif %}
+</div>
+
+<script>
+    // Add smooth hover effect
+    document.querySelectorAll('.appointment-card').forEach(card => {
+        card.addEventListener('mouseenter', function() {
+            this.style.transform = 'translateY(-2px)';
+        });
+        card.addEventListener('mouseleave', function() {
+            this.style.transform = 'translateY(0)';
+        });
+    });
+</script>
+{% endblock %}

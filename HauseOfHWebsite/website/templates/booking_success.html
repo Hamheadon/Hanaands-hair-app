@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Booking Success</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dosis:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(135deg, #f8f9fa 0%, #f0f8f0 100%);
+            font-family: "Dosis", sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .success-container {
+            background: #ffffff;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            padding: 60px 40px;
+            max-width: 500px;
+            text-align: center;
+            animation: slideIn 0.5s ease-out;
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateY(-20px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .success-icon {
+            font-size: 64px;
+            margin-bottom: 20px;
+            animation: bounce 0.6s ease-out;
+        }
+
+        @keyframes bounce {
+            0% {
+                transform: scale(0);
+            }
+            50% {
+                transform: scale(1.1);
+            }
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        h1 {
+            font-family: "Maiden", sans-serif;
+            color: #013220;
+            font-size: 36px;
+            margin-bottom: 15px;
+            font-weight: bold;
+        }
+
+        .subtitle {
+            color: #8cd18c;
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 25px;
+        }
+
+        .success-message {
+            background: #f0f8f0;
+            border: 2px solid #8cd18c;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 30px;
+            color: #013220;
+            line-height: 1.6;
+            font-size: 16px;
+        }
+
+        .booking-details {
+            background: #f8f9fa;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 30px;
+            text-align: left;
+        }
+
+        .detail-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            color: #666;
+            font-size: 14px;
+        }
+
+        .detail-row:not(:last-child) {
+            border-bottom: 1px solid #e6e6e6;
+        }
+
+        .detail-label {
+            font-weight: 600;
+            color: #013220;
+        }
+
+        .detail-value {
+            color: #666;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 14px 28px;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: bold;
+            font-family: "Dosis", sans-serif;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background-color: #8cd18c;
+            color: #fff;
+        }
+
+        .btn-primary:hover {
+            background-color: #013220;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(140, 209, 140, 0.3);
+        }
+
+        .btn-secondary {
+            background-color: #f0f8f0;
+            color: #013220;
+            border: 2px solid #8cd18c;
+        }
+
+        .btn-secondary:hover {
+            background-color: #f8f9fa;
+            border-color: #013220;
+        }
+
+        .help-text {
+            color: #999;
+            font-size: 13px;
+            margin-top: 25px;
+            padding-top: 20px;
+            border-top: 1px solid #e6e6e6;
+        }
+
+        @media (max-width: 600px) {
+            .success-container {
+                padding: 40px 25px;
+            }
+
+            h1 {
+                font-size: 28px;
+            }
+
+            .success-icon {
+                font-size: 48px;
+            }
+
+            .button-group {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="success-container">
+        <div class="success-icon">✓</div>
+        <h1>Booking Confirmed!</h1>
+        <p class="subtitle">Your appointment is booked</p>
+
+        <div class="success-message">
+            Your payment was successful and your appointment has been confirmed. A confirmation email will be sent to you shortly.
+        </div>
+
+        <div class="booking-details">
+            <div class="detail-row">
+                <span class="detail-label">Status:</span>
+                <span class="detail-value">✓ Confirmed</span>
+            </div>
+            <div class="detail-row">
+                <span class="detail-label">Next Step:</span>
+                <span class="detail-value">View your appointment</span>
+            </div>
+        </div>
+
+        <div class="button-group">
+            <a href="/appointments" class="btn btn-primary">View My Appointments</a>
+            <a href="/" class="btn btn-secondary">Back to Home</a>
+        </div>
+
+        <div class="help-text">
+            You can refresh your appointments page in the app to see your booking details.
+        </div>
+    </div>
+</body>
+
+</html>

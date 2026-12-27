@@ -1,0 +1,58 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="HauseOfH.Views.NewUserPage"
+             Title="Set up profile">
+    <Grid RowDefinitions="*,Auto">
+    <ScrollView>
+    <VerticalStackLayout x:Name="ProfileForm" Padding="24,28" Spacing="16">
+        
+        <Label
+            x:Name="usernamePrompt"
+            Text="Choose a username with 3 to 20 letters, numbers, or underscores."
+            LineBreakMode="WordWrap"
+            FontSize="14">
+            
+
+        </Label>
+
+        
+            
+        <Entry x:Name="un_entry" Placeholder="Username" MinimumHeightRequest="44"
+               TextColor="{AppThemeBinding Light={StaticResource SalonGreenTextLight}, Dark={StaticResource White}}"
+               PlaceholderColor="{AppThemeBinding Light={StaticResource SalonGreen}, Dark={StaticResource SalonGreenAccentDark}}"
+               Background="{AppThemeBinding Light={StaticResource SalonGreenSurfaceLight}, Dark={StaticResource SalonGreenSurfaceDark}}"/>
+        <Border HeightRequest="144" WidthRequest="144" Margin="0,8,0,0">
+            <Border.StrokeShape>
+                <RoundRectangle CornerRadius="72"></RoundRectangle>
+            
+            </Border.StrokeShape>
+            
+            <Image  x:Name="newPfp" Aspect="AspectFill" Source="pfp.png"></Image>
+
+        </Border>
+        <Border WidthRequest="220"
+                Stroke="{AppThemeBinding Light={StaticResource SalonGreen}, Dark={StaticResource SalonGreenAccentDark}}"
+                StrokeThickness="1">
+            <Border.StrokeShape>
+                <RoundRectangle CornerRadius="4"></RoundRectangle>
+
+            </Border.StrokeShape>
+            <Button TextColor="{AppThemeBinding Light=Black, Dark=White}" MinimumHeightRequest="44" Clicked="PickImage" Text="Select Profile Picture"></Button>
+
+        </Border>
+
+
+
+            <Button Clicked="FinishSetupClicked" x:Name="FinishSetupButton" Style="{StaticResource grey_btn}" MinimumHeightRequest="44" Text="Finish Setup"></Button>
+
+
+    </VerticalStackLayout>
+    </ScrollView>
+    <HorizontalStackLayout Grid.Row="1" x:Name="ProfileProgress" IsVisible="False"
+                           HorizontalOptions="Center" Padding="12" Spacing="10">
+        <ActivityIndicator IsRunning="{Binding IsVisible, Source={x:Reference ProfileProgress}, x:DataType=HorizontalStackLayout}"/>
+        <Label Text="Saving your profile..." VerticalOptions="Center"/>
+    </HorizontalStackLayout>
+    </Grid>
+</ContentPage>

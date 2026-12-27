@@ -1,0 +1,55 @@
+{
+  "project_info": {
+    "project_number": "571629681586",
+    "firebase_url": "https://hair-app-464511-default-rtdb.europe-west1.firebasedatabase.app",
+    "project_id": "hair-app-464511",
+    "storage_bucket": "hair-app-464511.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:571629681586:android:fca531ebb1b1d926b842ab",
+        "android_client_info": {
+          "package_name": "com.hamheadon.hairapp"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "571629681586-thh9ngpoavhk4q3ghktsghra9doggckd.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.hamheadon.hairapp",
+            "certificate_hash": "3ee22ebe7fb295970efc8ebc30a56650025d87b6"
+          }
+        },
+        {
+          "client_id": "571629681586-hls48iac5pncmsf5uvhtp6u6gan59t2h.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCXiSYYdNmhvOjrRgkNwCN-8JAf0J9m6M8"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "571629681586-hls48iac5pncmsf5uvhtp6u6gan59t2h.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "571629681586-sjhj818hqcl28qjoujeosb5ba0p5fhmi.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.hamheadon.hairapp"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

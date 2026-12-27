@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:local="clr-namespace:HauseOfH.Views"
+             x:Class="HauseOfH.Views.ChatGateWayPage"
+             Title="Chat"
+             NavigatedTo="ContentPage_NavigatedTo">
+    <Grid x:Name="ConversationList" IsVisible="False" Padding="20,12" RowDefinitions="Auto,*" RowSpacing="12">
+        <Label Text="Conversations" FontSize="24" FontAttributes="Bold" SemanticProperties.HeadingLevel="Level1"/>
+        <CollectionView x:Name="Conversations" Grid.Row="1" SelectionMode="Single"
+                        SelectionChanged="Conversations_SelectionChanged">
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="local:ConversationChoice">
+                    <Grid Padding="0,12" RowDefinitions="Auto,Auto" RowSpacing="4">
+                        <Label Text="{Binding Preview}" FontAttributes="Bold" MaxLines="2" LineBreakMode="TailTruncation"/>
+                        <Label Grid.Row="1" Text="{Binding Timestamp}" FontSize="13"/>
+                    </Grid>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </Grid>
+</ContentPage>

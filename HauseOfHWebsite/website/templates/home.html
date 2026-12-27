@@ -1,0 +1,46 @@
+{% extends "main_ui_base.html" %}
+
+{% block heading %}HauseOfH{% endblock %}
+
+{% block styles %}
+<link rel="stylesheet" href="{{ url_for('static', filename='home_styles.css') }}"> 
+<style>
+    h2 {
+        margin-top: 20px;
+        margin-bottom: 40px;
+    }
+</style>
+
+{% endblock %}
+
+{% block sub_content %}
+<div class="container my-5">
+    <h2>HairDos</h2>
+    <button style="margin-top: 20px; margin-bottom: 20px;" class="btn btn-success"
+        onclick="window.location.href='/hairdo/new'">Create a new hairdo</button>
+
+ <div class="row">  
+    
+
+
+    {% for hairdo in hairdos %}
+    <div class="col-6 col-md-4 col-lg-3 mb-4">
+        <a href="/hairdo/{{ hairdo.id }}" style="text-decoration: none; cursor: pointer;">
+            <div class="polaroid-card">
+                <div class="polaroid-image">
+                    <img src="{{ hairdo.imageURL }}" alt="{{ hairdo.name }}"
+                        class="img-fluid">
+                </div>
+                <div class="polaroid-caption">
+                    <h5 class="hairdo-name">{{ hairdo.name }}</h5>
+                    <p class="hairdo-category">{{ hairdo.category }}</p>
+                    <p class="hairdo-price">£{{ hairdo.price }}</p>
+                </div>
+            </div>
+        </a>
+    </div>
+    {% endfor %}
+
+    </div>
+</div>
+{% endblock %}

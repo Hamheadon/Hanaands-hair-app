@@ -1,0 +1,102 @@
+[debug] [2026-12-26T12:57:31.455Z] ----------------------------------------------------------------------
+[debug] [2026-12-26T12:57:31.456Z] Command:       /usr/local/bin/firebase /Users/hamheadon/.cache/firebase/tools/lib/node_modules/firebase-tools/lib/bin/firebase projects:list --json
+[debug] [2026-12-26T12:57:31.456Z] CLI Version:   13.15.0
+[debug] [2026-12-26T12:57:31.456Z] Platform:      darwin
+[debug] [2026-12-26T12:57:31.456Z] Node Version:  v18.5.0
+[debug] [2026-12-26T12:57:31.460Z] Time:          Sat Dec 26 2026 12:57:31 GMT+0000 (Greenwich Mean Time)
+[debug] [2026-12-26T12:57:31.460Z] ----------------------------------------------------------------------
+[debug] 
+[debug] [2026-12-26T12:57:31.469Z] > command requires scopes: ["email","openid","https://www.googleapis.com/auth/cloudplatformprojects.readonly","https://www.googleapis.com/auth/firebase","https://www.googleapis.com/auth/cloud-platform"]
+[debug] [2026-12-26T12:57:31.470Z] > authorizing via FIREBASE_TOKEN environment variable
+[warn] ⚠  Authenticating with `FIREBASE_TOKEN` is deprecated and will be removed in a future major version of `firebase-tools`. Instead, use a service account key with `GOOGLE_APPLICATION_CREDENTIALS`: https://cloud.google.com/docs/authentication/getting-started 
+[debug] [2026-12-26T12:57:31.475Z] > refreshing access token with scopes: []
+[debug] [2026-12-26T12:57:31.476Z] >>> [apiv2][query] POST https://www.googleapis.com/oauth2/v3/token [none]
+[debug] [2026-12-26T12:57:31.477Z] >>> [apiv2][body] POST https://www.googleapis.com/oauth2/v3/token [omitted]
+[debug] [2026-12-26T12:57:31.592Z] <<< [apiv2][status] POST https://www.googleapis.com/oauth2/v3/token 400
+[debug] [2026-12-26T12:57:31.594Z] <<< [apiv2][body] POST https://www.googleapis.com/oauth2/v3/token [omitted]
+[debug] [2026-12-26T12:57:31.595Z] >>> [apiv2][query] GET https://firebase.googleapis.com/v1beta1/projects pageSize=1000
+[debug] [2026-12-26T12:57:31.684Z] <<< [apiv2][status] GET https://firebase.googleapis.com/v1beta1/projects 401
+[debug] [2026-12-26T12:57:31.686Z] <<< [apiv2][body] GET https://firebase.googleapis.com/v1beta1/projects [omitted]
+[debug] [2026-12-26T12:57:31.689Z] HTTP Error: 401, Request had invalid authentication credentials. Expected OAuth 2 access token, login cookie or other valid authentication credential. See https://developers.google.com/identity/sign-in/web/devconsole-project.
+[debug] [2026-12-26T12:57:31.822Z] FirebaseError: HTTP Error: 401, Request had invalid authentication credentials. Expected OAuth 2 access token, login cookie or other valid authentication credential. See https://developers.google.com/identity/sign-in/web/devconsole-project.
+    at responseToError (/Users/hamheadon/.cache/firebase/tools/lib/node_modules/firebase-tools/lib/responseToError.js:49:12)
+    at RetryOperation._fn (/Users/hamheadon/.cache/firebase/tools/lib/node_modules/firebase-tools/lib/apiv2.js:305:77)
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+[error] 
+[error] Error: Failed to list Firebase projects. See firebase-debug.log for more info.
+[debug] [2026-12-26T20:58:07.998Z] ----------------------------------------------------------------------
+[debug] [2026-12-26T20:58:08.000Z] Command:       /usr/local/bin/firebase /Users/hamheadon/.cache/firebase/tools/lib/node_modules/firebase-tools/lib/bin/firebase database:get /.settings/rules --project hair-app-464511 --instance hair-app-464511-default-rtdb
+[debug] [2026-12-26T20:58:08.000Z] CLI Version:   13.15.0
+[debug] [2026-12-26T20:58:08.000Z] Platform:      darwin
+[debug] [2026-12-26T20:58:08.000Z] Node Version:  v18.5.0
+[debug] [2026-12-26T20:58:08.004Z] Time:          Sat Dec 26 2026 20:58:08 GMT+0000 (Greenwich Mean Time)
+[debug] [2026-12-26T20:58:08.004Z] ----------------------------------------------------------------------
+[debug] 
+[debug] [2026-12-26T20:58:08.011Z] > command requires scopes: ["email","openid","https://www.googleapis.com/auth/cloudplatformprojects.readonly","https://www.googleapis.com/auth/firebase","https://www.googleapis.com/auth/cloud-platform"]
+[debug] [2026-12-26T20:58:08.013Z] > authorizing via FIREBASE_TOKEN environment variable
+[warn] ⚠  Authenticating with `FIREBASE_TOKEN` is deprecated and will be removed in a future major version of `firebase-tools`. Instead, use a service account key with `GOOGLE_APPLICATION_CREDENTIALS`: https://cloud.google.com/docs/authentication/getting-started 
+[debug] [2026-12-26T20:58:08.014Z] [iam] checking project hair-app-464511 for permissions ["firebase.projects.get","firebasedatabase.instances.get"]
+[debug] [2026-12-26T20:58:08.016Z] > refreshing access token with scopes: []
+[debug] [2026-12-26T20:58:08.018Z] >>> [apiv2][query] POST https://www.googleapis.com/oauth2/v3/token [none]
+[debug] [2026-12-26T20:58:08.018Z] >>> [apiv2][body] POST https://www.googleapis.com/oauth2/v3/token [omitted]
+[debug] [2026-12-26T20:58:08.132Z] <<< [apiv2][status] POST https://www.googleapis.com/oauth2/v3/token 400
+[debug] [2026-12-26T20:58:08.133Z] <<< [apiv2][body] POST https://www.googleapis.com/oauth2/v3/token [omitted]
+[debug] [2026-12-26T20:58:08.133Z] >>> [apiv2][query] POST https://cloudresourcemanager.googleapis.com/v1/projects/hair-app-464511:testIamPermissions [none]
+[debug] [2026-12-26T20:58:08.133Z] >>> [apiv2][(partial)header] POST https://cloudresourcemanager.googleapis.com/v1/projects/hair-app-464511:testIamPermissions x-goog-quota-user=projects/hair-app-464511
+[debug] [2026-12-26T20:58:08.134Z] >>> [apiv2][body] POST https://cloudresourcemanager.googleapis.com/v1/projects/hair-app-464511:testIamPermissions {"permissions":["firebase.projects.get","firebasedatabase.instances.get"]}
+[debug] [2026-12-26T20:58:08.809Z] <<< [apiv2][status] POST https://cloudresourcemanager.googleapis.com/v1/projects/hair-app-464511:testIamPermissions 401
+[debug] [2026-12-26T20:58:08.812Z] <<< [apiv2][body] POST https://cloudresourcemanager.googleapis.com/v1/projects/hair-app-464511:testIamPermissions {"error":{"code":401,"message":"Request had invalid authentication credentials. Expected OAuth 2 access token, login cookie or other valid authentication credential. See https://developers.google.com/identity/sign-in/web/devconsole-project.","status":"UNAUTHENTICATED","details":[{"@type":"type.googleapis.com/google.rpc.ErrorInfo","reason":"CREDENTIALS_MISSING","metadata":{"service":"cloudresourcemanager.googleapis.com","method":"google.cloudresourcemanager.v1.Projects.TestIamPermissions"}}]}}
+[debug] [2026-12-26T20:58:08.813Z] [iam] error while checking permissions, command may fail: FirebaseError: HTTP Error: 401, Request had invalid authentication credentials. Expected OAuth 2 access token, login cookie or other valid authentication credential. See https://developers.google.com/identity/sign-in/web/devconsole-project.
+[debug] [2026-12-26T20:58:08.817Z] > refreshing access token with scopes: []
+[debug] [2026-12-26T20:58:08.817Z] >>> [apiv2][query] POST https://www.googleapis.com/oauth2/v3/token [none]
+[debug] [2026-12-26T20:58:08.818Z] >>> [apiv2][body] POST https://www.googleapis.com/oauth2/v3/token [omitted]
+[debug] [2026-12-26T20:58:08.882Z] <<< [apiv2][status] POST https://www.googleapis.com/oauth2/v3/token 400
+[debug] [2026-12-26T20:58:08.883Z] <<< [apiv2][body] POST https://www.googleapis.com/oauth2/v3/token [omitted]
+[debug] [2026-12-26T20:58:08.884Z] >>> [apiv2][query] GET https://firebasedatabase.googleapis.com/v1beta/projects/hair-app-464511/locations/-/instances/hair-app-464511-default-rtdb [none]
+[debug] [2026-12-26T20:58:09.669Z] <<< [apiv2][status] GET https://firebasedatabase.googleapis.com/v1beta/projects/hair-app-464511/locations/-/instances/hair-app-464511-default-rtdb 401
+[debug] [2026-12-26T20:58:09.669Z] <<< [apiv2][body] GET https://firebasedatabase.googleapis.com/v1beta/projects/hair-app-464511/locations/-/instances/hair-app-464511-default-rtdb {"error":{"code":401,"message":"Request had invalid authentication credentials. Expected OAuth 2 access token, login cookie or other valid authentication credential. See https://developers.google.com/identity/sign-in/web/devconsole-project.","status":"UNAUTHENTICATED","details":[{"@type":"type.googleapis.com/google.rpc.ErrorInfo","reason":"CREDENTIALS_MISSING","metadata":{"service":"firebasedatabase.googleapis.com","method":"google.firebase.database.v1beta.RealtimeDatabaseService.GetDatabaseInstance"}}]}}
+[debug] [2026-12-26T20:58:09.670Z] HTTP Error: 401, Request had invalid authentication credentials. Expected OAuth 2 access token, login cookie or other valid authentication credential. See https://developers.google.com/identity/sign-in/web/devconsole-project.
+[debug] [2026-12-26T20:58:09.733Z] FirebaseError: HTTP Error: 401, Request had invalid authentication credentials. Expected OAuth 2 access token, login cookie or other valid authentication credential. See https://developers.google.com/identity/sign-in/web/devconsole-project.
+    at responseToError (/Users/hamheadon/.cache/firebase/tools/lib/node_modules/firebase-tools/lib/responseToError.js:49:12)
+    at RetryOperation._fn (/Users/hamheadon/.cache/firebase/tools/lib/node_modules/firebase-tools/lib/apiv2.js:305:77)
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+[error] 
+[error] Error: Failed to get instance details for instance: hair-app-464511-default-rtdb. See firebase-debug.log for more details.
+[debug] [2026-12-26T20:58:15.161Z] ----------------------------------------------------------------------
+[debug] [2026-12-26T20:58:15.162Z] Command:       /usr/local/bin/firebase /Users/hamheadon/.cache/firebase/tools/lib/node_modules/firebase-tools/lib/bin/firebase database:get /.settings/rules --project hair-app-464511 --instance hair-app-464511-default-rtdb
+[debug] [2026-12-26T20:58:15.162Z] CLI Version:   13.15.0
+[debug] [2026-12-26T20:58:15.163Z] Platform:      darwin
+[debug] [2026-12-26T20:58:15.163Z] Node Version:  v18.5.0
+[debug] [2026-12-26T20:58:15.164Z] Time:          Sat Dec 26 2026 20:58:15 GMT+0000 (Greenwich Mean Time)
+[debug] [2026-12-26T20:58:15.164Z] ----------------------------------------------------------------------
+[debug] 
+[debug] [2026-12-26T20:58:15.171Z] > command requires scopes: ["email","openid","https://www.googleapis.com/auth/cloudplatformprojects.readonly","https://www.googleapis.com/auth/firebase","https://www.googleapis.com/auth/cloud-platform"]
+[debug] [2026-12-26T20:58:15.172Z] > authorizing via FIREBASE_TOKEN environment variable
+[warn] ⚠  Authenticating with `FIREBASE_TOKEN` is deprecated and will be removed in a future major version of `firebase-tools`. Instead, use a service account key with `GOOGLE_APPLICATION_CREDENTIALS`: https://cloud.google.com/docs/authentication/getting-started 
+[debug] [2026-12-26T20:58:15.173Z] [iam] checking project hair-app-464511 for permissions ["firebase.projects.get","firebasedatabase.instances.get"]
+[debug] [2026-12-26T20:58:15.175Z] > refreshing access token with scopes: []
+[debug] [2026-12-26T20:58:15.178Z] >>> [apiv2][query] POST https://www.googleapis.com/oauth2/v3/token [none]
+[debug] [2026-12-26T20:58:15.178Z] >>> [apiv2][body] POST https://www.googleapis.com/oauth2/v3/token [omitted]
+[debug] [2026-12-26T20:58:15.282Z] <<< [apiv2][status] POST https://www.googleapis.com/oauth2/v3/token 400
+[debug] [2026-12-26T20:58:15.284Z] <<< [apiv2][body] POST https://www.googleapis.com/oauth2/v3/token [omitted]
+[debug] [2026-12-26T20:58:15.284Z] >>> [apiv2][query] POST https://cloudresourcemanager.googleapis.com/v1/projects/hair-app-464511:testIamPermissions [none]
+[debug] [2026-12-26T20:58:15.284Z] >>> [apiv2][(partial)header] POST https://cloudresourcemanager.googleapis.com/v1/projects/hair-app-464511:testIamPermissions x-goog-quota-user=projects/hair-app-464511
+[debug] [2026-12-26T20:58:15.284Z] >>> [apiv2][body] POST https://cloudresourcemanager.googleapis.com/v1/projects/hair-app-464511:testIamPermissions {"permissions":["firebase.projects.get","firebasedatabase.instances.get"]}
+[debug] [2026-12-26T20:58:15.992Z] <<< [apiv2][status] POST https://cloudresourcemanager.googleapis.com/v1/projects/hair-app-464511:testIamPermissions 401
+[debug] [2026-12-26T20:58:15.995Z] <<< [apiv2][body] POST https://cloudresourcemanager.googleapis.com/v1/projects/hair-app-464511:testIamPermissions {"error":{"code":401,"message":"Request had invalid authentication credentials. Expected OAuth 2 access token, login cookie or other valid authentication credential. See https://developers.google.com/identity/sign-in/web/devconsole-project.","status":"UNAUTHENTICATED","details":[{"@type":"type.googleapis.com/google.rpc.ErrorInfo","reason":"CREDENTIALS_MISSING","metadata":{"method":"google.cloudresourcemanager.v1.Projects.TestIamPermissions","service":"cloudresourcemanager.googleapis.com"}}]}}
+[debug] [2026-12-26T20:58:15.998Z] [iam] error while checking permissions, command may fail: FirebaseError: HTTP Error: 401, Request had invalid authentication credentials. Expected OAuth 2 access token, login cookie or other valid authentication credential. See https://developers.google.com/identity/sign-in/web/devconsole-project.
+[debug] [2026-12-26T20:58:16.001Z] > refreshing access token with scopes: []
+[debug] [2026-12-26T20:58:16.002Z] >>> [apiv2][query] POST https://www.googleapis.com/oauth2/v3/token [none]
+[debug] [2026-12-26T20:58:16.002Z] >>> [apiv2][body] POST https://www.googleapis.com/oauth2/v3/token [omitted]
+[debug] [2026-12-26T20:58:16.064Z] <<< [apiv2][status] POST https://www.googleapis.com/oauth2/v3/token 400
+[debug] [2026-12-26T20:58:16.065Z] <<< [apiv2][body] POST https://www.googleapis.com/oauth2/v3/token [omitted]
+[debug] [2026-12-26T20:58:16.065Z] >>> [apiv2][query] GET https://firebasedatabase.googleapis.com/v1beta/projects/hair-app-464511/locations/-/instances/hair-app-464511-default-rtdb [none]
+[debug] [2026-12-26T20:58:16.836Z] <<< [apiv2][status] GET https://firebasedatabase.googleapis.com/v1beta/projects/hair-app-464511/locations/-/instances/hair-app-464511-default-rtdb 401
+[debug] [2026-12-26T20:58:16.836Z] <<< [apiv2][body] GET https://firebasedatabase.googleapis.com/v1beta/projects/hair-app-464511/locations/-/instances/hair-app-464511-default-rtdb {"error":{"code":401,"message":"Request had invalid authentication credentials. Expected OAuth 2 access token, login cookie or other valid authentication credential. See https://developers.google.com/identity/sign-in/web/devconsole-project.","status":"UNAUTHENTICATED","details":[{"@type":"type.googleapis.com/google.rpc.ErrorInfo","reason":"CREDENTIALS_MISSING","metadata":{"service":"firebasedatabase.googleapis.com","method":"google.firebase.database.v1beta.RealtimeDatabaseService.GetDatabaseInstance"}}]}}
+[debug] [2026-12-26T20:58:16.837Z] HTTP Error: 401, Request had invalid authentication credentials. Expected OAuth 2 access token, login cookie or other valid authentication credential. See https://developers.google.com/identity/sign-in/web/devconsole-project.
+[debug] [2026-12-26T20:58:16.887Z] FirebaseError: HTTP Error: 401, Request had invalid authentication credentials. Expected OAuth 2 access token, login cookie or other valid authentication credential. See https://developers.google.com/identity/sign-in/web/devconsole-project.
+    at responseToError (/Users/hamheadon/.cache/firebase/tools/lib/node_modules/firebase-tools/lib/responseToError.js:49:12)
+    at RetryOperation._fn (/Users/hamheadon/.cache/firebase/tools/lib/node_modules/firebase-tools/lib/apiv2.js:305:77)
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+[error] 
+[error] Error: Failed to get instance details for instance: hair-app-464511-default-rtdb. See firebase-debug.log for more details.

@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="HauseOfH.Views.NewAppointmentPage"
+             xmlns:viewmodel="clr-namespace:HauseOfH.ViewModel"
+             x:DataType="viewmodel:AppointmentViewModel"
+             NavigatingFrom="ContentPage_NavigatingFrom"
+             Title="Create a New Appointment">
+
+        <VerticalStackLayout Spacing="20" VerticalOptions="Center"
+                Padding="20">
+
+            <Label x:Name="BookingNotice" Text="We will send you the location details after the appointment is confirmed."
+                   FontSize="20"
+                   HorizontalOptions="Center"
+                   VerticalOptions="Center"/>
+
+            <!-- <Picker
+                Title="Choose a Hair Do"
+                SelectedItem="{Binding TargetHairDo}"
+                ItemsSource="{Binding AvailableHairDos}"
+                ItemDisplayBinding="{Binding Name}"
+                VerticalOptions="Center"
+                HorizontalOptions="Fill"/> -->
+
+            <Label Text="{Binding TargetHairDo.Name, FallbackValue='No Hair Do Selected', StringFormat='Selected Hair Do: {0}'}" FontSize="18"/>
+
+            <Button x:Name="ChooseHairDoButton"
+                    Text="Choose a Hair Do"
+                    Style="{StaticResource grey_btn}"
+                    Command="{Binding ChooseHairDoCommand}"
+                    HorizontalOptions="Center"/>
+
+            <Label x:Name="DateLabel"
+                   HorizontalOptions="Center"
+                   FontSize="Medium">
+                <Label.Style>
+                    <Style TargetType="Label">
+                       
+                        <Style.Triggers>
+                            <DataTrigger TargetType="Label"
+                                         Binding="{Binding DateSelected}"
+                                         Value="False">
+                                <Setter Property="Text"
+                                        Value="No date selected"/>
+                            </DataTrigger>
+                            <DataTrigger TargetType="Label"
+                                         Binding="{Binding DateSelected}"
+                                         Value="True">
+                                <Setter Property="Text"
+                                        Value="{Binding FocusDate, StringFormat='You\'ve selected {0:dd/MM/yy} at {0:HH:mm} (London time)'}"/>
+                            </DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </Label.Style>
+
+            </Label>
+            <Button Text="Select Date and Time" Style="{StaticResource grey_btn}" HorizontalOptions="Center"
+                    Command="{Binding SelectDateCommand}"/>
+
+            <Button x:Name="ConfirmBookingButton" Text="Confirm Appointment and Pay" Style="{StaticResource grey_btn}" HorizontalOptions="Center"
+                    Command="{Binding ConfirmAppointmentCommand}"/>
+        </VerticalStackLayout>
+
+</ContentPage>

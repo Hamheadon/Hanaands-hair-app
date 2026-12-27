@@ -1,0 +1,16 @@
+Traceback (most recent call last):
+  File "/Users/hamheadon/OtherCS/WebDev/HauseOfHWebsite/website/auth.py", line 219, in google_auth_callback
+    decoded_token = firebase_admin_auth.verify_id_token(id_token)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/hamheadon/OtherCS/WebDev/HauseOfHWebsite/.venv/lib/python3.11/site-packages/firebase_admin/auth.py", line 227, in verify_id_token
+    return client.verify_id_token(
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/hamheadon/OtherCS/WebDev/HauseOfHWebsite/.venv/lib/python3.11/site-packages/firebase_admin/_auth_client.py", line 130, in verify_id_token
+    verified_claims = self._token_verifier.verify_id_token(id_token, clock_skew_seconds)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/hamheadon/OtherCS/WebDev/HauseOfHWebsite/.venv/lib/python3.11/site-packages/firebase_admin/_token_gen.py", line 293, in verify_id_token
+    return self.id_token_verifier.verify(id_token, self.request, clock_skew_seconds)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/hamheadon/OtherCS/WebDev/HauseOfHWebsite/.venv/lib/python3.11/site-packages/firebase_admin/_token_gen.py", line 390, in verify
+    raise self._invalid_token_error(error_message)
+firebase_admin._auth_utils.InvalidIdTokenError: Firebase ID token has incorrect "aud" (audience) claim. Expected "hair-app-464511" but got "571629681586-hls48iac5pncmsf5uvhtp6u6gan59t2h.apps.googleusercontent.com". Make sure the ID token comes from the same Firebase project as the service account used to authenticate this SDK. See https://firebase.google.com/docs/auth/admin/verify-id-tokens for details on how to retrieve ID token.

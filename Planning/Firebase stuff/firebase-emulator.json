@@ -1,0 +1,11 @@
+{
+  "database": { "rules": "firebase_database_rules.proposed.json" },
+  "storage": { "rules": "fb_storage_rules.proposed" },
+  "emulators": {
+    "auth": { "host": "127.0.0.1", "port": 29099 },
+    "database": { "host": "127.0.0.1", "port": 29091 },
+    "storage": { "host": "127.0.0.1", "port": 29199 },
+    "ui": { "enabled": false },
+    "singleProjectMode": true
+  }
+}

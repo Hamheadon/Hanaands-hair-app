@@ -1,0 +1,172 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+	<PropertyGroup>
+		<TargetFrameworks>net11.0-android;net11.0-ios;net11.0-maccatalyst</TargetFrameworks>
+		<TargetFrameworks Condition="$([MSBuild]::IsOSPlatform('windows'))">$(TargetFrameworks);net11.0-windows10.0.19041.0</TargetFrameworks>
+		<!-- Uncomment to also build the tizen app. You will need to install tizen by following this:
+		https://github.com/Samsung/Tizen.NET -->
+		<!-- <TargetFrameworks>$(TargetFrameworks);net9.0-tizen</TargetFrameworks> -->
+
+		<!-- Note for MacCatalyst:
+		The default runtime is maccatalyst-x64, except in Release config, in which case the default is
+		maccatalyst-x64;maccatalyst-arm64.
+		When specifying both architectures, use the plural <RuntimeIdentifiers> instead of the singular
+		<RuntimeIdentifier>.
+		The Mac App Store will NOT accept apps with ONLY maccatalyst-arm64 indicated;
+		either BOTH runtimes must be indicated or ONLY macatalyst-x64. -->
+		<!-- For example: <RuntimeIdentifiers>maccatalyst-x64;maccatalyst-arm64</RuntimeIdentifiers> -->
+
+		<OutputType>Exe</OutputType>
+		<RootNamespace>HauseOfH</RootNamespace>
+		<UseMaui>true</UseMaui>
+	    <EnableHotReload>true</EnableHotReload>
+		<SingleProject>true</SingleProject>
+		<ImplicitUsings>enable</ImplicitUsings>
+		<Nullable>enable</Nullable>
+
+		<!-- Display name -->
+		<ApplicationTitle>HauseOfH</ApplicationTitle>
+
+		<!-- App Identifier -->
+		<ApplicationId>com.hamheadon.hairapp</ApplicationId>
+
+		<!-- Versions -->
+		<ApplicationDisplayVersion>1.1</ApplicationDisplayVersion>
+		<ApplicationVersion>4</ApplicationVersion>
+
+		<!-- To develop, package, and publish an app to the Microsoft Store, see:
+		https://aka.ms/MauiTemplateUnpackaged -->
+		<WindowsPackageType>None</WindowsPackageType>
+
+		<SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'ios'">15.0</SupportedOSPlatformVersion>
+		<SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'maccatalyst'">17.0</SupportedOSPlatformVersion>
+		<SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'android'">24.0</SupportedOSPlatformVersion>
+		<SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'windows'">10.0.17763.0</SupportedOSPlatformVersion>
+		<TargetPlatformMinVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'windows'">10.0.17763.0</TargetPlatformMinVersion>
+		<SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'tizen'">6.5</SupportedOSPlatformVersion>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<!-- App Icon -->
+		<MauiIcon Include="Resources\AppIcon\appicon.png" BaseSize="256,256" />
+
+		<!-- Splash Screen -->
+		<MauiSplashScreen Include="Resources\Splash\splash.png" Color="#000000" BaseSize="256,256" Resize="True" />
+
+		<!-- Images -->
+		<MauiImage Include="Resources\Images\*" />
+		<MauiImage Update="Resources\Images\dotnet_bot.png" Resize="True" BaseSize="300,185" />
+		<MauiImage Update="Resources\Images\home.png" Resize="True" BaseSize="35,35" />
+		<MauiImage Update="Resources\Images\clock.png" Resize="True" BaseSize="35,35" />
+		<MauiImage Update="Resources\Images\hair.png" Resize="True" BaseSize="35,35" />
+		<MauiImage Update="Resources\Images\calendar.png" Resize="True" BaseSize="35,35" />
+		<MauiImage Update="Resources\Images\refund.png" Resize="True" BaseSize="35,35" />
+		<MauiImage Update="Resources\Images\settings.png" Resize="True" BaseSize="35,35" />
+		<MauiImage Update="Resources\Images\chat.png" Resize="True" BaseSize="35,35" />
+		<MauiImage Update="Resources\Images\auth.png" Resize="True" BaseSize="35,35" />
+		<MauiImage Update="Resources\Images\info.png" Resize="True" BaseSize="35,35" />
+
+		<!-- Custom Fonts -->
+		<MauiFont Include="Resources\Fonts\*" />
+
+		<!-- Raw Assets (also remove the "Resources\Raw" prefix) -->
+		<MauiAsset Include="Resources\Raw\**" LogicalName="%(RecursiveDir)%(Filename)%(Extension)" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<PackageReference Include="CommunityToolkit.Maui" Version="17.0.0" />
+		<PackageReference Include="Microsoft.Maui.Controls" Version="$(MauiVersion)" />
+		<PackageReference Include="Microsoft.Extensions.Logging.Debug" Version="11.0.0" />
+		<PackageReference Include="FirebaseAuthentication.net" Version="4.1.0" />
+		<PackageReference Include="FirebaseDatabase.net" Version="5.0.0" />
+		<PackageReference Include="FirebaseStorage.net" Version="1.0.3" />
+		<PackageReference Include="Mopups" Version="1.3.4" />
+		<PackageReference Include="Plugin.LocalNotification" Version="12.0.2" />
+		
+		<PackageReference Include="Plugin.Maui.Calendar" Version="2.0.7" />
+		
+		<PackageReference Include="SocketIOClient.Newtonsoft.Json" Version="3.0.7" />
+
+		
+		
+
+		
+	</ItemGroup>
+	<PropertyGroup Condition="$(TargetFramework.Contains('-ios'))">
+		<UseInterpreter>True</UseInterpreter>
+	</PropertyGroup>
+	<PropertyGroup Condition="'$(BookingSandbox)' == 'true' And '$(TargetFramework)' == 'net11.0-ios'">
+		<ApplicationId>com.hamheadon.hairapp.bookingsandbox</ApplicationId>
+		<ApplicationTitle>HauseOfH Sandbox</ApplicationTitle>
+		<CodesignEntitlements>Platforms/iOS/BookingSandbox.entitlements</CodesignEntitlements>
+		<DefineConstants>$(DefineConstants);BOOKING_SANDBOX</DefineConstants>
+	</PropertyGroup>
+	<PropertyGroup Condition="'$(DeletionSandbox)' == 'true' And '$(TargetFramework)' == 'net11.0-ios'">
+		<ApplicationId>com.hamheadon.hairapp.deletionsandbox</ApplicationId>
+		<ApplicationTitle>HauseOfH Deletion Test</ApplicationTitle>
+		<CodesignEntitlements>Platforms/iOS/DeletionSandbox.entitlements</CodesignEntitlements>
+		<DefineConstants>$(DefineConstants);DELETION_SANDBOX</DefineConstants>
+	</PropertyGroup>
+	<ItemGroup Condition="'$(DeletionSandbox)' == 'true' And '$(TargetFramework)' == 'net11.0-ios'">
+		<PartialAppManifest Include="Platforms/iOS/DeletionSandbox.plist" />
+	</ItemGroup>
+	<Target Name="ValidateDeletionSandbox" BeforeTargets="PrepareForBuild"
+			Condition="'$(DeletionSandbox)' == 'true' And '$(TargetFramework)' != ''">
+		<Error Condition="'$(TargetFramework)' != 'net11.0-ios' Or '$(Configuration)' != 'Debug' Or '$(BookingSandbox)' == 'true'"
+			   Text="DeletionSandbox requires Debug net11.0-ios and cannot be combined with BookingSandbox." />
+	</Target>
+	<ItemGroup Condition="'$(BookingSandbox)' == 'true' And '$(TargetFramework)' == 'net11.0-ios'">
+		<PartialAppManifest Include="Platforms/iOS/BookingSandbox.plist" />
+		<AssemblyAttribute Include="System.Reflection.AssemblyMetadataAttribute">
+			<_Parameter1>BookingSandboxFirebaseApiKey</_Parameter1>
+			<_Parameter2>$(BookingSandboxFirebaseApiKey)</_Parameter2>
+		</AssemblyAttribute>
+	</ItemGroup>
+	<Target Name="ValidateBookingSandbox" BeforeTargets="PrepareForBuild"
+			Condition="'$(BookingSandbox)' == 'true' And '$(TargetFramework)' != ''">
+		<Error Condition="'$(TargetFramework)' != 'net11.0-ios' Or '$(Configuration)' != 'Debug' Or '$(BookingSandboxFirebaseApiKey)' == ''"
+			   Text="BookingSandbox requires Debug net11.0-ios and BookingSandboxFirebaseApiKey from the isolated Firebase project." />
+	</Target>
+	<PropertyGroup Condition="$(TargetFramework.Contains('-maccatalyst'))">
+		<CodesignEntitlements>Platforms/MacCatalyst/Entitlements.plist</CodesignEntitlements>
+		<CodesignRequireProvisioningProfile>true</CodesignRequireProvisioningProfile>
+	</PropertyGroup>
+	<PropertyGroup Condition="'$(Configuration)' == 'Debug' And $(TargetFramework.Contains('-maccatalyst'))">
+		<CodesignKey Condition="'$(CodesignKey)' == ''">Apple Development</CodesignKey>
+		<CodesignProvision Condition="'$(CodesignProvision)' == ''">Automatic</CodesignProvision>
+	</PropertyGroup>
+	<ItemGroup Condition="'$(TargetFramework)' == 'net11.0-android' Or '$(TargetFramework)' == 'net11.0-ios'">
+		<PackageReference Include="Plugin.Firebase.CloudMessaging" Version="3.1.2" />
+	</ItemGroup>
+	<ItemGroup Condition="'$(TargetFramework)' == 'net11.0-android'">
+		<PackageReference Include="Xamarin.AndroidX.Credentials.PlayServicesAuth" Version="1.6.0.1" />
+	</ItemGroup>
+	<ItemGroup Condition="'$(TargetFramework)' == 'net11.0-maccatalyst'">
+		<PackageReference Include="Google.Apis.Auth" Version="1.80.0" />
+		<MauiAsset Include="Platforms/MacCatalyst/GoogleDesktopOAuth.json" LogicalName="GoogleDesktopOAuth.json"
+				   Condition="Exists('Platforms/MacCatalyst/GoogleDesktopOAuth.json')" />
+	</ItemGroup>
+	<Target Name="WarnMissingGoogleDesktopOAuth" BeforeTargets="PrepareForBuild"
+			Condition="'$(TargetFramework)' == 'net11.0-maccatalyst' And !Exists('Platforms/MacCatalyst/GoogleDesktopOAuth.json')">
+		<Warning Text="Mac Google sign-in is unavailable: Platforms/MacCatalyst/GoogleDesktopOAuth.json is missing." />
+	</Target>
+	<ItemGroup Condition="'$(TargetFramework)' == 'net11.0-ios' And '$(BookingSandbox)' != 'true'">
+		<BundleResource Include="Platforms\iOS\GoogleService-Info.plist" Link="GoogleService-Info.plist" />
+	</ItemGroup>
+	<ItemGroup Condition="'$(TargetFramework)' == 'net11.0-android'">
+		<BundleResource Include="Platforms\Android\google-services.json" Link="google-services.json" />
+	</ItemGroup>
+	<ItemGroup>
+	  <Compile Update="Views/FeedPage.xaml.cs">
+	    <DependentUpon>FeedPage.xaml</DependentUpon>
+	  </Compile>
+	</ItemGroup>
+	<PropertyGroup Condition="'$(Configuration)' == 'Debug' And $(TargetFramework.StartsWith('net11.0'))">
+		<DefineConstants>$(DefineConstants);MAUI_DEVFLOW</DefineConstants>
+		<MauiDevFlowIncludeProjectPath Condition="'$(MauiDevFlowIncludeProjectPath)' == ''">true</MauiDevFlowIncludeProjectPath>
+		<CodesignEntitlements Condition="$(TargetFramework.Contains('-maccatalyst'))">Platforms/MacCatalyst/DevFlow.Debug.entitlements.plist</CodesignEntitlements>
+	</PropertyGroup>
+	<ItemGroup Condition="'$(Configuration)' == 'Debug' And $(TargetFramework.StartsWith('net11.0'))">
+		<PackageReference Include="Microsoft.Maui.DevFlow.Agent" Version="[0.1.0-preview.14.26531.2]" />
+	</ItemGroup>
+</Project>

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="HauseOfH.Views.LoadingPage"
+             NavigatedTo="Shell_Appearing"
+             Title="LoadingPage">
+    <VerticalStackLayout  VerticalOptions="Center" Spacing="80">
+        <Image Source="logo.png"
+               HorizontalOptions="Fill"
+               VerticalOptions="Center" 
+               Aspect="AspectFit"/>
+        
+        <Label  FontSize="13"
+                HorizontalOptions="Center"
+                VerticalOptions="Center"
+                Text="Loading... Please wait."/>
+    </VerticalStackLayout>
+</ContentPage>

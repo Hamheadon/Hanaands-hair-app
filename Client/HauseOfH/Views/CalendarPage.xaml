@@ -1,0 +1,147 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="HauseOfH.Views.CalendarPage"
+             xmlns:viewmodel="clr-namespace:HauseOfH.ViewModel"
+             xmlns:cal="clr-namespace:Plugin.Maui.Calendar.Controls;assembly=Plugin.Maui.Calendar"
+             xmlns:models="clr-namespace:HauseOfH.Model"
+             xmlns:converters="clr-namespace:HauseOfH.Converters"
+             x:DataType="viewmodel:CalendarViewModel"
+             NavigatedTo="ContentPage_NavigatedTo"
+             Title="{Binding Title}">
+
+    <ContentPage.Resources>
+        <ResourceDictionary>
+            <converters:LongToTimeConverter x:Key="LongToTimeConverter"/>
+        </ResourceDictionary>
+    </ContentPage.Resources>
+    <Grid Padding="10">
+        <Grid.Style>
+            <Style TargetType="Grid">
+                <Style.Triggers>
+                    <DataTrigger TargetType="Grid" Binding="{Binding IsReturningDate}" Value="True">
+                        <Setter Property="RowDefinitions"
+                                Value="Auto, *, 40, 60"/>
+                        <Setter Property="ColumnSpacing"
+                                Value="10"/>
+                    </DataTrigger>
+                    <DataTrigger TargetType="Grid" Binding="{Binding IsReturningDate}" Value="False">
+                        <Setter Property="RowDefinitions"
+                                Value="Auto, *, 60"/>
+                        <Setter Property="ColumnSpacing"
+                                Value="10"/>
+                    </DataTrigger>
+                </Style.Triggers>
+            </Style>
+        </Grid.Style>
+        <Label FontSize="18" HorizontalOptions="Center">
+            <Label.Style>
+                <Style TargetType="Label">
+                    <Style.Triggers>
+                        <DataTrigger TargetType="Label" Binding="{Binding IsReturningDate}" Value="True">
+                            <Setter Property="Text" Value="Select a date to view available times"/>
+                        </DataTrigger>
+                        <DataTrigger TargetType="Label" Binding="{Binding IsReturningDate}" Value="False">
+                            <Setter Property="Text" Value="If you're logged in, this calendar will show your upcoming appointments."/>
+                        </DataTrigger>
+                    </Style.Triggers>
+                </Style>
+            </Label.Style>
+        </Label>
+        <cal:Calendar CalendarSectionShown="True"
+                      DeselectedDayTextColor="{AppThemeBinding Light=Gray, Dark=White}" WeekendDayColor="Gold" OtherMonthDayColor="{AppThemeBinding Light=Gray, Dark=ForestGreen}" DisabledDayColor="{AppThemeBinding Light=Gray, Dark=LightGray}"
+                      ShownDate="{Binding FocusDate, Mode=TwoWay}"  TodayFillColor="ForestGreen" TodayOutlineColor="ForestGreen" TodayTextColor="{AppThemeBinding Light=Black, Dark=White}" SelectedDayBackgroundColor="DarkGreen" 
+                      SelectedDayTextColor="{AppThemeBinding Light=Black, Dark=White}"
+                      EventsScrollViewVisible="True" 
+                      Grid.Row="1"
+                      SelectedDate="{Binding FocusDate, Mode=TwoWay}"
+                      x:Name="Cal"
+                      Events="{Binding Events}">
+            <cal:Calendar.EventTemplate>
+                <DataTemplate x:DataType="models:BookMark">
+                    <VerticalStackLayout HeightRequest="65">
+                        <Label Text="{Binding Title}"
+                               FontSize="19"
+                               FontAttributes="Bold"
+                               FontFamily="OpenSansSemibold "></Label>
+                        <Label Text="{Binding StartTime, Converter={StaticResource LongToTimeConverter}}"></Label>
+                        <BoxView HeightRequest="3"
+                                 BackgroundColor="LightGray"
+                                 HorizontalOptions="FillAndExpand"
+                                 VerticalOptions="End"/>
+                    </VerticalStackLayout>
+
+                </DataTemplate>
+
+            </cal:Calendar.EventTemplate>
+        </cal:Calendar>
+        <Label Grid.Row="2"
+               Text="{Binding SelectedTimeComponent, StringFormat='Selected Time: {0}'}"
+               FontSize="18"
+               HorizontalOptions="Fill"
+               VerticalOptions="Fill"
+               IsVisible="{Binding IsReturningDate}"
+               HorizontalTextAlignment="Center"
+               VerticalTextAlignment="Center"
+               Margin="10, 0, 10, 0"/>
+        <Grid Grid.Row="3" Padding="15, 5">
+            <Grid.Style>
+                <Style TargetType="Grid">
+                    <Style.Triggers>
+                        <MultiTrigger TargetType="Grid">
+                            <MultiTrigger.Conditions>
+                                <BindingCondition Binding="{Binding IsReturningDate}" Value="True"/>
+                                <BindingCondition Binding="{Binding  ToReturnTime}" Value="True"/>
+                            </MultiTrigger.Conditions>
+                            <Setter Property="ColumnDefinitions" Value="*, *"/>
+                            <Setter Property="ColumnSpacing" Value="10"/>
+                        </MultiTrigger>
+                        <DataTrigger TargetType="Grid" Binding="{Binding IsReturningDate}" Value="False">
+                            <Setter Property="Grid.Row" Value="2"/>
+                        </DataTrigger>
+                    </Style.Triggers>
+                </Style>
+            </Grid.Style>
+            <Button Text="Confirm Date"
+                    BackgroundColor="ForestGreen"
+                    CornerRadius="8"
+                    Command="{Binding ConfirmDateCommand}"
+                    TextColor="White"
+                    FontAttributes="Bold">
+                    <Button.Style>
+                        <Style TargetType="Button">
+                            <Style.Triggers>
+                                <DataTrigger TargetType="Button" Binding="{Binding IsReturningDate}" Value="False">
+                                    <Setter Property="IsEnabled" Value="False"/>
+                                    <Setter Property="IsVisible" Value="False"/>
+                                    <Setter Property="ZIndex" Value="0"/>
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </Button.Style>
+                    </Button>
+            <Button Text="Select Time"
+                    
+                    BackgroundColor="ForestGreen"
+                    Command="{Binding SelectTimeCommand}"
+                    CornerRadius="8"
+                    Grid.Column="1"
+                    TextColor="White"
+                    FontAttributes="Bold">
+                <Button.Style>
+                    <Style TargetType="Button">
+                        <Style.Triggers>
+                            <DataTrigger TargetType="Button" Binding="{Binding ToReturnTime}" Value="False">
+                                <Setter Property="IsEnabled" Value="False"/>
+                                <Setter Property="IsVisible" Value="False"/>
+                                <Setter Property="ZIndex" Value="0"/>
+                            </DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </Button.Style>
+            </Button>
+        </Grid>
+       
+
+    </Grid>
+</ContentPage>

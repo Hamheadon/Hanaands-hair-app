@@ -1,0 +1,10 @@
+*.venv
+*.pyc
+*__pycache__*
+*secret_key.json
+*websocket_server.log
+test.py
+.env
+.env.*
+!.env.example
+key.pem
