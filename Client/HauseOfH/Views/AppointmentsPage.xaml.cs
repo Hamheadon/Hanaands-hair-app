@@ -139,14 +139,18 @@ public partial class AppointmentsPage : ContentPage, ITopLevelPage
 
 	private void UpdateListHeading()
 	{
-		(ListHeading.Text, EmptyMessage) = currentList switch
+		ListHeading.Text = currentList switch
 		{
-			AppointmentList.Past => ("Past appointments", "No past appointments."),
-			AppointmentList.Refunds => ("Refund requests", "No pending refund requests."),
-			_ => ("Upcoming appointments", "No upcoming appointments.")
+			AppointmentList.Past => "Past appointments",
+			AppointmentList.Refunds => "Refund requests",
+			_ => "Upcoming appointments"
 		};
-		if (!CanViewAppointments)
-			EmptyMessage = "Sign in to view your appointments.";
+		EmptyMessage = AppointmentEmptyMessage.Format(currentList switch
+		{
+			AppointmentList.Past => AppointmentEmptyKind.Past,
+			AppointmentList.Refunds => AppointmentEmptyKind.Refunds,
+			_ => AppointmentEmptyKind.Upcoming
+		}, cloudService.currentUser?.Username, CanViewAppointments);
 		ImportCalendarButton.IsVisible = CanViewAppointments && currentList == AppointmentList.Upcoming;
 		OnPropertyChanged(nameof(EmptyMessage));
 	}

@@ -4,27 +4,29 @@
              x:Class="HauseOfH.Views.ContactVerifierPage"
              NavigatedTo="OnNavigatedTo"
              Title="Email Verification">
-    <VerticalStackLayout Padding="20" Spacing="20" VerticalOptions="Center" HorizontalOptions="Center">
-        <Label 
-            x:Name="verificationPrompt"
-            Text="Enter the verification code sent to your email to continue."
-            VerticalOptions="Center" 
-            HorizontalOptions="Center" />
-
-        <Entry 
-            x:Name="verificationCodeEntry"
-            Placeholder="Verification Code"
-            Keyboard="Numeric" />
-<HorizontalStackLayout>
-            <Button
-                Text="Verify"
-                Clicked="OnVerifyClicked"
-                HorizontalOptions="Center"/>
-            <Button
-                Text="BBack"
-                Clicked="OnBackClicked"
-                HorizontalOptions="Center"/>
-        </HorizontalStackLayout>
-       
-    </VerticalStackLayout>
+    <Grid Background="{AppThemeBinding Light=#f2f2f2, Dark=Black}">
+        <Border Margin="20" Padding="20" StrokeThickness="0" StrokeShape="RoundRectangle 18"
+                VerticalOptions="Center"
+                Background="{AppThemeBinding Light={StaticResource SalonGreenSurfaceLight}, Dark={StaticResource SalonGreenSurfaceDark}}">
+            <VerticalStackLayout Spacing="16">
+                <Label Text="Email verification" FontSize="28" FontAttributes="Bold"
+                       TextColor="{AppThemeBinding Light={StaticResource SalonGreenTextLight}, Dark={StaticResource White}}"
+                       SemanticProperties.HeadingLevel="Level1"/>
+                <Label x:Name="verificationPrompt"
+                       Text="Enter the verification code sent to your email to continue."
+                       FontSize="15"
+                       TextColor="{AppThemeBinding Light={StaticResource SalonGreen}, Dark={StaticResource SalonGreenAccentDark}}"/>
+                <Entry x:Name="verificationCodeEntry" Placeholder="Verification Code"
+                       Keyboard="Numeric" SemanticProperties.Description="Verification code"/>
+                <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+                    <Button Text="Verify" Clicked="OnVerifyClicked"
+                            Background="{AppThemeBinding Light={StaticResource SalonGreen}, Dark={StaticResource SalonGreenAccentDark}}"
+                            TextColor="{AppThemeBinding Light=White, Dark={StaticResource SalonGreenTextLight}}"/>
+                    <Button Text="Back" Grid.Column="1" Clicked="OnBackClicked"
+                            Background="Transparent"
+                            TextColor="{AppThemeBinding Light={StaticResource SalonGreen}, Dark={StaticResource SalonGreenAccentDark}}"/>
+                </Grid>
+            </VerticalStackLayout>
+        </Border>
+    </Grid>
 </ContentPage>

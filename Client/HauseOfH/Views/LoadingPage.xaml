@@ -4,15 +4,18 @@
              x:Class="HauseOfH.Views.LoadingPage"
              NavigatedTo="Shell_Appearing"
              Title="LoadingPage">
-    <VerticalStackLayout  VerticalOptions="Center" Spacing="80">
+    <VerticalStackLayout VerticalOptions="Center" Spacing="24">
         <Image Source="logo.png"
                HorizontalOptions="Fill"
                VerticalOptions="Center" 
                Aspect="AspectFit"/>
         
-        <Label  FontSize="13"
+        <ActivityIndicator IsRunning="True"
+                           Color="{AppThemeBinding Light={StaticResource SalonGreen}, Dark={StaticResource SalonGreenAccentDark}}"/>
+        <Label x:Name="StartupStatusLabel"
+                FontSize="13"
                 HorizontalOptions="Center"
                 VerticalOptions="Center"
-                Text="Loading... Please wait."/>
+                Text="Restoring your session..."/>
     </VerticalStackLayout>
 </ContentPage>

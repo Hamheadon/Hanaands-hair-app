@@ -245,48 +245,62 @@ public partial class HairDoViewModel : BaseVM, IQueryAttributable
 
 
 
-        IsBusy = true;
-        if (string.IsNullOrWhiteSpace(HairDoName) || string.IsNullOrWhiteSpace(HairDoDescription) || (DurationHours < 0 && DurationMinutes < 0))
+        if (string.IsNullOrWhiteSpace(HairDoName) || string.IsNullOrWhiteSpace(HairDoDescription)
+            || DurationHours < 0 || DurationMinutes < 0)
         {
             await Shell.Current.DisplayAlert("Error", "Please fill in all fields.", "OK");
-            IsBusy = false;
             return;
         }
         long duration = (DurationHours * 60) + DurationMinutes;
-
-        hairDo = new HairDo
+        bool editing = HairDoExists;
+        IsBusy = true;
+        try
         {
-            Name = HairDoName,
-            Description = HairDoDescription,
-            Price = HairDoPrice,
-            Duration = duration,
-            Category = Category
-        };
-        var postResult = await FirebaseService.getInstance().db_client.Child("HairDos").PostAsync(hairDo);
-        hairDo.ID = postResult.Key;
-        await FirebaseService.getInstance().db_client.Child("HairDos").Child(postResult.Key).PutAsync(hairDo);
-        if (!string.IsNullOrWhiteSpace(HairDoImage))
-        {
-            await FirebaseService.getInstance().storage
-                .Child("HairDos")
-                .Child(hairDo.ID + ".png")
-                .PutAsync(File.OpenRead(HairDoImage));
-            cacheHairDoImages[postResult.Key] = HairDoImage;
-        }
-        string pageData = JsonSerializer.Serialize<Dictionary<string, object>>(new Dictionary<string, object>
+            hairDo = HairDoEdit.Build(hairDo, HairDoName, HairDoDescription, HairDoPrice, duration, Category);
+            var database = FirebaseService.getInstance().db_client;
+            if (editing)
             {
-                {"hairDo", hairDo}
-            });
-
-        await notificationsService.PublishToTopic("hairDo", "New Hair-do Available!", $"Check out the new {HairDoName} hair-do now!", new Dictionary<string, object>
+                await database.Child("HairDos").Child(hairDo.ID).PutAsync(hairDo);
+            }
+            else
+            {
+                var postResult = await database.Child("HairDos").PostAsync(hairDo);
+                hairDo.ID = postResult.Key;
+                await database.Child("HairDos").Child(hairDo.ID).PutAsync(hairDo);
+            }
+            if (HairImageSelected && !string.IsNullOrWhiteSpace(HairDoImage))
+            {
+                await FirebaseService.getInstance().storage
+                    .Child("HairDos")
+                    .Child(hairDo.ID + ".png")
+                    .PutAsync(File.OpenRead(HairDoImage));
+                cacheHairDoImages[hairDo.ID] = HairDoImage;
+            }
+            if (!editing)
+            {
+                string pageData = JsonSerializer.Serialize<Dictionary<string, object>>(new Dictionary<string, object>
+                {
+                    {"hairDo", hairDo}
+                });
+                await notificationsService.PublishToTopic("hairDo", "New Hair-do Available!",
+                    $"Check out the new {HairDoName} hair-do now!", new Dictionary<string, object>
+                    {
+                        { "page", nameof(HairDoDetailsPage) },
+                        { "pageData", pageData}
+                    });
+            }
+            newHairDo = this;
+            await Shell.Current.GoToAsync("..");
+        }
+        catch (Exception ex)
         {
-            { "page", nameof(HairDoDetailsPage) },
-            { "pageData", pageData}
-        });
-
-        newHairDo = this;
-        await Shell.Current.GoToAsync("..");
-        IsBusy = false;
+            Debug.WriteLine($"Unable to save hairdo: {ex.GetType().Name}");
+            await Shell.Current.DisplayAlert("Error", "Unable to save this hairdo. Please try again.", "OK");
+        }
+        finally
+        {
+            IsBusy = false;
+        }
     }
 
 }

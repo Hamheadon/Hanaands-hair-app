@@ -5,12 +5,20 @@
              NavigatedTo="ContentPage_NavigatedTo">
     
     <RefreshView x:Name="refreshView" Refreshing="RefreshView_Refreshing">
-        <Grid RowDefinitions="Auto, *" RowSpacing="15" Padding="20">
-            <Label Text="The customers for the appointments below have requested a refund" FontSize="16" LineBreakMode="WordWrap"></Label>
+        <Grid RowDefinitions="Auto,*" RowSpacing="12" Padding="20"
+              Background="{AppThemeBinding Light=#f2f2f2, Dark=Black}">
+            <VerticalStackLayout Spacing="4">
+                <Label Text="Refund requests" FontSize="28" FontAttributes="Bold"
+                       TextColor="{AppThemeBinding Light={StaticResource SalonGreenTextLight}, Dark={StaticResource White}}"
+                       SemanticProperties.HeadingLevel="Level1"/>
+                <Label Text="Customers requesting a refund or cancellation."
+                       FontSize="14" LineBreakMode="WordWrap"
+                       TextColor="{AppThemeBinding Light={StaticResource SalonGreen}, Dark={StaticResource SalonGreenAccentDark}}"/>
+            </VerticalStackLayout>
             <CollectionView ItemsSource="{Binding Refunds}" Grid.Row="1"
                             VerticalOptions="FillAndExpand"
                             HorizontalOptions="FillAndExpand"
-                            Margin="0, 20, 0, 0"
+                            Margin="0,8,0,0"
                     x:Name="refundsCollectionView"
                             SelectionMode="Single"
                             SelectionChangedCommand="{Binding OpenRefundCommand}"

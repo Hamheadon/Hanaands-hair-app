@@ -202,6 +202,7 @@ public class FirebaseService
         {
             CreateInstance(new Model.Token());
         }
+
         string url;
         if (use_primary_backend)
         {
@@ -273,6 +274,24 @@ public class FirebaseService
             Debug.WriteLine($"Error during HTTP request: {ex.Message}");
             return default;
         }
+    }
+
+    public static async Task<string> GetTransactionReportAsync(DateOnly start, DateOnly end)
+    {
+        string? uid = getInstance().user_id ?? getInstance().fb_user?.Uid;
+        string? dbToken = await getInstance().getDbToken();
+        if (string.IsNullOrEmpty(uid) || string.IsNullOrEmpty(dbToken))
+            throw new InvalidOperationException("An authenticated owner session is required.");
+        string backend = (await getBackendURL()).TrimEnd('/');
+        string url = $"{backend}/reports/transactions?start={Uri.EscapeDataString(start.ToString("yyyy-MM-dd"))}" +
+            $"&end={Uri.EscapeDataString(end.ToString("yyyy-MM-dd"))}";
+        using var request = new HttpRequestMessage(HttpMethod.Get, url);
+        request.Headers.Add("X-User-Id", uid);
+        request.Headers.Add("X-Authorization", $"Bearer {dbToken}");
+        using var client = new HttpClient();
+        using var response = await client.SendAsync(request);
+        response.EnsureSuccessStatusCode();
+        return await response.Content.ReadAsStringAsync();
     }
 
     public async Task<bool> SignInUser(string provider = "google", Model.Token firebase_token = null, Dictionary<string, object> creds = null, bool isImprovised = false,

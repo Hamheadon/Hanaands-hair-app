@@ -5,7 +5,8 @@
              NavigatedTo="ContentPage_NavigatedTo"
              xmlns:viewmodel="clr-namespace:HauseOfH.ViewModel"
              Title="Your Current Customers">
-    <Grid>
+    <Grid Background="{AppThemeBinding Light=#f2f2f2, Dark=Black}"
+          Padding="16">
         <CollectionView ItemsSource="{Binding Users}"
                 x:Name="usersCollectionView"
                         SelectionMode="Single"
@@ -13,28 +14,19 @@
                         SelectionChangedCommandParameter="{Binding Source={RelativeSource Self}, Path=SelectedItem}">
             <CollectionView.ItemTemplate>
                 <DataTemplate x:DataType="viewmodel:UserViewModel">
-                    <Grid BackgroundColor="{AppThemeBinding Light=#f5f5f5, Dark=#171717}"
-                          HeightRequest="100"
-                          ColumnDefinitions="70, *"
-                          ColumnSpacing="10"
-                          Margin="0, 0, 0, 2"
-                          Padding="10">
-                        <Border>
-                            <Border.StrokeShape>
-                                <RoundRectangle CornerRadius="30"/>
-                            </Border.StrokeShape>
-                            <ImageButton Source="{Binding ProfileImage}"
-                                         Aspect="AspectFill"
-                                         Margin="10, 0"/>
-                        </Border>
-                        <Label Text="{Binding Name}"
-                                FontSize="24"
-                                Grid.Column="1"
-                                HorizontalOptions="Fill"
-                                VerticalOptions="Fill"
-                               HorizontalTextAlignment="Center"
-                               VerticalTextAlignment="Center"/>
-                    </Grid>
+                    <Border Margin="0,4" Padding="12" StrokeThickness="0"
+                            StrokeShape="RoundRectangle 16"
+                            Background="{AppThemeBinding Light={StaticResource SalonGreenSurfaceLight}, Dark={StaticResource SalonGreenSurfaceDark}}">
+                        <Grid ColumnDefinitions="64,*" ColumnSpacing="14">
+                            <Border HeightRequest="64" WidthRequest="64" StrokeThickness="0"
+                                    StrokeShape="RoundRectangle 32">
+                                <ImageButton Source="{Binding ProfileImage}" Aspect="AspectFill"/>
+                            </Border>
+                            <Label Text="{Binding Name}" FontSize="19" FontAttributes="Bold"
+                                   Grid.Column="1" VerticalOptions="Center"
+                                   TextColor="{AppThemeBinding Light={StaticResource SalonGreenTextLight}, Dark={StaticResource White}}"/>
+                        </Grid>
+                    </Border>
                 </DataTemplate>
             </CollectionView.ItemTemplate>
             <CollectionView.EmptyView>

@@ -5,43 +5,44 @@
              xmlns:viewmodel="clr-namespace:HauseOfH.ViewModel"
              x:DataType="viewmodel:AppointmentTimeViewModel"
              Title="Occupied time slots (London time)">
-    <Grid RowDefinitions=".6*, .2*, .1*, .1*" Padding="15" RowSpacing="10">
+    <Grid RowDefinitions="*,Auto,Auto,Auto" Padding="20" RowSpacing="12"
+          Background="{AppThemeBinding Light=#f2f2f2, Dark=Black}">
+        <Border Padding="12" StrokeThickness="0" StrokeShape="RoundRectangle 16"
+                Background="{AppThemeBinding Light={StaticResource SalonGreenSurfaceLight}, Dark={StaticResource SalonGreenSurfaceDark}}">
         <CollectionView
-            Grid.Row="0"
             ItemsSource="{Binding AppointmentsOnSelectedDate}"
-            Margin="10, 0, 10, 0">
+            SelectionMode="None">
             <CollectionView.ItemTemplate>
                 <DataTemplate x:DataType="viewmodel:AvailabilitySlot">
-                    <Label Text="{Binding Timespan}" FontSize="24" HorizontalOptions="Fill" VerticalOptions="Fill"
-                            HorizontalTextAlignment="Center"
-                            VerticalTextAlignment="Center"/>
+                    <Border Margin="4" Padding="12" StrokeThickness="0" StrokeShape="RoundRectangle 10"
+                            Background="{AppThemeBinding Light=White, Dark={StaticResource SalonGreenSurfaceDark}}">
+                        <Label Text="{Binding Timespan}" FontSize="18" HorizontalTextAlignment="Center"/>
+                    </Border>
                 </DataTemplate>
             </CollectionView.ItemTemplate>
             <CollectionView.EmptyView>
-                <Label Text="No appointments for this date" HorizontalOptions="Fill" VerticalOptions="Fill" HorizontalTextAlignment="Center" VerticalTextAlignment="Center"/>
+                <Label Text="No appointments for this date" HorizontalTextAlignment="Center"
+                       VerticalOptions="Center"/>
             </CollectionView.EmptyView>
         </CollectionView>
+        </Border>
         <Label 
             Grid.Row="1"
             Text="{Binding TimeSlotNote, StringFormat='Note: {0} Please click below to select a time.'}"
-            FontSize="18"
-            HorizontalOptions="Fill"
-            VerticalOptions="Fill"
-            HorizontalTextAlignment="Center"
-            VerticalTextAlignment="Center"
-            Margin="10, 0, 10, 0"/>
+            FontSize="15" HorizontalTextAlignment="Center"
+            TextColor="{AppThemeBinding Light={StaticResource SalonGreen}, Dark={StaticResource SalonGreenAccentDark}}"/>
             
         <TimePicker
             Grid.Row="2"
             Time="{Binding SelectedTime}"
             Format="t"
-            HorizontalOptions="Fill" 
-            VerticalOptions="Fill"
-            Margin="10, 0, 10, 0"/>
+            HorizontalOptions="Fill"/>
         <Button
             Grid.Row="3"
-            Text="Confirm Time" Margin="10, 5" Style="{StaticResource grey_btn}"
+            Text="Confirm Time"
             HorizontalOptions="Center"
+            Background="{AppThemeBinding Light={StaticResource SalonGreen}, Dark={StaticResource SalonGreenAccentDark}}"
+            TextColor="{AppThemeBinding Light=White, Dark={StaticResource SalonGreenTextLight}}"
             Command="{Binding ConfirmTimeCommand}"/>
 
     </Grid>

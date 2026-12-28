@@ -243,10 +243,13 @@ public class CloudService
                 }
                 try
                 {
-                    if (await RetryGuestTransferAsync())
+                    Task<bool> transfer = RetryGuestTransferAsync();
+                    Task notification = notificationsService.RefreshTokenAsync(currentUser.Uid);
+                    Task socket = InitialiseSocket();
+                    await Task.WhenAll(transfer, notification, socket);
+                    bool transferred = transfer.Result;
+                    if (transferred)
                         await RefreshChats();
-                    await notificationsService.RefreshTokenAsync(currentUser.Uid);
-                    await InitialiseSocket();
                 }
                 catch (Exception ex)
                 {
@@ -413,14 +416,18 @@ public class CloudService
 
     private async Task EndSessionAsync(bool deleted)
     {
+        Task disconnect = socketService.DisconnectAsync();
         if (!deleted)
-            await notificationsService.UnsubscribeDevice();
-        else if (currentUser?.Uid is { Length: > 0 } uid)
+            await Task.WhenAll(notificationsService.UnsubscribeDevice(), disconnect);
+        else
         {
-            SecureStorage.Default.Remove("hauseofh.guest." + uid);
-            InvalidateProfileImage(uid);
+            if (currentUser?.Uid is { Length: > 0 } uid)
+            {
+                SecureStorage.Default.Remove("hauseofh.guest." + uid);
+                InvalidateProfileImage(uid);
+            }
+            await disconnect;
         }
-        await socketService.DisconnectAsync();
         socketService.MessageHandlers.Clear();
         if (deleted)
         {
@@ -610,10 +617,11 @@ public class CloudService
         }
         await saveData();
         await RetryGuestTransferAsync();
-        await notificationsService.RefreshTokenAsync(currentUser.Uid);
-        await InitialiseSocket();
+        await Task.WhenAll(
+            notificationsService.RefreshTokenAsync(currentUser.Uid),
+            InitialiseSocket(),
+            RefreshChats());
         loggedIn = true;
-        await RefreshChats();
         if (!isAdmin)
         {
             ((AppShell)Shell.Current).HideAdminFeatures();

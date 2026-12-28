@@ -37,12 +37,14 @@ public partial class LoadingPage : ContentPage
 					string.IsNullOrEmpty(accountCloudService.authToken?.firebase_refresh_token))
 				{
 					Debug.WriteLine("No token found, creating temporary session.");
+					StartupStatusLabel.Text = "Creating a temporary session...";
 					await accountCloudService.CreateImprovisedAuth();
 					((AppShell)Shell.Current).HideAdminFeatures();
 				}
 				else
 				{
 					Debug.WriteLine("Token found, attempting auto sign-in.");
+					StartupStatusLabel.Text = "Signing in...";
 					await accountCloudService.DoAutoSignIn();
 				}
 			}
@@ -59,6 +61,7 @@ public partial class LoadingPage : ContentPage
 		}
 		try
 		{
+			StartupStatusLabel.Text = "Opening the app...";
 			if (Navigation.ModalStack.Contains(this))
 				await Navigation.PopModalAsync();
 			if (!accountCloudService.loggedIn)

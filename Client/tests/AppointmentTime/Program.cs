@@ -32,6 +32,18 @@ await viewModel.FetchAppointmentsForSelectedDate();
 await viewModel.ReturnToPreviousPage();
 Check(Shell.Current.LastAlert == "Error" && Shell.Current.LastQuery is null,
     "An overlapping London appointment was allowed");
+Check(AppointmentEmptyMessage.Format(AppointmentEmptyKind.Upcoming, "  Alex  ", true)
+    == "Hey, Alex! You have no upcoming appointments.",
+    "Upcoming appointments did not use the signed-in username");
+Check(AppointmentEmptyMessage.Format(AppointmentEmptyKind.Past, "Alex", true)
+    == "Hey, Alex! You have no past appointments.",
+    "Past appointments did not use the signed-in username");
+Check(AppointmentEmptyMessage.Format(AppointmentEmptyKind.Refunds, "Alex", true)
+    == "Hey, Alex! You have no pending refund requests.",
+    "Refund requests did not use the signed-in username");
+Check(AppointmentEmptyMessage.Format(AppointmentEmptyKind.Upcoming, "Alex", false)
+    == "Sign in to view your appointments.",
+    "Signed-out appointments did not use the generic sign-in message");
 Console.WriteLine("Appointment availability and clock-change regressions passed");
 
 static void Check(bool condition, string message)

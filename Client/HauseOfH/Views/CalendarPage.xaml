@@ -15,7 +15,8 @@
             <converters:LongToTimeConverter x:Key="LongToTimeConverter"/>
         </ResourceDictionary>
     </ContentPage.Resources>
-    <Grid Padding="10">
+    <Grid Padding="16"
+          Background="{AppThemeBinding Light=#f2f2f2, Dark=Black}">
         <Grid.Style>
             <Style TargetType="Grid">
                 <Style.Triggers>
@@ -34,7 +35,8 @@
                 </Style.Triggers>
             </Style>
         </Grid.Style>
-        <Label FontSize="18" HorizontalOptions="Center">
+        <Label FontSize="16" HorizontalOptions="Center" HorizontalTextAlignment="Center"
+               TextColor="{AppThemeBinding Light={StaticResource SalonGreen}, Dark={StaticResource SalonGreenAccentDark}}">
             <Label.Style>
                 <Style TargetType="Label">
                     <Style.Triggers>
@@ -49,8 +51,13 @@
             </Label.Style>
         </Label>
         <cal:Calendar CalendarSectionShown="True"
-                      DeselectedDayTextColor="{AppThemeBinding Light=Gray, Dark=White}" WeekendDayColor="Gold" OtherMonthDayColor="{AppThemeBinding Light=Gray, Dark=ForestGreen}" DisabledDayColor="{AppThemeBinding Light=Gray, Dark=LightGray}"
-                      ShownDate="{Binding FocusDate, Mode=TwoWay}"  TodayFillColor="ForestGreen" TodayOutlineColor="ForestGreen" TodayTextColor="{AppThemeBinding Light=Black, Dark=White}" SelectedDayBackgroundColor="DarkGreen" 
+                      DeselectedDayTextColor="{AppThemeBinding Light=Gray, Dark=White}" WeekendDayColor="#D4AF37"
+                      OtherMonthDayColor="{AppThemeBinding Light=Gray, Dark={StaticResource SalonGreenAccentDark}}"
+                      DisabledDayColor="{AppThemeBinding Light=Gray, Dark=LightGray}"
+                      ShownDate="{Binding FocusDate, Mode=TwoWay}"
+                      TodayFillColor="{StaticResource SalonGreen}" TodayOutlineColor="{StaticResource SalonGreen}"
+                      TodayTextColor="{AppThemeBinding Light=White, Dark={StaticResource SalonGreenTextLight}}"
+                      SelectedDayBackgroundColor="{StaticResource SalonGreen}"
                       SelectedDayTextColor="{AppThemeBinding Light=Black, Dark=White}"
                       EventsScrollViewVisible="True" 
                       Grid.Row="1"
@@ -60,13 +67,10 @@
             <cal:Calendar.EventTemplate>
                 <DataTemplate x:DataType="models:BookMark">
                     <VerticalStackLayout HeightRequest="65">
-                        <Label Text="{Binding Title}"
-                               FontSize="19"
-                               FontAttributes="Bold"
-                               FontFamily="OpenSansSemibold "></Label>
+                        <Label Text="{Binding Title}" FontSize="17" FontAttributes="Bold"/>
                         <Label Text="{Binding StartTime, Converter={StaticResource LongToTimeConverter}}"></Label>
                         <BoxView HeightRequest="3"
-                                 BackgroundColor="LightGray"
+                                 Background="{StaticResource SalonGreenAccentDark}"
                                  HorizontalOptions="FillAndExpand"
                                  VerticalOptions="End"/>
                     </VerticalStackLayout>
@@ -103,10 +107,10 @@
                 </Style>
             </Grid.Style>
             <Button Text="Confirm Date"
-                    BackgroundColor="ForestGreen"
+                    Background="{AppThemeBinding Light={StaticResource SalonGreen}, Dark={StaticResource SalonGreenAccentDark}}"
                     CornerRadius="8"
                     Command="{Binding ConfirmDateCommand}"
-                    TextColor="White"
+                    TextColor="{AppThemeBinding Light=White, Dark={StaticResource SalonGreenTextLight}}"
                     FontAttributes="Bold">
                     <Button.Style>
                         <Style TargetType="Button">
@@ -122,11 +126,11 @@
                     </Button>
             <Button Text="Select Time"
                     
-                    BackgroundColor="ForestGreen"
+                    Background="{AppThemeBinding Light={StaticResource SalonGreen}, Dark={StaticResource SalonGreenAccentDark}}"
                     Command="{Binding SelectTimeCommand}"
                     CornerRadius="8"
                     Grid.Column="1"
-                    TextColor="White"
+                    TextColor="{AppThemeBinding Light=White, Dark={StaticResource SalonGreenTextLight}}"
                     FontAttributes="Bold">
                 <Button.Style>
                     <Style TargetType="Button">

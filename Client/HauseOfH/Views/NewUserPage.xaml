@@ -3,50 +3,41 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="HauseOfH.Views.NewUserPage"
              Title="Set up profile">
-    <Grid RowDefinitions="*,Auto">
+    <Grid RowDefinitions="*,Auto"
+          Background="{AppThemeBinding Light=#f2f2f2, Dark=Black}">
     <ScrollView>
-    <VerticalStackLayout x:Name="ProfileForm" Padding="24,28" Spacing="16">
-        
-        <Label
-            x:Name="usernamePrompt"
-            Text="Choose a username with 3 to 20 letters, numbers, or underscores."
-            LineBreakMode="WordWrap"
-            FontSize="14">
-            
-
-        </Label>
-
-        
-            
-        <Entry x:Name="un_entry" Placeholder="Username" MinimumHeightRequest="44"
+    <VerticalStackLayout x:Name="ProfileForm" Padding="20,24,20,28" Spacing="16">
+        <Label Text="Your profile" FontSize="28" FontAttributes="Bold"
                TextColor="{AppThemeBinding Light={StaticResource SalonGreenTextLight}, Dark={StaticResource White}}"
-               PlaceholderColor="{AppThemeBinding Light={StaticResource SalonGreen}, Dark={StaticResource SalonGreenAccentDark}}"
-               Background="{AppThemeBinding Light={StaticResource SalonGreenSurfaceLight}, Dark={StaticResource SalonGreenSurfaceDark}}"/>
-        <Border HeightRequest="144" WidthRequest="144" Margin="0,8,0,0">
-            <Border.StrokeShape>
-                <RoundRectangle CornerRadius="72"></RoundRectangle>
-            
-            </Border.StrokeShape>
-            
-            <Image  x:Name="newPfp" Aspect="AspectFill" Source="pfp.png"></Image>
+               SemanticProperties.HeadingLevel="Level1"/>
+        <Label x:Name="usernamePrompt"
+               Text="Choose a username with 3 to 20 letters, numbers, or underscores."
+               LineBreakMode="WordWrap" FontSize="14"
+               TextColor="{AppThemeBinding Light={StaticResource SalonGreen}, Dark={StaticResource SalonGreenAccentDark}}"/>
 
+        <Border Padding="20" StrokeThickness="0" StrokeShape="RoundRectangle 18"
+                Background="{AppThemeBinding Light={StaticResource SalonGreenSurfaceLight}, Dark={StaticResource SalonGreenSurfaceDark}}">
+            <VerticalStackLayout Spacing="16">
+                <Entry x:Name="un_entry" Placeholder="Username" MinimumHeightRequest="44"
+                       TextColor="{AppThemeBinding Light={StaticResource SalonGreenTextLight}, Dark={StaticResource White}}"
+                       PlaceholderColor="{AppThemeBinding Light={StaticResource SalonGreen}, Dark={StaticResource SalonGreenAccentDark}}"
+                       Background="{AppThemeBinding Light=White, Dark={StaticResource SalonGreenSurfaceDark}}"/>
+
+                <Border HeightRequest="156" WidthRequest="156" StrokeThickness="0"
+                        StrokeShape="RoundRectangle 78" HorizontalOptions="Center">
+                    <Image x:Name="newPfp" Aspect="AspectFill" Source="pfp.png"/>
+                </Border>
+
+                <Button Text="Select Profile Picture" Clicked="PickImage"
+                        Background="{AppThemeBinding Light={StaticResource SalonGreen}, Dark={StaticResource SalonGreenAccentDark}}"
+                        TextColor="{AppThemeBinding Light=White, Dark={StaticResource SalonGreenTextLight}}"/>
+            </VerticalStackLayout>
         </Border>
-        <Border WidthRequest="220"
-                Stroke="{AppThemeBinding Light={StaticResource SalonGreen}, Dark={StaticResource SalonGreenAccentDark}}"
-                StrokeThickness="1">
-            <Border.StrokeShape>
-                <RoundRectangle CornerRadius="4"></RoundRectangle>
 
-            </Border.StrokeShape>
-            <Button TextColor="{AppThemeBinding Light=Black, Dark=White}" MinimumHeightRequest="44" Clicked="PickImage" Text="Select Profile Picture"></Button>
-
-        </Border>
-
-
-
-            <Button Clicked="FinishSetupClicked" x:Name="FinishSetupButton" Style="{StaticResource grey_btn}" MinimumHeightRequest="44" Text="Finish Setup"></Button>
-
-
+        <Button Clicked="FinishSetupClicked" x:Name="FinishSetupButton"
+                MinimumHeightRequest="44" Text="Finish Setup"
+                Background="{AppThemeBinding Light={StaticResource SalonGreen}, Dark={StaticResource SalonGreenAccentDark}}"
+                TextColor="{AppThemeBinding Light=White, Dark={StaticResource SalonGreenTextLight}}"/>
     </VerticalStackLayout>
     </ScrollView>
     <HorizontalStackLayout Grid.Row="1" x:Name="ProfileProgress" IsVisible="False"

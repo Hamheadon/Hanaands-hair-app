@@ -6,20 +6,9 @@
              x:DataType="viewmodel:AppointmentViewModel"
              Title="Appointment Details">
 
-    <ScrollView VerticalOptions="Fill">
-        <!-- <Grid.Style>
-                <Style TargetType="Grid">
-                <Style.Triggers>
-                    <DataTrigger TargetType="Grid" Binding="{Binding IsAdmin}" Value="True">
-                        <Setter Property="RowDefinitions" Value=".2*, .1*, .35*, .25*, .1*"></Setter>
-                    </DataTrigger>
-                </Style.Triggers>
-            </Style>    
-        </Grid.Style> -->
-        <VerticalStackLayout VerticalOptions="Center"
-                Spacing="10"
-                Padding="20"
-                x:Name="MainLayout">
+    <Grid Background="{AppThemeBinding Light=#f2f2f2, Dark=Black}">
+    <ScrollView>
+        <VerticalStackLayout Spacing="16" Padding="20" x:Name="MainLayout">
             <Image x:Name="UserProfileImageButton"
                     HeightRequest="0"
                     MinimumHeightRequest="0"
@@ -88,17 +77,16 @@
                     </Style>
                 </Label.Style>
             </Label>
-            <BoxView x:Name="SeparatorLine"
-                    HeightRequest="1"
-                    BackgroundColor="Gray"
-                    HorizontalOptions="Fill"
+            <BoxView x:Name="SeparatorLine" HeightRequest="1"
+                    Background="{AppThemeBinding Light={StaticResource SalonGreenAccentDark}, Dark={StaticResource SalonGreen}}"
                     IsVisible="{Binding IsAdmin}"/>
-            <ImageButton CornerRadius="12"
-                    BackgroundColor="Beige"
+            <Border Padding="12" StrokeThickness="0" StrokeShape="RoundRectangle 18"
+                    Background="{AppThemeBinding Light={StaticResource SalonGreenSurfaceLight}, Dark={StaticResource SalonGreenSurfaceDark}}">
+            <ImageButton CornerRadius="12" BackgroundColor="Transparent"
                     Source="{Binding HairDoImage}"
                     Aspect="AspectFill"
-                    HeightRequest="180"
-                    WidthRequest="180">
+                    HeightRequest="220" WidthRequest="220"
+                    HorizontalOptions="Center">
                 <ImageButton.Style>
                     <Style TargetType="ImageButton">
                         <Style.Triggers>
@@ -111,19 +99,19 @@
                         </Style.Triggers>
                         </Style>
                         </ImageButton.Style>
-                </ImageButton>
-            <Label Text="{Binding TargetHairDo.Name, StringFormat='Hair Do: {0}'}"
-                    FontSize="22"
-                    FontAttributes="Bold"
-                    HorizontalOptions="Fill"
-                    HorizontalTextAlignment="Start"/>
-            <Label Text="{Binding PricePaid, StringFormat='Price Paid: £{0}'}"
-                   FontSize="22"
+            </ImageButton>
+            </Border>
+            <Label Text="{Binding TargetHairDo.Name}" FontSize="28" FontAttributes="Bold"
+                   TextColor="{AppThemeBinding Light={StaticResource SalonGreenTextLight}, Dark={StaticResource White}}"
+                   SemanticProperties.HeadingLevel="Level1"/>
+            <Label Text="{Binding PricePaid, StringFormat='£{0:F2}'}" FontSize="24"
                    FontAttributes="Bold"
-                   HorizontalOptions="Fill"
-                   HorizontalTextAlignment="Start"/>
-            <Label Text="{Binding FocusDate, StringFormat='Appointment Date: {0:dd/MM/yy} at {0:HH:mm} (London time)'}"
-                    FontSize="18"/>
+                   TextColor="{AppThemeBinding Light={StaticResource SalonGreen}, Dark={StaticResource SalonGreenAccentDark}}"/>
+            <Border Padding="16" StrokeThickness="0" StrokeShape="RoundRectangle 16"
+                    Background="{AppThemeBinding Light={StaticResource SalonGreenSurfaceLight}, Dark={StaticResource SalonGreenSurfaceDark}}">
+                <Label Text="{Binding FocusDate, StringFormat='{0:dd/MM/yy} at {0:HH:mm} (London time)'}"
+                       FontSize="17"/>
+            </Border>
             <Button
                     CornerRadius="10" LineBreakMode="WordWrap"
                     FontSize="15">
@@ -172,7 +160,7 @@
                                 <Setter Property="Command"
                                         Value="{Binding ViewReceiptCommand}"/>
                                 <Setter Property="BackgroundColor"
-                                        Value="{AppThemeBinding Light=LightGray, Dark=#223628}"/>
+                                        Value="{AppThemeBinding Light={StaticResource SalonGreen}, Dark={StaticResource SalonGreenAccentDark}}"/>
 
                             </MultiTrigger>
                         </Style.Triggers>
@@ -187,7 +175,7 @@
                 <Button.Style>
                     <Style TargetType="Button">
                         <Setter Property="BackgroundColor"
-                                Value="{AppThemeBinding Light=LightGray, Dark=#223628}"/>
+                                    Value="{AppThemeBinding Light={StaticResource SalonGreen}, Dark={StaticResource SalonGreenAccentDark}}"/>
                         <Style.Triggers>
                             <DataTrigger TargetType="Button"
                                     Binding="{Binding IsAdmin}"
@@ -212,5 +200,6 @@
 
         </VerticalStackLayout>
     </ScrollView>
+    </Grid>
 
 </ContentPage>

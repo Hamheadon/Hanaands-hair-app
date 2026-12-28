@@ -8,5 +8,6 @@
   <ItemGroup>
     <Compile Include="../../HauseOfH/Service/BusinessTime.cs" Link="BusinessTime.cs" />
     <Compile Include="../../HauseOfH/ViewModel/AppointmentTimeViewModel.cs" Link="AppointmentTimeViewModel.cs" />
+    <Compile Include="../../HauseOfH/Model/AppointmentEmptyMessage.cs" Link="AppointmentEmptyMessage.cs" />
   </ItemGroup>
 </Project>

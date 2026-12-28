@@ -1,4 +1,5 @@
 import sys
+from urllib.parse import urlsplit
 from flask import Flask, request, jsonify, session
 from flask_socketio import SocketIO, disconnect
 from db_client import *
@@ -7,6 +8,7 @@ from appointments import appointment_view, sandbox_view
 from notifications import notif_view
 from accounts import account_view
 from onboarding import onboarding_view
+from reports import reports_view
 from profile_images import profile_images_view
 from account_deletion import deletion_view
 from utils import header_is_complete, is_verified_owner
@@ -22,6 +24,7 @@ app.register_blueprint(notif_view, url_prefix="/notifications")
 app.register_blueprint(account_view, url_prefix="/accounts")
 app.register_blueprint(deletion_view, url_prefix="/accounts")
 app.register_blueprint(onboarding_view, url_prefix="/onboarding")
+app.register_blueprint(reports_view, url_prefix="/reports")
 app.register_blueprint(profile_images_view, url_prefix="/accounts/profile-images")
 ADMIN_UID = APP_OWNER_UID
 
@@ -145,15 +148,16 @@ def handle_message(data):
     if not valid_socket_identity(sender_token, sender_id):
         return {"error": "Invalid or unauthorized message"}
     try:
-        chat = db.child("chats").child(chat_id)
-        customer_id = chat.child("CustomerID").get(token=server_user["idToken"]).val()
+        customer_id = db.child("chats").child(chat_id).child("CustomerID").get(
+            token=server_user["idToken"]).val()
         if not customer_id or not (
             (sender_id == customer_id and target_user == ADMIN_UID)
             or (sender_id == ADMIN_UID and target_user == customer_id)
         ):
             print("Rejected message from a nonparticipant", file=sys.stderr)
             return {"error": "Invalid or unauthorized message"}
-        stored_message = chat.child("messages").child(message["messageID"]).get(token=server_user["idToken"]).val()
+        stored_message = db.child("chats").child(chat_id).child("messages").child(
+            message["messageID"]).get(token=server_user["idToken"]).val()
         if (not isinstance(stored_message, dict) or stored_message.get("senderID") != sender_id
                 or stored_message.get("chatID") != chat_id):
             print("Rejected unverified chat message", file=sys.stderr)
@@ -177,6 +181,16 @@ def handle_message(data):
             }, room=sid)
             delivered |= uid == target_user
         return {"status": "delivered" if delivered else "offline"}
+    except requests.HTTPError as exc:
+        original = exc.args[0] if exc.args else exc
+        response = getattr(original, "response", None)
+        status = getattr(response, "status_code", None)
+        reason = getattr(response, "reason", None)
+        url = getattr(response, "url", None)
+        path = urlsplit(url).path if url else None
+        print(f"Unable to deliver chat message: HTTPError status={status} reason={reason} path={path}",
+              file=sys.stderr)
+        return {"error": "Unable to deliver message"}
     except Exception as exc:
         print(f"Unable to deliver chat message: {type(exc).__name__}", file=sys.stderr)
         return {"error": "Unable to deliver message"}

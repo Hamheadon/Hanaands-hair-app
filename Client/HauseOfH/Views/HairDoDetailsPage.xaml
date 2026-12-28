@@ -6,86 +6,47 @@
                 
                 x:DataType="viewmodel:HairDoViewModel"
              Title="HairDo Details">
-    <ScrollView>
+    <Grid Background="{AppThemeBinding Light=#f2f2f2, Dark=Black}">
+        <ScrollView>
+            <VerticalStackLayout Padding="20" Spacing="16">
+                <Border Padding="12" StrokeThickness="0" StrokeShape="RoundRectangle 18"
+                        Background="{AppThemeBinding Light={StaticResource SalonGreenSurfaceLight}, Dark={StaticResource SalonGreenSurfaceDark}}">
+                    <ImageButton x:Name="HairDoImageButton"
+                                 HeightRequest="240" WidthRequest="240"
+                                 HorizontalOptions="Center" Source="{Binding HairDoImage}"
+                                 CornerRadius="12" BackgroundColor="Transparent"
+                                 SemanticProperties.Description="Hair do image"/>
+                </Border>
 
-    <VerticalStackLayout Spacing="10" VerticalOptions="Center"
-                         Padding="20">
-        <ImageButton
-            x:Name="HairDoImageButton"
-            HeightRequest="200"
-            WidthRequest="200"
-            HorizontalOptions="Center"
-            VerticalOptions="Center"
-            Source="{Binding HairDoImage}"
-            CornerRadius="8"
-            BackgroundColor="Transparent"/>
-        <Label
-            Text="{Binding HairDoName}"
-            FontFamily="OpenSansSemibold"
-            FontAttributes="Bold"
-            FontSize="34"
-            HorizontalOptions="Center"
-            VerticalOptions="Center"/>
-        <Label
-            Text="{Binding HairDoPrice, StringFormat='Price: £{0:F2}'}"
-            HorizontalOptions="Fill"
-            FontSize="20"
-            VerticalOptions="Center"/>
-            <Label
-                Text="{Binding Duration, StringFormat='Duration: {0}'}"
-                HorizontalOptions="Fill"
-                FontSize="20"
-                VerticalOptions="Center"/>
+                <Label Text="{Binding HairDoName}" FontSize="30" FontAttributes="Bold"
+                       TextColor="{AppThemeBinding Light={StaticResource SalonGreenTextLight}, Dark={StaticResource White}}"
+                       SemanticProperties.HeadingLevel="Level1"/>
+                <Label Text="{Binding HairDoPrice, StringFormat='£{0:F2}'}"
+                       FontSize="24" FontAttributes="Bold"
+                       TextColor="{AppThemeBinding Light={StaticResource SalonGreen}, Dark={StaticResource SalonGreenAccentDark}}"/>
 
-            <Label
-                Text="{Binding Category, StringFormat='Category: {0}'}"
-                HorizontalOptions="Fill"
-                FontSize="20"
-                VerticalOptions="Center"/>
+                <Border Padding="16" StrokeThickness="0" StrokeShape="RoundRectangle 16"
+                        Background="{AppThemeBinding Light={StaticResource SalonGreenSurfaceLight}, Dark={StaticResource SalonGreenSurfaceDark}}">
+                    <VerticalStackLayout Spacing="10">
+                        <Label Text="{Binding Duration, StringFormat='Duration · {0}'}" FontSize="16"/>
+                        <Label Text="{Binding Category, StringFormat='Category · {0}'}" FontSize="16"/>
+                        <BoxView HeightRequest="1"
+                                 Background="{AppThemeBinding Light={StaticResource SalonGreenAccentDark}, Dark={StaticResource SalonGreen}}"/>
+                        <Label Text="{Binding HairDoDescription}" FontSize="16"
+                               TextColor="{AppThemeBinding Light={StaticResource SalonGreenTextLight}, Dark={StaticResource White}}"/>
+                    </VerticalStackLayout>
+                </Border>
 
-            <Label
-            Text="{Binding HairDoDescription, StringFormat='Description: {0}'}"
-            HorizontalOptions="Fill"
-            FontSize="20"
-            VerticalOptions="Center"/>
-        
-        <Grid ColumnDefinitions="Auto" ColumnSpacing="10" HorizontalOptions="Center">
-            <Grid.Style>
-                <Style TargetType="Grid">
-                    <Style.Triggers>
-                        <DataTrigger TargetType="Grid" Binding="{Binding IsAdmin}" Value="True">
-                            <Setter Property="IsVisible" Value="True"/>
-                            <Setter Property="HeightRequest" Value="50"/> 
-                            <Setter Property="IsEnabled" Value="True"/>
-                            <Setter Property="MinimumHeightRequest" Value="50"/>
-                            <Setter Property="MaximumHeightRequest" Value="50"/>
-
-                        </DataTrigger>
-                        <DataTrigger TargetType="Grid" Binding="{Binding IsAdmin}" Value="False">
-                            <Setter Property="ColumnDefinitions" Value="*"/>
-                            <Setter Property="HeightRequest" Value="0"/>
-                            <Setter Property="MaximumHeightRequest" Value="0"/>
-                            <Setter Property="MinimumHeightRequest" Value="0"/>
-                            <Setter Property="IsVisible" Value="False"/>
-                            <Setter Property="IsEnabled" Value="False"/>
-                        </DataTrigger>
-                    </Style.Triggers>
-                </Style>
-            </Grid.Style>
-            <!-- <Button
-                Text="Edit"
-                Style="{StaticResource grey_btn}"
-                Command="{Binding EditHairDoCommand}"
-                HorizontalOptions="Fill"
-                VerticalOptions="Fill"/> -->
-            <Button
-                Text="Delete"
-                Style="{StaticResource grey_btn}"
-                Grid.Column="1"
-                HorizontalOptions="Center"
-                Command="{Binding DeleteHairDoCommand}"
-                VerticalOptions="Fill"/>
-        </Grid>
-    </VerticalStackLayout>
-    </ScrollView>
+                <Grid ColumnDefinitions="*,*" ColumnSpacing="12"
+                      IsVisible="{Binding IsAdmin}">
+                    <Button Text="Edit" Command="{Binding EditHairDoCommand}"
+                            Background="{AppThemeBinding Light={StaticResource SalonGreen}, Dark={StaticResource SalonGreenAccentDark}}"
+                            TextColor="{AppThemeBinding Light=White, Dark={StaticResource SalonGreenTextLight}}"/>
+                    <Button Text="Delete" Grid.Column="1" Command="{Binding DeleteHairDoCommand}"
+                            Background="{AppThemeBinding Light={StaticResource SalonGreenSurfaceLight}, Dark={StaticResource SalonGreenSurfaceDark}}"
+                            TextColor="{AppThemeBinding Light={StaticResource SalonGreenTextLight}, Dark={StaticResource White}}"/>
+                </Grid>
+            </VerticalStackLayout>
+        </ScrollView>
+    </Grid>
 </ContentPage>

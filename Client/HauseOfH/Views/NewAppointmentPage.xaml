@@ -7,59 +7,63 @@
              NavigatingFrom="ContentPage_NavigatingFrom"
              Title="Create a New Appointment">
 
-        <VerticalStackLayout Spacing="20" VerticalOptions="Center"
-                Padding="20">
+    <Grid Background="{AppThemeBinding Light=#f2f2f2, Dark=Black}">
+        <ScrollView>
+            <VerticalStackLayout Padding="20" Spacing="16">
+                <Label Text="Book an appointment" FontSize="28" FontAttributes="Bold"
+                       TextColor="{AppThemeBinding Light={StaticResource SalonGreenTextLight}, Dark={StaticResource White}}"
+                       SemanticProperties.HeadingLevel="Level1"/>
+                <Label x:Name="BookingNotice"
+                       Text="We will send you the location details after the appointment is confirmed."
+                       FontSize="14"
+                       TextColor="{AppThemeBinding Light={StaticResource SalonGreen}, Dark={StaticResource SalonGreenAccentDark}}"/>
 
-            <Label x:Name="BookingNotice" Text="We will send you the location details after the appointment is confirmed."
-                   FontSize="20"
-                   HorizontalOptions="Center"
-                   VerticalOptions="Center"/>
+                <Border Padding="16" StrokeThickness="0" StrokeShape="RoundRectangle 16"
+                        Background="{AppThemeBinding Light={StaticResource SalonGreenSurfaceLight}, Dark={StaticResource SalonGreenSurfaceDark}}">
+                    <VerticalStackLayout Spacing="12">
+                        <Label Text="1. Choose your hair do" FontSize="17" FontAttributes="Bold"
+                               TextColor="{AppThemeBinding Light={StaticResource SalonGreenTextLight}, Dark={StaticResource White}}"/>
+                        <Label Text="{Binding TargetHairDo.Name, FallbackValue='No Hair Do Selected', StringFormat='Selected: {0}'}"
+                               FontSize="16"/>
+                        <Button x:Name="ChooseHairDoButton" Text="Choose a Hair Do"
+                                Command="{Binding ChooseHairDoCommand}"
+                                Background="{AppThemeBinding Light={StaticResource SalonGreen}, Dark={StaticResource SalonGreenAccentDark}}"
+                                TextColor="{AppThemeBinding Light=White, Dark={StaticResource SalonGreenTextLight}}"/>
+                    </VerticalStackLayout>
+                </Border>
 
-            <!-- <Picker
-                Title="Choose a Hair Do"
-                SelectedItem="{Binding TargetHairDo}"
-                ItemsSource="{Binding AvailableHairDos}"
-                ItemDisplayBinding="{Binding Name}"
-                VerticalOptions="Center"
-                HorizontalOptions="Fill"/> -->
+                <Border Padding="16" StrokeThickness="0" StrokeShape="RoundRectangle 16"
+                        Background="{AppThemeBinding Light={StaticResource SalonGreenSurfaceLight}, Dark={StaticResource SalonGreenSurfaceDark}}">
+                    <VerticalStackLayout Spacing="12">
+                        <Label Text="2. Select date and time" FontSize="17" FontAttributes="Bold"
+                               TextColor="{AppThemeBinding Light={StaticResource SalonGreenTextLight}, Dark={StaticResource White}}"/>
+                        <Label x:Name="DateLabel" HorizontalOptions="Center" FontSize="16">
+                            <Label.Style>
+                                <Style TargetType="Label">
+                                    <Style.Triggers>
+                                        <DataTrigger TargetType="Label" Binding="{Binding DateSelected}" Value="False">
+                                            <Setter Property="Text" Value="No date selected"/>
+                                        </DataTrigger>
+                                        <DataTrigger TargetType="Label" Binding="{Binding DateSelected}" Value="True">
+                                            <Setter Property="Text"
+                                                    Value="{Binding FocusDate, StringFormat='Selected {0:dd/MM/yy} at {0:HH:mm} (London time)'}"/>
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </Label.Style>
+                        </Label>
+                        <Button Text="Select Date and Time" Command="{Binding SelectDateCommand}"
+                                Background="{AppThemeBinding Light={StaticResource SalonGreen}, Dark={StaticResource SalonGreenAccentDark}}"
+                                TextColor="{AppThemeBinding Light=White, Dark={StaticResource SalonGreenTextLight}}"/>
+                    </VerticalStackLayout>
+                </Border>
 
-            <Label Text="{Binding TargetHairDo.Name, FallbackValue='No Hair Do Selected', StringFormat='Selected Hair Do: {0}'}" FontSize="18"/>
-
-            <Button x:Name="ChooseHairDoButton"
-                    Text="Choose a Hair Do"
-                    Style="{StaticResource grey_btn}"
-                    Command="{Binding ChooseHairDoCommand}"
-                    HorizontalOptions="Center"/>
-
-            <Label x:Name="DateLabel"
-                   HorizontalOptions="Center"
-                   FontSize="Medium">
-                <Label.Style>
-                    <Style TargetType="Label">
-                       
-                        <Style.Triggers>
-                            <DataTrigger TargetType="Label"
-                                         Binding="{Binding DateSelected}"
-                                         Value="False">
-                                <Setter Property="Text"
-                                        Value="No date selected"/>
-                            </DataTrigger>
-                            <DataTrigger TargetType="Label"
-                                         Binding="{Binding DateSelected}"
-                                         Value="True">
-                                <Setter Property="Text"
-                                        Value="{Binding FocusDate, StringFormat='You\'ve selected {0:dd/MM/yy} at {0:HH:mm} (London time)'}"/>
-                            </DataTrigger>
-                        </Style.Triggers>
-                    </Style>
-                </Label.Style>
-
-            </Label>
-            <Button Text="Select Date and Time" Style="{StaticResource grey_btn}" HorizontalOptions="Center"
-                    Command="{Binding SelectDateCommand}"/>
-
-            <Button x:Name="ConfirmBookingButton" Text="Confirm Appointment and Pay" Style="{StaticResource grey_btn}" HorizontalOptions="Center"
-                    Command="{Binding ConfirmAppointmentCommand}"/>
-        </VerticalStackLayout>
+                <Button x:Name="ConfirmBookingButton" Text="Confirm Appointment and Pay"
+                        Command="{Binding ConfirmAppointmentCommand}"
+                        Background="{AppThemeBinding Light={StaticResource SalonGreen}, Dark={StaticResource SalonGreenAccentDark}}"
+                        TextColor="{AppThemeBinding Light=White, Dark={StaticResource SalonGreenTextLight}}"/>
+            </VerticalStackLayout>
+        </ScrollView>
+    </Grid>
 
 </ContentPage>

@@ -2,7 +2,7 @@ import importlib
 import sys
 import types
 import unittest
-from unittest.mock import MagicMock, patch
+from unittest.mock import MagicMock, call, patch
 
 from flask import Blueprint
 
@@ -125,6 +125,7 @@ class SocketSecurityTests(unittest.TestCase):
         for client in (owner, customer, observer):
             client.get_received()
 
+        db.reset_mock()
         customer.emit("chat_message", {
             "sender_id": "customer", "target_user": "admin", "chatID": "chat-1", "message": message,
         })
@@ -133,6 +134,7 @@ class SocketSecurityTests(unittest.TestCase):
         self.assertEqual(len(owner_events), 1)
         self.assertEqual(owner_events[0]["name"], "owner")
         self.assertEqual(owner_events[0]["args"][0]["message"], message)
+        self.assertEqual(db.child.call_args_list, [call("chats"), call("chats")])
         self.assertEqual(observer.get_received(), [])
         self.assertEqual(customer.get_received(), [])
 

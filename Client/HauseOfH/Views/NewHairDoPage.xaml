@@ -5,89 +5,85 @@
              xmlns:viewmodel="clr-namespace:HauseOfH.ViewModel"
              x:DataType="viewmodel:HairDoViewModel"
              Title="New Hair Do">
-     
-       <ScrollView>
-              <VerticalStackLayout>
-                     <Label Text="Create a New Hair Do"
-                            FontSize="32"
-                            HorizontalOptions="Center"
-                            Margin="20,10,20,0"/>
+    <Grid RowDefinitions="Auto,*"
+          Background="{AppThemeBinding Light=#f2f2f2, Dark=Black}">
+        <VerticalStackLayout Padding="20,18,20,10" Spacing="4">
+            <Label x:Name="PageHeading" Text="Create a New Hair Do"
+                   FontSize="28" FontAttributes="Bold"
+                   TextColor="{AppThemeBinding Light={StaticResource SalonGreenTextLight}, Dark={StaticResource White}}"/>
+            <Label Text="Add the details customers will see in the catalogue."
+                   FontSize="14"
+                   TextColor="{AppThemeBinding Light={StaticResource SalonGreen}, Dark={StaticResource SalonGreenAccentDark}}"/>
+        </VerticalStackLayout>
 
-                     <Entry Text="{Binding HairDoName, Mode=OneWayToSource}"
-                            Placeholder="Hair Do Name"
-                            FontSize="18"
-                            Margin="20"/>
+        <ScrollView Grid.Row="1">
+            <VerticalStackLayout Padding="20,10,20,28" Spacing="16">
+                <Border Padding="16" StrokeThickness="0" StrokeShape="RoundRectangle 16"
+                        Background="{AppThemeBinding Light={StaticResource SalonGreenSurfaceLight}, Dark={StaticResource SalonGreenSurfaceDark}}">
+                    <VerticalStackLayout Spacing="12">
+                        <Entry Text="{Binding HairDoName, Mode=TwoWay}" Placeholder="Hair Do Name"
+                               FontSize="18" SemanticProperties.Description="Hair do name"/>
+                        <Entry Text="{Binding HairDoPrice, Mode=TwoWay}" Placeholder="Price"
+                               Keyboard="Numeric" FontSize="18" SemanticProperties.Description="Hair do price"/>
+                        <Entry Text="{Binding Category, Mode=TwoWay}" Placeholder="Category"
+                               FontSize="18" SemanticProperties.Description="Hair do category"/>
+                        <Editor Text="{Binding HairDoDescription, Mode=TwoWay}"
+                                Placeholder="Description" HeightRequest="120"
+                                SemanticProperties.Description="Hair do description"/>
+                        <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+                            <Entry Text="{Binding DurationHours, Mode=TwoWay}" Keyboard="Numeric"
+                                   Placeholder="Duration (hours)" SemanticProperties.Description="Duration in hours"/>
+                            <Entry Text="{Binding DurationMinutes, Mode=TwoWay}" Grid.Column="1"
+                                   Keyboard="Numeric" Placeholder="Minutes"
+                                   SemanticProperties.Description="Additional duration in minutes"/>
+                        </Grid>
+                    </VerticalStackLayout>
+                </Border>
 
-                     <Entry Text="{Binding HairDoPrice, Mode=OneWayToSource}"
-                            Placeholder="Hair Do Price"
-                            Keyboard="Numeric"
-                            FontSize="18"
-                            Margin="20"/>
-
-                     <Entry Text="{Binding Category, Mode=OneWayToSource}"
-                            Placeholder="Hair Do Category"
-                            FontSize="18"
-                            Margin="20"/>
-
-                     <Editor Text="{Binding HairDoDescription, Mode=OneWayToSource}"
-                             Placeholder="Hair Do Description"
-                             HeightRequest="100"
-                             Margin="20"/>
-                            
-                     <Grid ColumnDefinitions="*, *" ColumnSpacing="10"
-                           Margin="20">
-                            <Entry Text="{Binding DurationHours, Mode=OneWayToSource}"
-                                   Keyboard="Numeric" Placeholder="Duration (Hours):"/>
-
-                            <Entry Text="{Binding DurationMinutes, Mode=OneWayToSource}" Grid.Column="1"
-                                   Keyboard="Numeric" Placeholder="Duration (Minutes):"/>
-
-                     </Grid>
-
-
-                     <Image 
-                            HeightRequest="200"
-                            Aspect="AspectFit"
-                            Margin="20">
+                <Border Padding="16" StrokeThickness="0" StrokeShape="RoundRectangle 16"
+                        Background="{AppThemeBinding Light={StaticResource SalonGreenSurfaceLight}, Dark={StaticResource SalonGreenSurfaceDark}}">
+                    <VerticalStackLayout Spacing="12">
+                        <Label Text="Catalogue image" FontSize="17" FontAttributes="Bold"
+                               TextColor="{AppThemeBinding Light={StaticResource SalonGreenTextLight}, Dark={StaticResource White}}"/>
+                        <Image HeightRequest="190" Aspect="AspectFit"
+                               SemanticProperties.Description="Selected hair do image">
                             <Image.Style>
-                                   <Style TargetType="Image" x:DataType="viewmodel:HairDoViewModel">
-                                          <Setter Property="Source" Value="{Binding HairDoImage}"/>
-                                          <Style.Triggers>
-                                                 <DataTrigger TargetType="Image" Binding="{Binding HairImageSelected}" Value="true">
-                                                        <Setter Property="Source" Value="{Binding HairDoImage}"/>
-                                                 </DataTrigger>
-                                                 <DataTrigger TargetType="Image" Binding="{Binding HairImageSelected}" Value="false">
-                                                        <Setter Property="Source" Value="image_add.png"/>
-                                                 </DataTrigger>
-                                          </Style.Triggers>
-                                   </Style>
+                                <Style TargetType="Image" x:DataType="viewmodel:HairDoViewModel">
+                                    <Setter Property="Source" Value="{Binding HairDoImage}"/>
+                                    <Style.Triggers>
+                                        <DataTrigger TargetType="Image" Binding="{Binding HairImageSelected}" Value="false">
+                                            <Setter Property="Source" Value="image_add.png"/>
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
                             </Image.Style>
-                            </Image>
+                        </Image>
+                        <Button Text="Select Image"
+                                Command="{Binding SelectHairDoImageCommand}"
+                                CommandParameter="{Binding falseValue}"
+                                Background="{AppThemeBinding Light={StaticResource SalonGreen}, Dark={StaticResource SalonGreenAccentDark}}"
+                                TextColor="{AppThemeBinding Light=White, Dark={StaticResource SalonGreenTextLight}}"/>
+                    </VerticalStackLayout>
+                </Border>
 
-                     <Button Text="Select Image"
-                             Command="{Binding SelectHairDoImageCommand}"
-                             CommandParameter="{Binding falseValue}"
-                             Margin="20"/>
-
-
-                     <Button 
-                             Command="{Binding CreateHairDoCommand}"
-                             Margin="20">
-                             <Button.Style>
-                                   <Style TargetType="Button">
-                                          <Style.Triggers>
-                                                 <DataTrigger TargetType="Button" Binding="{Binding HairDoExists}" Value="true">
-                                                        <Setter Property="Text" Value="Update Hair Do"/>
-                                                 </DataTrigger>
-                                                 <DataTrigger TargetType="Button" Binding="{Binding HairDoExists}" Value="false">
-                                                        <Setter Property="Text" Value="Create Hair Do"/>
-                                                 </DataTrigger>
-                                          </Style.Triggers>
-                                   </Style>
-                             </Button.Style>
-                                   
-                             </Button>
-              </VerticalStackLayout>
-       </ScrollView>
+                <Button Command="{Binding CreateHairDoCommand}"
+                        Background="{AppThemeBinding Light={StaticResource SalonGreen}, Dark={StaticResource SalonGreenAccentDark}}"
+                        TextColor="{AppThemeBinding Light=White, Dark={StaticResource SalonGreenTextLight}}">
+                    <Button.Style>
+                        <Style TargetType="Button">
+                            <Style.Triggers>
+                                <DataTrigger TargetType="Button" Binding="{Binding HairDoExists}" Value="true">
+                                    <Setter Property="Text" Value="Update Hair Do"/>
+                                </DataTrigger>
+                                <DataTrigger TargetType="Button" Binding="{Binding HairDoExists}" Value="false">
+                                    <Setter Property="Text" Value="Create Hair Do"/>
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </Button.Style>
+                </Button>
+            </VerticalStackLayout>
+        </ScrollView>
+    </Grid>
 
 </ContentPage>

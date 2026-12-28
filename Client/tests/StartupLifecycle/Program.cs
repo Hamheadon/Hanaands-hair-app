@@ -75,6 +75,8 @@ static async Task VerifyRecoveryAsync(bool failToLoad)
     var loading = shell.Navigation.ModalStack.Single() as LoadingPage
         ?? throw new Exception("Startup did not show its loading page");
     loading.RaiseAppearing();
+    if (loading.StatusText != "Opening the app...")
+        throw new Exception("Startup did not expose its final loading status");
     await shell.SignInReached.Task.WaitAsync(TimeSpan.FromSeconds(2));
     if (shell.Navigation.ModalStack.Count != 0 || shell.Navigation.ModalPushes != 1)
         throw new Exception("Returning from a rejected session reopened the startup modal");
@@ -163,6 +165,8 @@ namespace HauseOfH.Views
     }
     public partial class LoadingPage
     {
+        private readonly Label StartupStatusLabel = new();
+        public string? StatusText => StartupStatusLabel.Text;
         private void InitializeComponent() => Appearing += Shell_Appearing;
     }
     public class HairDoDetailsPage { }

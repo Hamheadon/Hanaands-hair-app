@@ -50,12 +50,15 @@
                 </CollectionView.ItemTemplate>
                 <CollectionView.EmptyView>
                     <Grid>
-                        <VerticalStackLayout VerticalOptions="Center" Padding="20">
+                        <VerticalStackLayout VerticalOptions="Center" Padding="20" Spacing="12">
+                            <Image Source="weed.gif" IsAnimationPlaying="True"
+                                   HeightRequest="150" Aspect="AspectFit"
+                                   SemanticProperties.Description="No appointments"/>
                             <Label Text="{Binding EmptyMessage}"
                                    HorizontalOptions="Fill"
                                    HorizontalTextAlignment="Center"
                                    VerticalOptions="Fill"
-                                   FontSize="20"
+                                   FontSize="18"
                                    VerticalTextAlignment="Center"/>
                         </VerticalStackLayout>
 

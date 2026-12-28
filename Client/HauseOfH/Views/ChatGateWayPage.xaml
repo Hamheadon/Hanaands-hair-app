@@ -5,16 +5,30 @@
              x:Class="HauseOfH.Views.ChatGateWayPage"
              Title="Chat"
              NavigatedTo="ContentPage_NavigatedTo">
-    <Grid x:Name="ConversationList" IsVisible="False" Padding="20,12" RowDefinitions="Auto,*" RowSpacing="12">
-        <Label Text="Conversations" FontSize="24" FontAttributes="Bold" SemanticProperties.HeadingLevel="Level1"/>
+    <Grid x:Name="ConversationList" IsVisible="False" Padding="20,12"
+          RowDefinitions="Auto,*" RowSpacing="12"
+          Background="{AppThemeBinding Light=#f2f2f2, Dark=Black}">
+        <VerticalStackLayout Spacing="4">
+            <Label Text="Conversations" FontSize="28" FontAttributes="Bold"
+                   TextColor="{AppThemeBinding Light={StaticResource SalonGreenTextLight}, Dark={StaticResource White}}"
+                   SemanticProperties.HeadingLevel="Level1"/>
+            <Label Text="Choose a conversation to continue."
+                   TextColor="{AppThemeBinding Light={StaticResource SalonGreen}, Dark={StaticResource SalonGreenAccentDark}}"/>
+        </VerticalStackLayout>
         <CollectionView x:Name="Conversations" Grid.Row="1" SelectionMode="Single"
                         SelectionChanged="Conversations_SelectionChanged">
             <CollectionView.ItemTemplate>
                 <DataTemplate x:DataType="local:ConversationChoice">
-                    <Grid Padding="0,12" RowDefinitions="Auto,Auto" RowSpacing="4">
-                        <Label Text="{Binding Preview}" FontAttributes="Bold" MaxLines="2" LineBreakMode="TailTruncation"/>
-                        <Label Grid.Row="1" Text="{Binding Timestamp}" FontSize="13"/>
-                    </Grid>
+                    <Border Margin="0,4" Padding="14" StrokeThickness="0" StrokeShape="RoundRectangle 16"
+                            Background="{AppThemeBinding Light={StaticResource SalonGreenSurfaceLight}, Dark={StaticResource SalonGreenSurfaceDark}}">
+                        <Grid RowDefinitions="Auto,Auto" RowSpacing="4">
+                            <Label Text="{Binding Preview}" FontAttributes="Bold" MaxLines="2"
+                                   LineBreakMode="TailTruncation"
+                                   TextColor="{AppThemeBinding Light={StaticResource SalonGreenTextLight}, Dark={StaticResource White}}"/>
+                            <Label Grid.Row="1" Text="{Binding Timestamp}" FontSize="13"
+                                   TextColor="{AppThemeBinding Light={StaticResource SalonGreen}, Dark={StaticResource SalonGreenAccentDark}}"/>
+                        </Grid>
+                    </Border>
                 </DataTemplate>
             </CollectionView.ItemTemplate>
         </CollectionView>

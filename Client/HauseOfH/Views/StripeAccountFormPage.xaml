@@ -3,16 +3,28 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="HauseOfH.Views.StripeAccountFormPage"
              Title="Stripe onboarding">
-    <Grid Padding="20">
-        <VerticalStackLayout Spacing="15">
-            <Label Text="Create your new account securely with Stripe. After completing onboarding, return here and check its status."
-                   FontSize="18" />
+    <Grid Padding="20" Background="{AppThemeBinding Light=#f2f2f2, Dark=Black}">
+        <VerticalStackLayout Spacing="16">
+            <Label Text="Stripe onboarding" FontSize="28" FontAttributes="Bold"
+                   TextColor="{AppThemeBinding Light={StaticResource SalonGreenTextLight}, Dark={StaticResource White}}"
+                   SemanticProperties.HeadingLevel="Level1"/>
+            <Border Padding="16" StrokeThickness="0" StrokeShape="RoundRectangle 16"
+                    Background="{AppThemeBinding Light={StaticResource SalonGreenSurfaceLight}, Dark={StaticResource SalonGreenSurfaceDark}}">
+            <Label Text="Create your account securely with Stripe. After completing onboarding, return here and check its status."
+                   FontSize="16" />
+            </Border>
             <Button Text="Open Stripe onboarding"
-                    Clicked="OnStartOnboardingClicked" />
+                    Clicked="OnStartOnboardingClicked"
+                    Background="{AppThemeBinding Light={StaticResource SalonGreen}, Dark={StaticResource SalonGreenAccentDark}}"
+                    TextColor="{AppThemeBinding Light=White, Dark={StaticResource SalonGreenTextLight}}"/>
             <Button Text="Check onboarding status"
-                    Clicked="OnCheckStatusClicked" />
+                    Clicked="OnCheckStatusClicked"
+                    Background="Transparent"
+                    TextColor="{AppThemeBinding Light={StaticResource SalonGreen}, Dark={StaticResource SalonGreenAccentDark}}"/>
             <Button Text="Back"
-                    Clicked="OnBackClicked" />
+                    Clicked="OnBackClicked"
+                    Background="Transparent"
+                    TextColor="{AppThemeBinding Light={StaticResource SalonGreen}, Dark={StaticResource SalonGreenAccentDark}}"/>
         </VerticalStackLayout>
     </Grid>
 </ContentPage>

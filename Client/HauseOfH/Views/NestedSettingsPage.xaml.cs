@@ -1,6 +1,7 @@
 using System.Diagnostics;
 using System.Globalization;
 using System.Text.Json;
+using Microsoft.Maui.ApplicationModel.DataTransfer;
 using HauseOfH.Model;
 using HauseOfH.Service;
 
@@ -267,11 +268,64 @@ public partial class NestedSettingsPage : ContentPage
 			if (await Launcher.Default.TryOpenAsync(new Uri("https://dashboard.stripe.com/")))
 				return;
 		}
+
 		catch (Exception ex)
 		{
 			Debug.WriteLine($"Unable to open Stripe Dashboard: {ex.GetType().Name}");
 		}
 		await DisplayAlertAsync("Stripe Dashboard", "Unable to open the dashboard. Visit dashboard.stripe.com in your browser.", "OK");
+	}
+
+	private async void ExportTransactionReport(object sender, EventArgs e)
+	{
+		if (!cloudService.isAdmin || IsBusy)
+			return;
+		IsBusy = true;
+		var session = cloudService.authToken;
+		try
+		{
+			string? startText = await DisplayPromptAsync("Transaction report",
+				"Start date (YYYY-MM-DD).", "Continue", "Cancel",
+				initialValue: DateOnly.FromDateTime(DateTime.Today).AddMonths(-1).ToString("yyyy-MM-dd"),
+				maxLength: 10);
+			if (startText is null)
+				return;
+			string? endText = await DisplayPromptAsync("Transaction report",
+				"End date (YYYY-MM-DD).", "Export", "Cancel",
+				initialValue: DateOnly.FromDateTime(DateTime.Today).ToString("yyyy-MM-dd"),
+				maxLength: 10);
+			if (endText is null)
+				return;
+			if (!TransactionReport.TryParseRange(startText, endText, out DateOnly start, out DateOnly end))
+			{
+				await DisplayAlertAsync("Transaction report",
+					"Enter a valid date range of at most 366 days.", "OK");
+				return;
+			}
+			ShowAccountProgress("Generating transaction report...");
+			string csv = await FirebaseService.GetTransactionReportAsync(start, end);
+			if (!ReferenceEquals(cloudService.authToken, session) || !cloudService.isAdmin)
+				throw new InvalidOperationException("The active owner session changed.");
+			string path = Path.Combine(FileSystem.CacheDirectory, TransactionReport.FileName(start, end));
+			await File.WriteAllTextAsync(path, csv);
+			await Share.Default.RequestAsync(new ShareFileRequest
+			{
+				Title = "HauseOfH transaction report",
+				File = new ShareFile(path)
+			});
+		}
+		catch (Exception ex)
+		{
+			Debug.WriteLine($"Unable to export transaction report: {ex.GetType().Name}");
+			if (ReferenceEquals(cloudService.authToken, session) && cloudService.isAdmin)
+				await DisplayAlertAsync("Transaction report",
+					"Unable to generate the report. Please try again.", "OK");
+		}
+		finally
+		{
+			HideAccountProgress();
+			IsBusy = false;
+		}
 	}
 
 	private async void ManageCalendarClosures(object sender, EventArgs e)
